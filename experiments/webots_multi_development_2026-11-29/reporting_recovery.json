@@ -1,0 +1,15 @@
+{
+  "reason": "Progress checkpoint construction duplicated the planner keyword from the summary. All12 queued Webots tasks completed and wrote complete raw artifacts before the executor propagated this reporting-only TypeError.",
+  "action": "Fix progress serialization; add --analyze-only to audit/summarize completed raw logs against the ORIGINAL protocol source manifest without rerunning or altering simulation outcomes.",
+  "original_runner_sha256": "38f94ea9fe55c4409a96694301cc8f1835c80ef12ed0a01df24b0196e4c29d17",
+  "corrected_runner_sha256": "9b2691f4da4f1b454e0b45ae42ca87509a0287bcffb89647e5c031435ec8282a",
+  "simulation_source": "Original version preserved in frozen_source.zip, each raw source_snapshot.zip and runner_at_execution.py.",
+  "analysis_command": "python pedestrian_navigation/tools/run_multi_development.py --analyze-only",
+  "additional_reporting_fixes": "Elapsed/path labels explicitly retain collision termination; event coverage exported; future seed metadata uses actual argument.",
+  "validation_hardening": {
+    "changes": "Reject nonfinite radii and check coincident single-waypoint stationary people through120s. Generated trajectories are unchanged.",
+    "at_execution_sha256": "08e42fef2f023777777ae3b3e6822fc83af2ce4881b86822c8f468d50b4a18cf",
+    "final_sha256": "8cece9aae7d318c4f1adfb475c71d659c3a362cfdba206b593114af37e547c0c",
+    "verification": "All six archived multi-person scenario definitions compared to final generator; exact equality; original60 heldout case regression also passes."
+  }
+}

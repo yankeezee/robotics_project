@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Irkutsk",
+  "python_tests_passed": 69,
+  "sophia_smoke_passed": true,
+  "original_artifact_hashes_verified": 1825,
+  "new_live_verification_hashes_verified": 118,
+  "multi_development_hashes_verified": 16,
+  "report_hashes_verified": 13,
+  "manifest_mismatches": 0,
+  "new_live_webots_runs": 6,
+  "new_live_webots_successes": 6,
+  "new_multi_webots_runs": 12,
+  "new_multi_webots_successes": 6,
+  "new_multi_webots_collisions": 6,
+  "new_multi_webots_timeouts": 0,
+  "video_decoded_frames": 3980,
+  "video_duration_s": 159.2,
+  "primary_120_run_outputs_unchanged": true,
+  "main_branch_merged": false,
+  "known_limitation": "All six five-person development runs collide with a moving pedestrian after the robot has stopped; original single-person results are separate."
+}

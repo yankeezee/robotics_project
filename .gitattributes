@@ -2,3 +2,10 @@
 experiments/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Matplotlib SVG paths contain intentional trailing spaces inside attribute values.
 experiments/**/*.svg -whitespace
+
+# Delivery manifests hash exact input and output bytes, including partner originals.
+deliverables/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+deliverables/**/*.svg -whitespace
+
+# Video verification records the exact renderer source bytes.
+demo/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

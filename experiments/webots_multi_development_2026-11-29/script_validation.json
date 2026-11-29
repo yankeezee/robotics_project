@@ -1,0 +1,50 @@
+{
+  "multi_crossing_2": {
+    "pedestrians": 2,
+    "minimum_pedestrian_pair_gap_m": 1.1114554189286951,
+    "minimum_pedestrian_wall_gap_m": 0.050000000000000044,
+    "initial_robot_gap_m": 2.030167589675037,
+    "maximum_script_speed_m_s": 0.5078392887279441,
+    "collision_check": "Exact relative linear segments between the union of waypoint times"
+  },
+  "multi_crossing_5": {
+    "pedestrians": 5,
+    "minimum_pedestrian_pair_gap_m": 0.6743562508740464,
+    "minimum_pedestrian_wall_gap_m": 0.050000000000000044,
+    "initial_robot_gap_m": 0.7782059156842246,
+    "maximum_script_speed_m_s": 0.6486970015203336,
+    "collision_check": "Exact relative linear segments between the union of waypoint times"
+  },
+  "multi_oncoming_2": {
+    "pedestrians": 2,
+    "minimum_pedestrian_pair_gap_m": 0.4005399429230102,
+    "minimum_pedestrian_wall_gap_m": 0.24999999999999956,
+    "initial_robot_gap_m": 4.510560118749806,
+    "maximum_script_speed_m_s": 0.4308622346908716,
+    "collision_check": "Exact relative linear segments between the union of waypoint times"
+  },
+  "multi_oncoming_5": {
+    "pedestrians": 5,
+    "minimum_pedestrian_pair_gap_m": 0.40000310317553955,
+    "minimum_pedestrian_wall_gap_m": 0.25,
+    "initial_robot_gap_m": 1.8112472549627658,
+    "maximum_script_speed_m_s": 0.4308622346908716,
+    "collision_check": "Exact relative linear segments between the union of waypoint times"
+  },
+  "multi_stop_turn_2": {
+    "pedestrians": 2,
+    "minimum_pedestrian_pair_gap_m": 1.1363447778667248,
+    "minimum_pedestrian_wall_gap_m": 0.050000000000000044,
+    "initial_robot_gap_m": 2.030167589675037,
+    "maximum_script_speed_m_s": 0.5078392887279444,
+    "collision_check": "Exact relative linear segments between the union of waypoint times"
+  },
+  "multi_stop_turn_5": {
+    "pedestrians": 5,
+    "minimum_pedestrian_pair_gap_m": 0.6099943826510206,
+    "minimum_pedestrian_wall_gap_m": 0.050000000000000044,
+    "initial_robot_gap_m": 0.7782059156842246,
+    "maximum_script_speed_m_s": 0.6486970015203329,
+    "collision_check": "Exact relative linear segments between the union of waypoint times"
+  }
+}

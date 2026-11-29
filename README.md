@@ -101,7 +101,7 @@ python3 run.py --planner predictive --scenario crossing --seed 3 --show
 
 ## Experiments
 
-Three scenario families are planned:
+The primary evaluation uses three scenario families:
 
 1. Crossing pedestrians
 2. Oncoming pedestrians
@@ -125,7 +125,7 @@ Metrics include:
 
 ## Development Status
 
-The integrated project passes **45 Python tests**. Both planners have been
+The integrated project passes **69 Python tests** (45 at the frozen evaluation revision). Both planners have been
 verified in Webots R2025b, with fresh processes and audited matching inputs.
 Both reached the goal in all 60 evaluation cases, with no collisions/timeouts.
 Oncoming clearance-margin violations occurred in 2/20 reactive and 3/20
@@ -154,3 +154,9 @@ planner integration, and results analysis.
 Shared:
 Experiment design, integration testing,
 report, demonstration, and presentation.
+
+## Final demonstration and report
+
+The [final project package](deliverables/README.md) includes the report, a 2 min 39 s paired Webots video,
+rebuild instructions and fresh simulation verification. The [demo documentation](demo/README.md)
+clearly separates live planning from recorded trajectory playback.

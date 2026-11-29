@@ -1,0 +1,7 @@
+family,planner,n_runs,median_speed_limited_percent,median_braking_percent
+crossing,reactive,20,76.38069594034798,0.0
+crossing,predictive,20,76.39135985503665,0.17591890138646085
+oncoming,reactive,20,25.86208032358686,1.9950790027569443
+oncoming,predictive,20,26.10654132393263,3.8831766549157853
+stop_turn,reactive,20,85.98398801283525,0.0
+stop_turn,predictive,20,85.98398801283525,0.14160028873951622

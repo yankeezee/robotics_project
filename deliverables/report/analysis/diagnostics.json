@@ -1,0 +1,83 @@
+{
+  "raw_archive_sha256": "dc1157f3e5d6358b6e8e586bc588c4097d9b76be9a46f16e889cd8965cfb47bb",
+  "n_runs": 120,
+  "control_step_s": 0.064,
+  "definitions": {
+    "speed_limited": "Logged proximity_speed_limit_m_s < 0.2 - 1e-12; terminal row excluded",
+    "braking": "Logged planner_mode equals braking; terminal row excluded",
+    "estimator_response": "First sample after scripted event within Euclidean velocity error 0.01 m/s of new true velocity; only predictive stop_turn",
+    "interpretation": "Retrospective descriptive diagnostics; no causal ablation and no new held-out evaluation"
+  },
+  "mode_summary": [
+    {
+      "family": "crossing",
+      "planner": "reactive",
+      "n_runs": 20,
+      "median_speed_limited_percent": 76.38069594034798,
+      "median_braking_percent": 0.0
+    },
+    {
+      "family": "crossing",
+      "planner": "predictive",
+      "n_runs": 20,
+      "median_speed_limited_percent": 76.39135985503665,
+      "median_braking_percent": 0.17591890138646085
+    },
+    {
+      "family": "oncoming",
+      "planner": "reactive",
+      "n_runs": 20,
+      "median_speed_limited_percent": 25.86208032358686,
+      "median_braking_percent": 1.9950790027569443
+    },
+    {
+      "family": "oncoming",
+      "planner": "predictive",
+      "n_runs": 20,
+      "median_speed_limited_percent": 26.10654132393263,
+      "median_braking_percent": 3.8831766549157853
+    },
+    {
+      "family": "stop_turn",
+      "planner": "reactive",
+      "n_runs": 20,
+      "median_speed_limited_percent": 85.98398801283525,
+      "median_braking_percent": 0.0
+    },
+    {
+      "family": "stop_turn",
+      "planner": "predictive",
+      "n_runs": 20,
+      "median_speed_limited_percent": 85.98398801283525,
+      "median_braking_percent": 0.14160028873951622
+    }
+  ],
+  "oncoming_seed6008": [
+    {
+      "planner": "reactive",
+      "first_braking_s": 8.64,
+      "first_braking_y_m": 0.5430933832418932,
+      "minimum_logged_gap_m": 0.15746529666280507
+    },
+    {
+      "planner": "predictive",
+      "first_braking_s": 7.295999999999999,
+      "first_braking_y_m": 0.4942677557448919,
+      "minimum_logged_gap_m": 0.11808248568824475
+    }
+  ],
+  "estimator_response": {
+    "pedestrian_0_stops": {
+      "n": 20,
+      "median_s": 0.21976018345268944,
+      "min_s": 0.19448433252501118,
+      "max_s": 0.2491072285545588
+    },
+    "pedestrian_0_turns": {
+      "n": 20,
+      "median_s": 0.21077589423247467,
+      "min_s": 0.19008200885707538,
+      "max_s": 0.25010011790438114
+    }
+  }
+}

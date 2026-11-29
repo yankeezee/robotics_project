@@ -1,0 +1,248 @@
+% ME4670J final report. Compile with pdfLaTeX (Overleaf or latexmk -pdf main.tex).
+% Primary evidence: prospective paired Webots experiment, experiments/webots_paired_2026-11-24/.
+% Preliminary evidence: idealized Python kinematic simulator, results/kinematic/.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black}
+\graphicspath{{figures/}}
+\newcommand{\pending}[1]{\textcolor{red!65!black}{\textbf{[TODO: #1]}}}
+\setlength{\emergencystretch}{3em}
+\newcommand{\methodname}{DWA-inspired velocity-sampling planner}
+
+\title{Pedestrian-Aware Navigation for a Delivery Robot\\
+\large ME4670J -- Robotics Project Report}
+\author{Anastasiia Ianke \and Sophia Olsson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This project examines whether short-horizon pedestrian motion prediction improves local navigation for a differential-drive delivery robot. We compare two otherwise identical velocity-sampling planners: a \emph{reactive} planner that keeps pedestrian positions fixed throughout each candidate rollout, and a \emph{predictive} planner that extrapolates each pedestrian with a constant velocity estimated from recent position measurements. The main evaluation is a prospective, paired experiment in Webots R2025b with a TurtleBot3 Burger: three scenario families (crossing, oncoming, sudden stop/turn), 20 held-out seeds each, 120 runs in total. Both planners reached the goal in all 60 cases, without collisions or timeouts. Prediction did not reduce travel time: median paired differences (predictive minus reactive) were $+0.06$\,s, $+0.16$\,s and $0.00$\,s. In oncoming encounters the predictive robot waited longer (median $+0.61$\,s) and entered the $0.20$\,m clearance margin in 3/20 cases versus 2/20. Log analysis shows why: a shared, current-position speed limit near pedestrians is active in most control steps and dominates both planners' behaviour. An earlier idealized kinematic prototype without this layer had suggested a benefit of prediction (45/60 versus 32/60 successes). The benefit of prediction therefore depends strongly on the rest of the navigation stack; in our conservative Webots controller it was not observed.
+\end{abstract}
+
+\section{Introduction and Research Question}
+Delivery robots operating on shared walkways must move toward their destinations while responding to pedestrians. Reacting only to a pedestrian's present position can lead to late avoidance, whereas a motion forecast may fail when a pedestrian changes direction. We investigate the following question:
+\begin{quote}
+\emph{Under what conditions does short-horizon pedestrian motion prediction improve navigation efficiency without increasing collisions or unsafe proximity?}
+\end{quote}
+The project isolates local planning: the static walkway layout is known, pedestrians follow scripted motions, and positions are supplied directly by the simulator. Camera perception, mapping, learned models, and hardware tests are outside the scope.
+
+We worked in two stages. A lightweight Python kinematic simulator was used first to develop the estimator and the paired-analysis tools. The final evaluation was then run in Webots with a frozen, shared controller. The two stages use different parameters and must not be pooled; Webots is our primary evidence.
+
+\section{Background and Relation to Course Concepts}
+Our planner is inspired by the Dynamic Window Approach (DWA) of Fox, Burgard, and Thrun~\cite{fox1997dwa}. It samples candidate velocity commands within the reachable window, simulates short trajectories, and selects a command subject to geometric and kinematic constraints. It does \emph{not} reproduce all DWA admissibility conditions, and no formal collision-avoidance guarantee is claimed. Relevant course concepts include configuration space (robot as a disk, obstacles inflated by its radius), coordinate frames, differential-drive forward kinematics, local planning, and feedback control (repeated observe--plan--act). Webots and its Supervisor interface~\cite{webots_supervisor} provide the physics simulation and ground-truth object positions; the robot is the TurtleBot3 Burger model~\cite{webots_turtlebot}.
+
+\section{System and Method}
+\subsection{Robot model and collision representation}
+The robot pose is \(\mathbf{q}=(x,y,\theta)\) with translational velocity \(v\) and yaw rate \(\omega\). The planar kinematics are
+\begin{equation}
+\dot{x}=v\cos\theta,\qquad \dot{y}=v\sin\theta,\qquad \dot{\theta}=\omega.
+\label{eq:kinematics}
+\end{equation}
+With wheel radius \(r\) and wheel separation \(b\), commanded wheel angular velocities are
+\begin{equation}
+\dot{\phi}_L=\frac{v-b\omega/2}{r},\qquad
+\dot{\phi}_R=\frac{v+b\omega/2}{r}.
+\label{eq:wheels}
+\end{equation}
+For the TurtleBot3 Burger we use \(r=0.033\,\mathrm{m}\), \(b=0.16\,\mathrm{m}\) and a wheel-speed limit of \(6.67\,\mathrm{rad/s}\). For collision checking the robot is a disk of radius \(0.14\,\mathrm{m}\) and each pedestrian a disk of radius \(0.25\,\mathrm{m}\). The \emph{boundary gap} is the centre distance minus both radii; a collision is recorded when it becomes non-positive, or when the robot disk overlaps a wall. Collision checking is discrete in time.
+
+\subsection{Reactive and predictive pedestrian models}
+Both planners receive the same current positions, robot state, goal, candidate commands, objective, guidance and braking rule. Only the pedestrian position model used inside candidate rollouts differs:
+\begin{equation}
+\hat{\mathbf{p}}_i(t+\tau)=
+\begin{cases}
+\mathbf{p}_i(t), & \text{reactive planner},\\
+\mathbf{p}_i(t)+\hat{\mathbf{v}}_i(t)\tau, & \text{predictive planner}.
+\end{cases}
+\label{eq:pedprediction}
+\end{equation}
+In the code, both variants inherit from one \texttt{VelocitySamplingPlanner} class; the predictive class overrides only the method that returns pedestrian positions at rollout time \(\tau\). Neither planner receives a pedestrian's future scripted path.
+
+\subsection{Online velocity estimation}
+For each pedestrian \(i\), let \((t_a,\mathbf p_i(t_a))\) and \((t_b,\mathbf p_i(t_b))\) be the oldest and newest samples in a rolling window of four observations. The estimate is
+\begin{equation}
+\widetilde{\mathbf v}_i = \frac{\mathbf p_i(t_b)-\mathbf p_i(t_a)}{t_b-t_a}, \qquad
+\hat{\mathbf v}_i=\widetilde{\mathbf v}_i
+\min\left(1,\frac{v_{p,\max}}{\max(\lVert\widetilde{\mathbf v}_i\rVert,\varepsilon)}\right),
+\end{equation}
+with \(v_{p,\max}=0.8\,\mathrm{m/s}\). Only present and past samples are used. Observations are associated by stable pedestrian ID rather than list order, new pedestrians start with zero velocity, and a fresh estimator is created for every trial.
+
+\subsection{Candidate trajectories, objective and shared guidance}
+At each control step (\(0.064\,\mathrm{s}\)) the planner samples 7 forward velocities and 13 yaw rates (plus \(\omega=0\)) in the reachable window given \(v\le0.20\,\mathrm{m/s}\), \(|\omega|\le1.5\,\mathrm{rad/s}\) and acceleration bounds of \(0.35\,\mathrm{m/s^2}\) and \(2.5\,\mathrm{rad/s^2}\). Each candidate is integrated over a \(2.0\,\mathrm{s}\) horizon in \(0.10\,\mathrm{s}\) steps. A candidate is rejected if it violates the wheel-speed limit, if any rollout step has a predicted boundary gap below the safety margin \(0.20\,\mathrm{m}\), or if executing it for one control step and then braking at the acceleration bound would violate that margin. The remaining candidates are scored by
+\begin{equation}
+J = 4\,\Delta d + 0.4\cos(e_{\mathrm{heading}}) + 0.08\,c_{\min} + 0.2\,v - 0.03|\omega| - 0.03|\omega-\omega_{\mathrm{prev}}|,
+\label{eq:score}
+\end{equation}
+where \(\Delta d\) is the reduction in distance to the current guidance target, \(e_{\mathrm{heading}}\) the final heading error to that target and \(c_{\min}\) the minimum predicted gap. If no candidate is feasible the robot brakes. The weights are heuristic.
+
+Two shared heuristics use \emph{current} pedestrian positions only, for both planners:
+\begin{itemize}[nosep]
+\item \textbf{Passing guidance.} When a pedestrian is within \(4.0\,\mathrm{m}\) ahead and laterally close, the guidance target becomes a point in a passing lane offset by \(0.25+0.14+0.45\,\mathrm{m}\) from the pedestrian.
+\item \textbf{Proximity speed limit.} With \(g\) the current gap to the nearest pedestrian,
+\(v_{\lim}=v_{\max}\,\mathrm{clip}\big((g-0.20)/(1.5-0.20),\,0,\,1\big)\).
+\end{itemize}
+These layers were part of Anastasiia's reactive baseline before integration and were kept unchanged so that the comparison stayed fair. As Section~\ref{sec:discussion} shows, they turned out to matter for the result.
+
+\section{Implementation}
+The Webots project is in \texttt{pedestrian\_navigation/}: the world \texttt{worlds/walkway.wbt}, a Supervisor controller (\texttt{controllers/navigation\_supervisor/}) that moves scripted pedestrian cylinders, reads ground-truth poses, applies wheel commands via Eq.~\eqref{eq:wheels} and logs each step, and the planner package \texttt{navigation/} (\texttt{planning.py}, \texttt{reactive.py}, \texttt{predictive.py}, \texttt{guidance.py}, \texttt{scenarios.py}). The predictive planner imports Sophia's estimator from \texttt{pednav/sophia/estimation.py}, the same module used in the kinematic prototype. Sophia's \texttt{pednav/sophia/analysis.py} and \texttt{pedestrian\_navigation/tools/analyze\_experiment.py} produce the paired statistics and figures.
+
+The integration branch \texttt{integration/webots-prediction} passes 45 Python tests (repository root) and 9 Webots-package unit tests. A regression test checks that caching pedestrian positions within one control step leaves commands unchanged. Every trial runs in a fresh Webots process, because reusing one world across trials left tiny pose differences after reset (about \(10^{-10}\)\,rad) and residual wheel state.
+
+\section{Experimental Protocol}
+\textbf{Scenarios.} The walkway is \(2.6\,\mathrm{m}\) wide; the robot starts at \((-3,0)\) facing \(+x\) and must reach \((3,0)\). Each case contains one scripted pedestrian:
+(i) \emph{crossing}: the pedestrian waits at \((0,-1)\), then crosses to \((0,1)\) at \(0.45\)--\(0.65\,\mathrm{m/s}\), reaching the centreline after 13--16\,s;
+(ii) \emph{oncoming}: the pedestrian walks from \(x=2.8\) to \(x=-2.8\) at \(0.35\)--\(0.50\,\mathrm{m/s}\), with lateral offset \(|y|\le0.15\,\mathrm{m}\);
+(iii) \emph{stop/turn}: as crossing, but the pedestrian stops abruptly \(0.1\,\mathrm{m}\) before the centreline, waits 2\,s, then turns and walks along the walkway.
+Speeds, timing and offsets are drawn from the seed.
+
+\textbf{Design.} Planner settings were frozen before evaluation. Seeds 6000--6019 (not the development seeds 0--3) were run for each family and planner: 60 pairs, 120 Webots runs. Within a pair, robot, world, start, goal, pedestrian script, physics seed, parameters and code are identical; this was audited per pair (source hashes, initial physical state, timestamps, command limits).
+
+\textbf{Metrics.} A run \emph{succeeds} if the robot gets within \(0.25\,\mathrm{m}\) of the goal without collision before a 120\,s timeout (simulation time). We also record collisions, timeouts, travel time, path length, minimum boundary gap, whether the gap fell below the \(0.20\,\mathrm{m}\) monitoring threshold (not a certified safe distance), and waiting time (time with speed below \(0.01\,\mathrm{m/s}\)). Time, path and waiting differences are compared per pair, as predictive minus reactive, on cases where both succeed.
+
+\section{Results: Webots Evaluation}
+\label{sec:webots}
+
+\begin{table}[htbp]
+\centering
+\caption{Webots R2025b outcomes, 20 paired seeds per family. R = reactive, P = predictive. Times and waiting are in simulation seconds; medians over all 20 runs.}
+\label{tab:webots}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Family & & Success & Coll. & Timeout & Gap $<0.20$\,m & Med.\ time (s) & Worst gap (m) & Med.\ wait (s)\\
+\midrule
+Crossing  & R & 20/20 & 0 & 0 & 0/20 & 54.46 & 0.208 & 0.13\\
+          & P & 20/20 & 0 & 0 & 0/20 & 54.62 & 0.247 & 0.06\\
+Oncoming  & R & 20/20 & 0 & 0 & 2/20 & 35.36 & 0.157 & 0.70\\
+          & P & 20/20 & 0 & 0 & 3/20 & 35.52 & 0.118 & 1.31\\
+Stop/turn & R & 20/20 & 0 & 0 & 0/20 & 67.81 & 0.216 & 0.06\\
+          & P & 20/20 & 0 & 0 & 0/20 & 67.81 & 0.254 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both planners reached the goal in all 120 runs, without collisions or timeouts (Table~\ref{tab:webots}, Fig.~\ref{fig:dashboard}). Paired differences were small (Fig.~\ref{fig:paired}). The median travel-time difference was \(+0.064\,\mathrm{s}\) for crossing, \(+0.160\,\mathrm{s}\) for oncoming and \(0.000\,\mathrm{s}\) for stop/turn, i.e.\ prediction was never faster in the median. Path-length differences were around \(1\,\mathrm{mm}\). The clearest difference was in oncoming encounters: the predictive robot waited longer in 12 of 20 pairs and never less, with a median difference of \(+0.61\,\mathrm{s}\). It also had the lowest observed gap (\(0.118\,\mathrm{m}\)). In crossing and stop/turn, prediction gave slightly larger worst-case gaps, but the median gap differences were only \(+0.011\) and \(+0.003\,\mathrm{m}\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{webots_dashboard.png}
+\caption{Webots results for all six metrics. Grey lines connect the two runs of a seed; horizontal marks are medians; the dashed line is the \(0.20\,\mathrm{m}\) clearance threshold.}
+\label{fig:dashboard}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{webots_paired_differences.png}
+\caption{Per-seed paired differences (predictive minus reactive) in Webots. Diamonds are medians; negative values favour prediction.}
+\label{fig:paired}
+\end{figure}
+
+\paragraph{Illustrative oncoming case.} Seed 6008 was selected after the experiment because both planners entered the clearance margin (Fig.~\ref{fig:seed6008}); it is not representative of the aggregate. Both robots start to move aside in the same way. The predictive planner projects the approaching pedestrian toward the robot, finds no admissible candidate earlier, and stops at about 7.6\,s instead of 8.7\,s, with \(4\,\mathrm{cm}\) less lateral offset. Because the pedestrian keeps walking straight, the stopped robot is then passed more closely (minimum gap \(0.118\) versus \(0.157\,\mathrm{m}\)). In other words, an earlier stop did not make the encounter more comfortable; moving aside would have.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{webots_oncoming_seed6008.png}
+\caption{Oncoming seed 6008 in Webots: paths, boundary gap, speed and lateral position for both planners.}
+\label{fig:seed6008}
+\end{figure}
+
+\paragraph{Planner modes.} To understand why the planners behaved so similarly, we counted planner modes in the logged control steps (Table~\ref{tab:modes}). The shared proximity speed limit was active in a median of 76\,\% of control steps in crossing runs and 86\,\% in stop/turn runs, for both planners, because the scripted pedestrian stands beside the walkway before and after crossing. Braking (no feasible candidate) was rare, but in oncoming runs it occurred about twice as often with prediction.
+
+\begin{table}[htbp]
+\centering
+\caption{Share of control steps per run (median over 20 runs) in which the shared proximity speed limit was below \(v_{\max}\), and in which the planner braked because no candidate was feasible.}
+\label{tab:modes}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Speed-limited} & \multicolumn{2}{c}{Braking}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Family & R & P & R & P\\
+\midrule
+Crossing  & 76.3\,\% & 76.3\,\% & 0.0\,\% & 0.2\,\%\\
+Oncoming  & 25.8\,\% & 26.1\,\% & 2.0\,\% & 3.9\,\%\\
+Stop/turn & 85.9\,\% & 85.9\,\% & 0.0\,\% & 0.1\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminary Results: Kinematic Prototype}
+Before the Webots integration, the estimator and analysis tools were developed in an idealized 2-D Python simulator (\texttt{pednav/}). It differed from the Webots controller in several ways: a \(3.0\,\mathrm{s}\) horizon, \(0.20\,\mathrm{s}\) replanning, \(v\le0.18\,\mathrm{m/s}\), robot and pedestrian radii of \(0.20\) and \(0.18\,\mathrm{m}\), a different objective, rejection only of predicted contact instead of a \(0.20\,\mathrm{m}\) margin, and no proximity speed limit or passing guidance. It was evaluated on seeds 5000--5019 (Table~\ref{tab:kinematic}).
+
+\begin{table}[htbp]
+\centering
+\caption{Idealized Python kinematic simulator, 20 cases per planner and family. Not Webots data; not comparable parameter settings.}
+\label{tab:kinematic}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Successes} & \multicolumn{2}{c}{Collisions} & \multicolumn{2}{c}{Gap $<0.20$ m}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Scenario & R & P & R & P & R & P\\
+\midrule
+Crossing & 6 & 9 & 14 & 11 & 17 & 17\\
+Oncoming & 20 & 20 & 0 & 0 & 20 & 18\\
+Stop/turn & 6 & 16 & 14 & 4 & 20 & 18\\
+\midrule
+Total & 32 & 45 & 28 & 15 & 57 & 53\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here prediction was associated with more goal arrivals (45/60 versus 32/60) and fewer recorded collisions (15 versus 28), mostly in stop/turn cases. Among pairs where both succeeded, the median travel-time difference was \(0.0\,\mathrm{s}\) in every family. Both planners entered the \(0.20\,\mathrm{m}\) margin in most runs, so this prototype was far less cautious than the Webots controller.
+
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{Answer to the research question.} Under the conditions we tested in Webots, short-horizon constant-velocity prediction did \emph{not} improve navigation efficiency. It did not cause collisions, but in oncoming encounters it produced more waiting and slightly closer passes. In the idealized prototype, where the planner was the only safety layer, prediction did help avoid collisions. Prediction is therefore useful when it is the component that decides how close the robot goes to people, and adds little when a conservative, current-position rule already makes that decision.
+
+\paragraph{Why the two simulators disagree.} The difference is mainly caused by the controller design, not by Webots physics. The Webots controller rejects any candidate whose predicted gap falls below \(0.20\,\mathrm{m}\), checks that it can brake in time, slows down within \(1.5\,\mathrm{m}\) of a pedestrian, and steers to a passing lane. All of these act on both planners in the same way. With the robot already slow and keeping its distance (Table~\ref{tab:modes}), there is little left for prediction to improve: success is at 100\,\% for both, and travel time is set mostly by the speed limit. The kinematic prototype had none of these layers, so the planners' different pedestrian models directly decided whether the robot collided.
+
+\paragraph{When prediction hurts.} For an oncoming pedestrian, constant-velocity extrapolation moves the predicted pedestrian toward the robot over the \(2\,\mathrm{s}\) horizon. More candidates are then rejected and the robot stops earlier. Stopping in front of an approaching person is not the same as giving way to them: the pedestrian still has to pass close by. A planner that rewards lateral clearance, or a passing guidance that uses the predicted path, could turn the earlier warning into an earlier sidestep instead.
+
+\paragraph{Stop/turn.} We expected prediction to suffer when the pedestrian stopped abruptly. In Webots it did not: both planners were already slow near the waiting pedestrian when the stop happened, so a wrong forecast had little room to cause harm. We did not separately measure how long the estimate lagged after the stop. In the prototype, the stop/turn family was where prediction helped most.
+
+\section{Limitations}
+\begin{itemize}[nosep]
+\item Each scenario contains a single scripted pedestrian, narrower than the proposal's one to five people. Pedestrians do not react to the robot.
+\item Positions come from the Webots Supervisor without noise or latency; perception is not tested.
+\item Collision means overlap of conservative disks, checked at discrete times; it is not measured physical contact.
+\item The \(0.20\,\mathrm{m}\) threshold is a study choice, not a certified safety distance. Results are descriptive with 20 seeds per family; we make no significance claim.
+\item Scoring weights and guidance parameters are heuristic and were tuned for the reactive baseline. A controller tuned with prediction in mind might show a different result.
+\item The kinematic and Webots results use different parameters and cannot be pooled.
+\end{itemize}
+
+\section{Conclusion}
+We built a reproducible Webots comparison of a reactive and a constant-velocity-predictive local planner that share everything except the pedestrian model. In 120 prospective Webots runs, both planners always reached the goal without collision, and prediction gave no travel-time gain; in oncoming encounters it led to more waiting and slightly closer passes. An earlier idealized prototype had suggested a clear benefit. The main lesson is that the value of prediction depends on the rest of the navigation stack: conservative shared rules based on current positions can make the pedestrian model almost irrelevant. Natural next steps are scenarios with several, interacting pedestrians; using the forecast in the passing guidance and speed limit, not only in collision checking; and adding perception noise.
+
+\section*{Reproducibility}
+All code, frozen parameters, seeds, raw logs, integrity audits and analysis scripts are in the repository \url{https://github.com/yankeezee/robotics_project}, branch \texttt{integration/webots-prediction}, directory \texttt{experiments/webots\_paired\_2026-11-24/}. The planner-mode shares in Table~\ref{tab:modes} were computed from the \texttt{trajectory.csv} files in \texttt{raw\_logs.zip}.
+
+\section*{Author Contributions and AI Assistance}
+\textbf{Sophia Olsson} prepared the shared development environment and wrote the navigation code, including the baseline (reactive) planner, the pedestrian velocity estimator, the predictive planner, the integration of both variants, and the paired analysis. She wrote the report. \textbf{Anastasiia Ianke} was responsible for the Webots simulation: the walkway world and scenarios in Webots, running and logging the paired Webots experiment, and the video. Both authors prepared and give the presentation. Parts of the software, analysis scripts and report text were produced with AI assistance. Both authors have reviewed the material and are responsible for its content.
+
+\begin{thebibliography}{9}
+\bibitem{fox1997dwa}
+D. Fox, W. Burgard, and S. Thrun, ``The Dynamic Window Approach to Collision Avoidance,'' \emph{IEEE Robotics \& Automation Magazine}, vol. 4, no. 1, pp. 23--33, 1997. DOI: \href{https://doi.org/10.1109/100.580977}{10.1109/100.580977}.
+
+\bibitem{webots_supervisor}
+Cyberbotics, ``Webots Supervisor API Reference.'' \url{https://github.com/cyberbotics/webots/blob/master/docs/reference/supervisor.md}.
+
+\bibitem{webots_turtlebot}
+Cyberbotics, ``TurtleBot3Burger.proto,'' Webots R2025a source. \url{https://github.com/cyberbotics/webots/blob/R2025a/projects/robots/robotis/turtlebot/protos/TurtleBot3Burger.proto}.
+\end{thebibliography}
+\end{document}

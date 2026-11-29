@@ -1,0 +1,23 @@
+{
+  "files": {
+    "main.tex": "7f9a56a73420fd3fa9ed75920c5b5c0268be389cd31a993840cb3cbf1982b1cd",
+    "main.pdf": "20a86e666f78def2ec64da6ed4b79e7500ba9424b2c75ffa9015dbfdf9cb6b59",
+    "partner_original.tex": "74510bbb63572c0799dd66c6648689fcd6b5fef53d6fc2c839293bdb3dd111fc",
+    "partner_original.pdf": "4e06cf6a26a63b4e865386a0ea8f1fb75a56a64c785615dad2701d935f9dbdfa",
+    "analysis/analyze_logs.py": "2d5749a91978c89f46cf46ac22f3c61810a7d16070f6784df712a3c6fd36d687",
+    "analysis/diagnostics.json": "44947e3a6108261fa0a0855e81ec92e53ecbe6dabc41de1575a14e8bf5e76e0a",
+    "analysis/oncoming_seed6008_braking.csv": "1125edd25f0bf7754bf14b7d47cfdb823155a875c9e80ed6efeb5f333ceb29a6",
+    "analysis/planner_modes_per_run.csv": "b0bc97117ae2d23934cd885cfb50d1f61e06ef83447613e40e46f4fd9f98f307",
+    "analysis/planner_modes_summary.csv": "23e786e219b6596f9933e0be224fe15987b8d2a4383f28df896fe85eff48ff61",
+    "analysis/stop_turn_estimator_response.csv": "423a4eb71744677b2c00fa863e9c54b8078d0a441edb9718dba823576a2791b1",
+    "figures/webots_dashboard.png": "a6e9e69617f56e59bd32eea0456a54d4df023e9782deaeb71073a6dc268bd900",
+    "figures/webots_oncoming_seed6008.png": "1db4ad41a1a81fe8f31bb2878e110a17131470709d33dcb42b0b721a254f0633",
+    "figures/webots_paired_differences.png": "e4ce8fef35f10494ad3b1839c48f2c2c115fba3eece9610d27455f72d31ca288"
+  },
+  "validation": {
+    "pdf_pages": 8,
+    "pdflatex_passes": 2,
+    "original_experiment": "webots_paired_2026-11-24",
+    "changes": "No primary outcome changes; retrospective diagnostics and wording corrections only"
+  }
+}

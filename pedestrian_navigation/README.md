@@ -3,7 +3,7 @@
 Anastasiia's Webots environment, scripted scenarios, reactive baseline and
 logging are now connected to Sophia's ID-based velocity estimator through a
 shared velocity-sampling planning core. Both modes are now **verified in Webots**,
-with 60 prospective paired cases / 120 runs and 45 passing Python tests.
+with 60 prospective paired cases / 120 runs. The current project passes 69 Python tests; the frozen evaluation revision passed 45.
 
 See the [completed results and plots](../experiments/webots_paired_2026-11-24/RESULTS.md)
 and [frozen experiment protocol](../docs/WEBOTS_EXPERIMENT_PROTOCOL.md).
@@ -198,3 +198,7 @@ python tools/plot_development.py --before results/20261124T073024.104501Z --afte
 Official references:
 - [TurtleBot3 Burger model](https://github.com/cyberbotics/webots/blob/d42e42bfe9a9f3c634cf318d9452eb92c487625a/projects/robots/robotis/turtlebot/protos/TurtleBot3Burger.proto)
 - [Supervisor API](https://cyberbotics.com/doc/reference/supervisor)
+
+## Optional multi-pedestrian extension
+
+[Behavior guide](../docs/MULTI_PEDESTRIAN_BEHAVIORS.md) and [development outcomes](../experiments/webots_multi_development_2026-11-29/RESULTS.md) cover the optional one-to-five-person scripts. The tested five-person cases collide with open-loop pedestrians; this is a known controller limitation, not successful crowd avoidance.

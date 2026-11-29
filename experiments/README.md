@@ -23,3 +23,8 @@ raw tree on another machine. `artifact_manifest.json` records hashes for both
 the compressed bundle and individual files. Historical absolute output paths
 are provenance metadata; reproduce with the documented launcher arguments and
 the archived parameter/source versions.
+
+## Final verification and multi-person development
+
+- [November 29 live verification](webots_final_verification_2026-11-29/RESULTS.md): six fresh successful Webots runs on development seed 3.
+- [November 29 multi-person development](webots_multi_development_2026-11-29/RESULTS.md): twelve runs with two/five people on seed 30, including six retained collisions. This is a separate stress suite, not additional primary evaluation data.

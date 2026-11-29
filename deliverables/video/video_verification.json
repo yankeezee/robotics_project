@@ -1,0 +1,31 @@
+{
+  "decoded_frames": 3980,
+  "expected_frames": 3980,
+  "duration_s": 159.2,
+  "video_sha256": "f048c748e97fd0bcffa3a763235c8d2cd5f4a4c05f6d51a1ef06705582c7a69a",
+  "complete_decode": true,
+  "decoder_stderr": "",
+  "stills": [
+    {
+      "file": "crossing_encounter.png",
+      "video_time_s": 22.0,
+      "scenario_time_s": 15.0
+    },
+    {
+      "file": "oncoming_encounter.png",
+      "video_time_s": 65.88,
+      "scenario_time_s": 8.7
+    },
+    {
+      "file": "stop_turn_encounter.png",
+      "video_time_s": 106.39999999999999,
+      "scenario_time_s": 16.0
+    }
+  ],
+  "render_source_hashes": {
+    "demo\\build_demo.py": "891e65bbaefe3ca2c88405dbcb1c96966bab3b4a65ddeae6c77560a3f29595a1",
+    "demo\\controllers\\replay\\replay.py": "9526aaa8cf3ecb3db429a47d40cfb5bc72cb830dc3d05db419eb5bc4657cbbf5",
+    "demo\\worlds\\comparison.wbt": "0807faaa0104e16db37e158ea063984eb5cd749ca604c33b648090e6ef6a9605"
+  },
+  "ffmpeg_version": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+}

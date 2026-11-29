@@ -1,0 +1,170 @@
+[
+  {
+    "scenario": "multi_crossing_2",
+    "planner": "reactive",
+    "outcome": "success",
+    "events_reached": {
+      "pedestrian_0_starts": true,
+      "pedestrian_0_finishes": true,
+      "pedestrian_1_starts": true,
+      "pedestrian_1_finishes": true
+    }
+  },
+  {
+    "scenario": "multi_crossing_2",
+    "planner": "predictive",
+    "outcome": "success",
+    "events_reached": {
+      "pedestrian_0_starts": true,
+      "pedestrian_0_finishes": true,
+      "pedestrian_1_starts": true,
+      "pedestrian_1_finishes": true
+    }
+  },
+  {
+    "scenario": "multi_crossing_5",
+    "planner": "reactive",
+    "outcome": "collision",
+    "events_reached": {
+      "pedestrian_0_starts": true,
+      "pedestrian_0_finishes": false,
+      "pedestrian_1_starts": false,
+      "pedestrian_1_finishes": false,
+      "pedestrian_2_starts": false,
+      "pedestrian_2_finishes": false,
+      "pedestrian_3_starts": false,
+      "pedestrian_3_finishes": false,
+      "pedestrian_4_starts": false,
+      "pedestrian_4_finishes": false
+    }
+  },
+  {
+    "scenario": "multi_crossing_5",
+    "planner": "predictive",
+    "outcome": "collision",
+    "events_reached": {
+      "pedestrian_0_starts": true,
+      "pedestrian_0_finishes": false,
+      "pedestrian_1_starts": false,
+      "pedestrian_1_finishes": false,
+      "pedestrian_2_starts": false,
+      "pedestrian_2_finishes": false,
+      "pedestrian_3_starts": false,
+      "pedestrian_3_finishes": false,
+      "pedestrian_4_starts": false,
+      "pedestrian_4_finishes": false
+    }
+  },
+  {
+    "scenario": "multi_oncoming_2",
+    "planner": "reactive",
+    "outcome": "success",
+    "events_reached": {
+      "pedestrian_0_finishes": true,
+      "pedestrian_1_finishes": true
+    }
+  },
+  {
+    "scenario": "multi_oncoming_2",
+    "planner": "predictive",
+    "outcome": "success",
+    "events_reached": {
+      "pedestrian_0_finishes": true,
+      "pedestrian_1_finishes": true
+    }
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "planner": "reactive",
+    "outcome": "collision",
+    "events_reached": {
+      "pedestrian_0_finishes": false,
+      "pedestrian_1_finishes": false,
+      "pedestrian_2_finishes": false,
+      "pedestrian_3_finishes": false,
+      "pedestrian_4_finishes": false
+    }
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "planner": "predictive",
+    "outcome": "collision",
+    "events_reached": {
+      "pedestrian_0_finishes": false,
+      "pedestrian_1_finishes": false,
+      "pedestrian_2_finishes": false,
+      "pedestrian_3_finishes": false,
+      "pedestrian_4_finishes": false
+    }
+  },
+  {
+    "scenario": "multi_stop_turn_2",
+    "planner": "reactive",
+    "outcome": "success",
+    "events_reached": {
+      "pedestrian_0_stops": true,
+      "pedestrian_0_turns": true,
+      "pedestrian_0_clears": true,
+      "pedestrian_1_stops": true,
+      "pedestrian_1_turns": true,
+      "pedestrian_1_clears": true
+    }
+  },
+  {
+    "scenario": "multi_stop_turn_2",
+    "planner": "predictive",
+    "outcome": "success",
+    "events_reached": {
+      "pedestrian_0_stops": true,
+      "pedestrian_0_turns": true,
+      "pedestrian_0_clears": true,
+      "pedestrian_1_stops": true,
+      "pedestrian_1_turns": true,
+      "pedestrian_1_clears": true
+    }
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "planner": "reactive",
+    "outcome": "collision",
+    "events_reached": {
+      "pedestrian_0_stops": false,
+      "pedestrian_0_turns": false,
+      "pedestrian_0_clears": false,
+      "pedestrian_1_stops": false,
+      "pedestrian_1_turns": false,
+      "pedestrian_1_clears": false,
+      "pedestrian_2_stops": false,
+      "pedestrian_2_turns": false,
+      "pedestrian_2_clears": false,
+      "pedestrian_3_stops": false,
+      "pedestrian_3_turns": false,
+      "pedestrian_3_clears": false,
+      "pedestrian_4_stops": false,
+      "pedestrian_4_turns": false,
+      "pedestrian_4_clears": false
+    }
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "planner": "predictive",
+    "outcome": "collision",
+    "events_reached": {
+      "pedestrian_0_stops": false,
+      "pedestrian_0_turns": false,
+      "pedestrian_0_clears": false,
+      "pedestrian_1_stops": false,
+      "pedestrian_1_turns": false,
+      "pedestrian_1_clears": false,
+      "pedestrian_2_stops": false,
+      "pedestrian_2_turns": false,
+      "pedestrian_2_clears": false,
+      "pedestrian_3_stops": false,
+      "pedestrian_3_turns": false,
+      "pedestrian_3_clears": false,
+      "pedestrian_4_stops": false,
+      "pedestrian_4_turns": false,
+      "pedestrian_4_clears": false
+    }
+  }
+]

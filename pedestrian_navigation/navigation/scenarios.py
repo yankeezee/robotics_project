@@ -35,12 +35,16 @@ class Scenario:
         return asdict(self)
 
 
-FAMILIES = ('empty', 'static', 'crossing', 'oncoming', 'stop_turn')
+FAMILIES = ('empty', 'static', 'crossing', 'oncoming', 'stop_turn') + tuple(
+    f'multi_{kind}_{count}' for kind in ('crossing', 'oncoming', 'stop_turn') for count in range(1, 6))
 
 
 def make_scenario(family: str, seed: int = 0) -> Scenario:
     if family not in FAMILIES:
         raise ValueError(f'Unknown scenario {family!r}; choose from {FAMILIES}')
+    if family.startswith('multi_'):
+        from .pedestrian_behaviors import make_multi_scenario
+        return make_multi_scenario(family, seed)
     rng = random.Random(seed)
     start, goal, half_width = Pose(-3.0, 0.0, 0.0), (3.0, 0.0), 1.3
     pedestrians, obstacles, events = (), (), ()
