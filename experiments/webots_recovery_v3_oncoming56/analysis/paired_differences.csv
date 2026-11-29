@@ -1,0 +1,2 @@
+family,pedestrians,seed,reactive_outcome,predictive_outcome,both_success,predictive_minus_reactive_time_s,predictive_minus_reactive_path_m,predictive_minus_reactive_wait_all_s,predictive_minus_reactive_gap_all_m
+oncoming,5,56,timeout,collision,False,,,-112.19199999999432,-0.17199565408881112

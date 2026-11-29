@@ -38,8 +38,11 @@ class PredictivePlanner(VelocitySamplingPlanner):
         self.estimator.reset()
         self._velocities = ()
         self.passing.index, self.passing.side = None, 0
+        if self.recovery_guidance is not None:
+            self.recovery_guidance.reset()
         self._position_cache.clear()
         self._cache_observation = None
+        self._lane_commitment = None
 
     def command(self, observation, previous, dt):
         pedestrians = observation.pedestrians

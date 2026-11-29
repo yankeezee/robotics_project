@@ -1,0 +1,3 @@
+scenario,seed,planner,outcome,elapsed_s,path_length_m,waiting_s,min_pedestrian_clearance_m,min_obstacle_clearance_m,clearance_violation
+multi_oncoming_5,56,predictive,collision,3.712,0.0004992795212310386,3.712000000000003,-0.028400872674698596,1.1599882967551163,True
+multi_oncoming_5,56,reactive,timeout,120.0,0.5849433735497009,115.90399999999433,0.14359478141411253,0.6133780369127211,True

@@ -1,0 +1,122 @@
+[
+  {
+    "label": "Initial multi-person",
+    "directory": "webots_multi_development_2026-11-29",
+    "scope": "seed30; counts2/5",
+    "runs": 12,
+    "success": 6,
+    "collisions": 6,
+    "timeouts": 0,
+    "violations": 10,
+    "worst_gap": -0.020217687874774126,
+    "worst_static_wall": 0.5069013448054202
+  },
+  {
+    "label": "V1",
+    "directory": "webots_recovery_v1_dev30",
+    "scope": "seed30; counts2/5",
+    "runs": 12,
+    "success": 7,
+    "collisions": 5,
+    "timeouts": 0,
+    "violations": 9,
+    "worst_gap": -0.013957965936205408,
+    "worst_static_wall": 0.39410071835102023
+  },
+  {
+    "label": "V2",
+    "directory": "webots_recovery_v2_dev30",
+    "scope": "seed30; counts2/5",
+    "runs": 12,
+    "success": 10,
+    "collisions": 1,
+    "timeouts": 1,
+    "violations": 1,
+    "worst_gap": -0.0043866354215512104,
+    "worst_static_wall": 0.4534272887324161
+  },
+  {
+    "label": "V3 slow oncoming",
+    "directory": "webots_recovery_v3_oncoming30",
+    "scope": "seed30; oncoming5",
+    "runs": 2,
+    "success": 2,
+    "collisions": 0,
+    "timeouts": 0,
+    "violations": 0,
+    "worst_gap": 0.3096383955365686,
+    "worst_static_wall": 0.4597593926964346
+  },
+  {
+    "label": "V3 hard oncoming",
+    "directory": "webots_recovery_v3_oncoming56",
+    "scope": "seed56; oncoming5",
+    "runs": 2,
+    "success": 0,
+    "collisions": 1,
+    "timeouts": 1,
+    "violations": 2,
+    "worst_gap": -0.028400872674698596,
+    "worst_static_wall": 0.6133780369127211
+  },
+  {
+    "label": "V7 hard oncoming",
+    "directory": "webots_recovery_v7_oncoming56",
+    "scope": "seed56; oncoming5",
+    "runs": 2,
+    "success": 2,
+    "collisions": 0,
+    "timeouts": 0,
+    "violations": 0,
+    "worst_gap": 0.23438100687517627,
+    "worst_static_wall": 0.30000881591412554
+  },
+  {
+    "label": "V8 hard oncoming",
+    "directory": "webots_recovery_v8_oncoming56",
+    "scope": "seed56; oncoming5",
+    "runs": 2,
+    "success": 2,
+    "collisions": 0,
+    "timeouts": 0,
+    "violations": 0,
+    "worst_gap": 0.23438100687517627,
+    "worst_static_wall": 0.293961475161461
+  },
+  {
+    "label": "V8 matrix",
+    "directory": "webots_recovery_v8_development",
+    "scope": "seeds30-32; counts1/2/5",
+    "runs": 54,
+    "success": 48,
+    "collisions": 0,
+    "timeouts": 6,
+    "violations": 0,
+    "worst_gap": 0.20095989819475968,
+    "worst_static_wall": 0.197902950980955
+  },
+  {
+    "label": "V9 pilot",
+    "directory": "webots_recovery_v9_stopturn30",
+    "scope": "seed30; stop/turn5",
+    "runs": 2,
+    "success": 2,
+    "collisions": 0,
+    "timeouts": 0,
+    "violations": 0,
+    "worst_gap": 0.41656095413554217,
+    "worst_static_wall": 1.035215813737827
+  },
+  {
+    "label": "V9 development",
+    "directory": "webots_recovery_v9_development",
+    "scope": "seeds30-32; counts1/2/5",
+    "runs": 54,
+    "success": 54,
+    "collisions": 0,
+    "timeouts": 0,
+    "violations": 0,
+    "worst_gap": 0.33541968083507057,
+    "worst_static_wall": 0.29106350297632155
+  }
+]

@@ -125,7 +125,7 @@ Metrics include:
 
 ## Development Status
 
-The integrated project passes **69 Python tests** (45 at the frozen evaluation revision). Both planners have been
+The integrated project passes **117 Python tests** (45 at the original frozen evaluation revision). Both planners have been
 verified in Webots R2025b, with fresh processes and audited matching inputs.
 Both reached the goal in all 60 evaluation cases, with no collisions/timeouts.
 Oncoming clearance-margin violations occurred in 2/20 reactive and 3/20
@@ -160,3 +160,7 @@ report, demonstration, and presentation.
 The [final project package](deliverables/README.md) includes the report, a 2 min 39 s paired Webots video,
 rebuild instructions and fresh simulation verification. The [demo documentation](demo/README.md)
 clearly separates live planning from recorded trajectory playback.
+
+## Repaired multi-pedestrian controller
+
+The opt-in [V9 recovery controller](docs/RECOVERY_CONTROLLER.md) passed [54 development runs](experiments/webots_recovery_v9_development/RESULTS.md) on seeds30-32 with one/two/five people, plus empty/static controls. Failed versions remain archived in the [iteration record](deliverables/recovery/ITERATIONS.md). The original120-run comparison is unchanged. A separate reserved-seed validation follows the [declared plan](docs/RECOVERY_EVALUATION_PLAN.md); consult its protocol/results for completion.

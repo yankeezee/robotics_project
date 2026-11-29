@@ -1,0 +1,888 @@
+{
+  "kind": "KINEMATIC ONLY, IN-MEMORY DESIGN PROBES; NO WEBOTS",
+  "date": "2026-11-29",
+  "seed": 56,
+  "family": "multi_oncoming_5",
+  "duration_requested_s": 6.0,
+  "dt_s": 0.064,
+  "selection": "Parent-selected declared development seed 56; 30-99 inspected for stress, no 8000+ held-out seeds inspected.",
+  "baseline_parameters": {
+    "wheel_radius": 0.033,
+    "wheel_separation": 0.16,
+    "max_wheel_speed": 6.67,
+    "robot_radius": 0.14,
+    "max_speed": 0.2,
+    "max_turn_rate": 1.5,
+    "max_acceleration": 0.35,
+    "max_angular_acceleration": 2.5,
+    "safety_margin": 0.2,
+    "horizon": 4.0,
+    "rollout_step": 0.1,
+    "goal_tolerance": 0.25,
+    "timeout": 6.0,
+    "waiting_speed": 0.01,
+    "route_buffer": 0.1,
+    "pedestrian_slowdown_distance": 1.5,
+    "pedestrian_detour_distance": 4.0,
+    "pedestrian_pass_clearance": 0.45,
+    "passing_lookahead": 0.4,
+    "pedestrian_model_buffer": 0.1,
+    "recovery_enabled": true,
+    "recovery_yield_edges": true,
+    "recovery_turn_before_drive": false,
+    "recovery_velocity_samples": 3,
+    "recovery_yaw_samples": 7,
+    "recovery_sidestep_lead": -0.18
+  },
+  "source_manifest": {
+    "pedestrian_navigation/config/development.json": "4f22c2842ffe3139e00c841c9b4dfae790025ebd864ea610abd46d293a17a6c3",
+    "pedestrian_navigation/config/recovery_v1.json": "d8c937b65e55e5304d18955e1e761583fdb79d2c988a3715952b76faff03e7ca",
+    "pedestrian_navigation/config/recovery_v2.json": "555dc33ab8a327d9ef6e44d2512562a5757bd313dee0ec3832c0dd08ca27fa45",
+    "pedestrian_navigation/config/recovery_v3.json": "b7540eaa4b58caad1eb47e00cb235c9cfdeefc619d90e0ac4c0afd179e183b84",
+    "pedestrian_navigation/controllers/navigation_supervisor/navigation_supervisor.py": "6b5c7620e153fc996c9532816e00df63e334700c99cd6d1730da541e8934d9e0",
+    "pedestrian_navigation/development.py": "2374413f1098e6c0e4897418a5052a23e6c3202fca8106968d252739d3ae1429",
+    "pedestrian_navigation/navigation/__init__.py": "56b68ce0f03cb9679bd83aad90b8a941c368a316f5449b4b6640e11d5031d036",
+    "pedestrian_navigation/navigation/core.py": "81bfc3483ae81ea66049744333e8952297b5ae6072935a888f305ac9d863efec",
+    "pedestrian_navigation/navigation/guidance.py": "1141e0597aa0eb2f3887e1666fc34e66cd12106f360f4d6d52e5a441fb39ec4f",
+    "pedestrian_navigation/navigation/pedestrian_behaviors.py": "8cece9aae7d318c4f1adfb475c71d659c3a362cfdba206b593114af37e547c0c",
+    "pedestrian_navigation/navigation/planning.py": "353208efd31201bd25d3ae275493c1a348251bb1817b2538e8de206ab97e19eb",
+    "pedestrian_navigation/navigation/predictive.py": "9837b7ceb0c4a4f9f38d46d3366be5e56506946ecd4ef7bf1b77ded68a6a25c9",
+    "pedestrian_navigation/navigation/reactive.py": "d68035c0fe4f1a3de060e33b06d5c8824564b11b0c509abef32b426c095bd162",
+    "pedestrian_navigation/navigation/recovery_guidance.py": "14bbcc0d9dc5d184c5d0921acfba4c4051535e6e80e8260be541793070648201",
+    "pedestrian_navigation/navigation/recovery_guidance_v2.py": "4808061616b06d3f5d2de2e492d09907f42a22c032c9cec84024bf79faaa2e2c",
+    "pedestrian_navigation/navigation/recovery_planning.py": "0c8baeb14878137c6c10cb0018efb874a721ed685506f08e823051ce95f2e11e",
+    "pedestrian_navigation/navigation/routing.py": "cb4a91ff5344817667bd8dac987844213b27f172bea2eb632bcd5572dc776b29",
+    "pedestrian_navigation/navigation/scenarios.py": "2693aa55477cc82b4f9eb40095cb84dbe1995970f187d1cf1885238621b536a9",
+    "pedestrian_navigation/run.py": "29ddf9411170ef6d9bce67b86c659ad10da82a2b34fb077d517c23968fc5c917",
+    "pedestrian_navigation/tests/test_navigation.py": "9f988d9c8188011f9334214c0f89f48700649148c8702fbf613da5ce3a26299e",
+    "pedestrian_navigation/tools/__init__.py": "e2b630a0154a1e1d0454efc86ca0c9fab56968115295aa567d023a0a34771815",
+    "pedestrian_navigation/tools/analyze_experiment.py": "b2733977efea9d3a92312c07fccc4dcd08ff5df4079b410aa204eebe4180ebf1",
+    "pedestrian_navigation/tools/experiment_integrity.py": "92c7cb867931149ac56d8be5d8d0cae2dabd204b34f4674322418719bf3330c2",
+    "pedestrian_navigation/tools/export_paired_summary.py": "9ba3a9aa43d95a9e7645fdfd70de07af954137afaa03cd46c574429bf708fc22",
+    "pedestrian_navigation/tools/plot_development.py": "9cb2a9e05ef25bba7760fd245f8c3e5b60e1cd00dcdcf4d69210648572f27a71",
+    "pedestrian_navigation/tools/run_experiment.py": "765a2ca53da8110d8fd4fa1d0deda63000895204df53e71da936811e419b1be7",
+    "pedestrian_navigation/tools/run_multi_development.py": "d4209566d43568752d81649b85c9fd9d125b61691d18dc79029445f32bd82dbc",
+    "pedestrian_navigation/tools/run_pairs.py": "1ba19736e7e23d8af544bb528dcf1b9291e23e8671143c499985048376cd8b79",
+    "pedestrian_navigation/worlds/walkway.wbt": "88379c67ebe880cb09a64b51dc814b5d68c61e5f80bc4ea46c3f8feabb037a2c",
+    "pednav/__init__.py": "e96da17c8a5476e4feb40f5ccd6437b04e5583a2485bc407da8b33053db96bb9",
+    "pednav/analysis.py": "ffdd154a13b01ea86090a8b77018bc57b871a9e03b17f10cd0ae63a24a03de58",
+    "pednav/core.py": "58cd8551bd292f9213b3637f2d4a065bc7a961447ccef89625c103240cd98450",
+    "pednav/runner.py": "bed694e48b0a487ec51ba854bc6deffe3be50ba858f8df019fc21b0d462da901",
+    "pednav/scenarios.py": "6c681f0c7a00a620feaded9b08f8b28e133fcb18659552c3f09c20893e26ecb1",
+    "pednav/sophia/__init__.py": "70db8c6d01349c47e4b4e60e4b25a2238373c7c0ca34003833eb53b016b9f596",
+    "pednav/sophia/analysis.py": "3929698aa828eff60d93f9fc30a4b713e16d78c34ef04e00e1f770e88b3650a9",
+    "pednav/sophia/controller.py": "e928465e1b801a74f2ff24a2ca2125628734803c0d556d07f2ca0e396eb8fb25",
+    "pednav/sophia/estimation.py": "45f7c779c3f801ab003f1dd689dfea7f69eeb61d599b9051601536f576cad981",
+    "pednav/sophia/interface.py": "c6b7c0ba377d77cfd5409a39b4428c386d7f7905fa1dd1c829b01c73bb8cda2e",
+    "pytest.ini": "e51f3f19ab881e681f4e1070535ae69c5906ea62025f7f145848b46a26c3a56e",
+    "requirements.txt": "2e159777a523238e9b5fd3f97eb1d4ebc871605dbeb0433233eda10c426ba4ab",
+    "scripts/sophia_analyze.py": "8cdab0a1c96de8375603c5a5735cdc867382448db3c096f36d597bd36e1675d1",
+    "scripts/sophia_smoke.py": "63391cfafb9789af0bf61f005f0961dda8b46f22b40cf824d8461878473a1080",
+    "tests/test_experiment_integrity.py": "69b0652fbb63dd530ade23169d3584c4d61dafe21d1e424f8dc7c946b152e9bd",
+    "tests/test_experiment_tables.py": "5dfd0478b86a35d92c8994a2d1e34924a610ac2e4499c0bfdd57e126d180bbda",
+    "tests/test_multipedestrians.py": "69b8dd165dd262f0f687ca15ae5f82378778dad070095f845201ba95ca618975",
+    "tests/test_recovery_guidance.py": "8521cd8f54babd9a1bd752d3229e9398832395853fd6d5e0c06341081701bcc8",
+    "tests/test_recovery_guidance_v2.py": "6d1d45c5894a595879674e62208b492dccb77d36f004ba4382e85103d7790583",
+    "tests/test_recovery_planning.py": "8d3313695f7157a94f6d0eb092eab8f8938000e0a20671c1ea2f05373ebb479d",
+    "tests/test_recovery_v3.py": "3c39ff10d3355b459920fcd1eecc686040ceccd8ec0f3b34b9655b1a42784e28",
+    "tests/test_sophia.py": "1707dd4cd04145e0402126808005875d51a1890447c34c3ec9ff7ebe685e1f74",
+    "tests/test_sophia_analysis.py": "3f76068de8b9ce85d52705077573481792678eba5cd4ea8129c4ffa7e6520ec2",
+    "tests/test_webots_cache.py": "a8e0a3801ee4ace764271e87942e1029168147734608b1792feec8fa2c446d4e",
+    "tests/test_webots_export.py": "ed62bd99a79391af822e757a2712f39dc569b3d20ba0b75c0e1c5b7f6518c790",
+    "tests/test_webots_integration.py": "6b7a83cefd50b9cd5ccbef0d797112786f96f42dcee7dbc966288d17f047c97e"
+  },
+  "method": "Existing development.simulate; choose() and command() instrumented in memory only. The original guide selects a side using baseline geometry; the wrapper changes its target afterward and recomputes corridor clearance. This is not a full re-ranking of every lane for each lead.",
+  "variant_definitions": {
+    "lead_only": "Replace target longitudinal lead only when original lateral target error exceeds 0.25 m.",
+    "wall_persistent": "Keep the first chosen side at the wall-safe lane (+/-0.86 m here) while guidance is active; use the tested negative lead while lateral error exceeds0.08m, then ordinary forward lookahead."
+  },
+  "outcome_interpretation": "timeout at6.016s is requested truncation, not failed delivery. Collision is a real collision in the idealised kinematic model. Floor bound is audited independently because the harness itself does not check longitudinal ground ends.",
+  "results": [
+    {
+      "variant": "lead_only",
+      "lead_m": -0.3,
+      "planner": "reactive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "reactive",
+        "outcome": "timeout",
+        "elapsed_s": 6.0160000000000045,
+        "pose": {
+          "x": -3.2075049736525436,
+          "y": 0.5176328837260269,
+          "yaw": 2.2203148443226337
+        },
+        "waiting_s": 2.3040000000000016,
+        "path_length_m": 0.5863377182359464,
+        "min_pedestrian_clearance_m": 0.11460786995575756,
+        "min_obstacle_clearance_m": 0.6423671162739731,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": true,
+          "pedestrian_1_finishes": true,
+          "pedestrian_2_finishes": true,
+          "pedestrian_3_finishes": true,
+          "pedestrian_4_finishes": true
+        }
+      },
+      "diagnostics": {
+        "control_steps": 94,
+        "infeasible_steps": 35,
+        "cap_override_steps": 49,
+        "minimum_robot_x_m": -3.2075049736525436,
+        "maximum_robot_x_m": -2.9743284929717486,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 8.881784197001252e-16,
+        "max_executed_acceleration_bound_excess": 3.469446951953614e-18,
+        "max_executed_angular_acceleration_bound_excess": 2.7755575615628914e-17,
+        "minimum_selected_model_adjusted_gap_m": 0.20938402536653591,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 59,
+          "null": 35
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "lead_only",
+      "lead_m": -0.3,
+      "planner": "predictive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "predictive",
+        "outcome": "collision",
+        "elapsed_s": 3.712000000000003,
+        "pose": {
+          "x": -3.0,
+          "y": 0.0,
+          "yaw": 0.01024
+        },
+        "waiting_s": 3.712000000000003,
+        "path_length_m": 0.0,
+        "min_pedestrian_clearance_m": -0.02679018470787714,
+        "min_obstacle_clearance_m": 1.1600000000000001,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 58,
+        "infeasible_steps": 57,
+        "cap_override_steps": 0,
+        "minimum_robot_x_m": -3.0,
+        "maximum_robot_x_m": -3.0,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 0.0,
+        "max_executed_angular_acceleration_bound_excess": 0.0,
+        "minimum_selected_model_adjusted_gap_m": 0.5836024425488175,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 1,
+          "null": 57
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "lead_only",
+      "lead_m": -0.5,
+      "planner": "reactive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "reactive",
+        "outcome": "timeout",
+        "elapsed_s": 6.0160000000000045,
+        "pose": {
+          "x": -3.3114437425377345,
+          "y": 0.45903881946806174,
+          "yaw": 2.41608944586745
+        },
+        "waiting_s": 2.3680000000000017,
+        "path_length_m": 0.5811943816094337,
+        "min_pedestrian_clearance_m": 0.05601380569779246,
+        "min_obstacle_clearance_m": 0.7009611805319383,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": true,
+          "pedestrian_1_finishes": true,
+          "pedestrian_2_finishes": true,
+          "pedestrian_3_finishes": true,
+          "pedestrian_4_finishes": true
+        }
+      },
+      "diagnostics": {
+        "control_steps": 94,
+        "infeasible_steps": 33,
+        "cap_override_steps": 51,
+        "minimum_robot_x_m": -3.3114437425377345,
+        "maximum_robot_x_m": -2.9859545897906328,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 8.881784197001252e-16,
+        "max_executed_acceleration_bound_excess": 3.469446951953614e-18,
+        "max_executed_angular_acceleration_bound_excess": 2.7755575615628914e-17,
+        "minimum_selected_model_adjusted_gap_m": 0.20324496237283454,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 61,
+          "null": 33
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "lead_only",
+      "lead_m": -0.5,
+      "planner": "predictive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "predictive",
+        "outcome": "collision",
+        "elapsed_s": 3.712000000000003,
+        "pose": {
+          "x": -3.0,
+          "y": 0.0,
+          "yaw": 0.01024
+        },
+        "waiting_s": 3.712000000000003,
+        "path_length_m": 0.0,
+        "min_pedestrian_clearance_m": -0.02679018470787714,
+        "min_obstacle_clearance_m": 1.1600000000000001,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 58,
+        "infeasible_steps": 57,
+        "cap_override_steps": 0,
+        "minimum_robot_x_m": -3.0,
+        "maximum_robot_x_m": -3.0,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 0.0,
+        "max_executed_angular_acceleration_bound_excess": 0.0,
+        "minimum_selected_model_adjusted_gap_m": 0.6611169455986127,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 1,
+          "null": 57
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "lead_only",
+      "lead_m": -0.7,
+      "planner": "reactive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "reactive",
+        "outcome": "collision",
+        "elapsed_s": 5.120000000000004,
+        "pose": {
+          "x": -3.357546301076036,
+          "y": 0.3991141743883076,
+          "yaw": 2.523515414155503
+        },
+        "waiting_s": 1.536000000000001,
+        "path_length_m": 0.5613628381503064,
+        "min_pedestrian_clearance_m": -0.003182865365356835,
+        "min_obstacle_clearance_m": 0.7608858256116925,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 80,
+        "infeasible_steps": 19,
+        "cap_override_steps": 51,
+        "minimum_robot_x_m": -3.357546301076036,
+        "maximum_robot_x_m": -2.990931830033256,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 8.881784197001252e-16,
+        "max_executed_acceleration_bound_excess": 3.469446951953614e-18,
+        "max_executed_angular_acceleration_bound_excess": 2.7755575615628914e-17,
+        "minimum_selected_model_adjusted_gap_m": 0.20886296878207639,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 61,
+          "null": 19
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "lead_only",
+      "lead_m": -0.7,
+      "planner": "predictive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "predictive",
+        "outcome": "collision",
+        "elapsed_s": 3.712000000000003,
+        "pose": {
+          "x": -3.0,
+          "y": 0.0,
+          "yaw": 0.01024
+        },
+        "waiting_s": 3.712000000000003,
+        "path_length_m": 0.0,
+        "min_pedestrian_clearance_m": -0.02679018470787714,
+        "min_obstacle_clearance_m": 1.1600000000000001,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 58,
+        "infeasible_steps": 57,
+        "cap_override_steps": 0,
+        "minimum_robot_x_m": -3.0,
+        "maximum_robot_x_m": -3.0,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 0.0,
+        "max_executed_angular_acceleration_bound_excess": 0.0,
+        "minimum_selected_model_adjusted_gap_m": 0.7296507261786125,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 1,
+          "null": 57
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "lead_only",
+      "lead_m": -1.0,
+      "planner": "reactive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "reactive",
+        "outcome": "collision",
+        "elapsed_s": 4.800000000000003,
+        "pose": {
+          "x": -3.394372379652337,
+          "y": 0.33282479957591155,
+          "yaw": 2.6323975522389746
+        },
+        "waiting_s": 1.3440000000000007,
+        "path_length_m": 0.5398459309139522,
+        "min_pedestrian_clearance_m": -0.00245163120939329,
+        "min_obstacle_clearance_m": 0.8271752004240885,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 75,
+        "infeasible_steps": 14,
+        "cap_override_steps": 51,
+        "minimum_robot_x_m": -3.394372379652337,
+        "maximum_robot_x_m": -2.9952455780174296,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 8.881784197001252e-16,
+        "max_executed_acceleration_bound_excess": 3.469446951953614e-18,
+        "max_executed_angular_acceleration_bound_excess": 2.7755575615628914e-17,
+        "minimum_selected_model_adjusted_gap_m": 0.21075096840647609,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 61,
+          "null": 14
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "lead_only",
+      "lead_m": -1.0,
+      "planner": "predictive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "predictive",
+        "outcome": "collision",
+        "elapsed_s": 3.712000000000003,
+        "pose": {
+          "x": -3.0,
+          "y": 0.0,
+          "yaw": 0.01024
+        },
+        "waiting_s": 3.712000000000003,
+        "path_length_m": 0.0,
+        "min_pedestrian_clearance_m": -0.02679018470787714,
+        "min_obstacle_clearance_m": 1.1600000000000001,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 58,
+        "infeasible_steps": 57,
+        "cap_override_steps": 0,
+        "minimum_robot_x_m": -3.0,
+        "maximum_robot_x_m": -3.0,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 0.0,
+        "max_executed_angular_acceleration_bound_excess": 0.0,
+        "minimum_selected_model_adjusted_gap_m": 0.8077155094859824,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 1,
+          "null": 57
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "wall_persistent",
+      "lead_m": -0.3,
+      "planner": "reactive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "reactive",
+        "outcome": "timeout",
+        "elapsed_s": 6.0160000000000045,
+        "pose": {
+          "x": -3.1962131899346855,
+          "y": 0.5262861109470328,
+          "yaw": 2.228547462636746
+        },
+        "waiting_s": 2.3040000000000016,
+        "path_length_m": 0.5930873667361023,
+        "min_pedestrian_clearance_m": 0.12326109717676348,
+        "min_obstacle_clearance_m": 0.6337138890529672,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": true,
+          "pedestrian_1_finishes": true,
+          "pedestrian_2_finishes": true,
+          "pedestrian_3_finishes": true,
+          "pedestrian_4_finishes": true
+        }
+      },
+      "diagnostics": {
+        "control_steps": 94,
+        "infeasible_steps": 35,
+        "cap_override_steps": 49,
+        "minimum_robot_x_m": -3.1962131899346855,
+        "maximum_robot_x_m": -2.972118724569218,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 8.881784197001252e-16,
+        "max_executed_acceleration_bound_excess": 3.469446951953614e-18,
+        "max_executed_angular_acceleration_bound_excess": 2.7755575615628914e-17,
+        "minimum_selected_model_adjusted_gap_m": 0.20644276343771667,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 59,
+          "null": 35
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "wall_persistent",
+      "lead_m": -0.3,
+      "planner": "predictive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "predictive",
+        "outcome": "collision",
+        "elapsed_s": 3.712000000000003,
+        "pose": {
+          "x": -3.0,
+          "y": 0.0,
+          "yaw": 0.01024
+        },
+        "waiting_s": 3.712000000000003,
+        "path_length_m": 0.0,
+        "min_pedestrian_clearance_m": -0.02679018470787714,
+        "min_obstacle_clearance_m": 1.1600000000000001,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 58,
+        "infeasible_steps": 57,
+        "cap_override_steps": 0,
+        "minimum_robot_x_m": -3.0,
+        "maximum_robot_x_m": -3.0,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 0.0,
+        "max_executed_angular_acceleration_bound_excess": 0.0,
+        "minimum_selected_model_adjusted_gap_m": 0.5594201306597588,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 1,
+          "null": 57
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "wall_persistent",
+      "lead_m": -0.5,
+      "planner": "reactive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "reactive",
+        "outcome": "timeout",
+        "elapsed_s": 6.0160000000000045,
+        "pose": {
+          "x": -3.2964646617828546,
+          "y": 0.47501835591941877,
+          "yaw": 2.4317326580559104
+        },
+        "waiting_s": 2.3040000000000016,
+        "path_length_m": 0.592245929039705,
+        "min_pedestrian_clearance_m": 0.07199334214914949,
+        "min_obstacle_clearance_m": 0.6849816440805813,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": true,
+          "pedestrian_1_finishes": true,
+          "pedestrian_2_finishes": true,
+          "pedestrian_3_finishes": true,
+          "pedestrian_4_finishes": true
+        }
+      },
+      "diagnostics": {
+        "control_steps": 94,
+        "infeasible_steps": 33,
+        "cap_override_steps": 51,
+        "minimum_robot_x_m": -3.2964646617828546,
+        "maximum_robot_x_m": -2.981918269173992,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 3.469446951953614e-18,
+        "max_executed_angular_acceleration_bound_excess": 2.7755575615628914e-17,
+        "minimum_selected_model_adjusted_gap_m": 0.20065293984313548,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 61,
+          "null": 33
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "wall_persistent",
+      "lead_m": -0.5,
+      "planner": "predictive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "predictive",
+        "outcome": "collision",
+        "elapsed_s": 3.712000000000003,
+        "pose": {
+          "x": -3.0,
+          "y": 0.0,
+          "yaw": 0.01024
+        },
+        "waiting_s": 3.712000000000003,
+        "path_length_m": 0.0,
+        "min_pedestrian_clearance_m": -0.02679018470787714,
+        "min_obstacle_clearance_m": 1.1600000000000001,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 58,
+        "infeasible_steps": 57,
+        "cap_override_steps": 0,
+        "minimum_robot_x_m": -3.0,
+        "maximum_robot_x_m": -3.0,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 0.0,
+        "max_executed_angular_acceleration_bound_excess": 0.0,
+        "minimum_selected_model_adjusted_gap_m": 0.6238565051527727,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 1,
+          "null": 57
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "wall_persistent",
+      "lead_m": -0.7,
+      "planner": "reactive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "reactive",
+        "outcome": "timeout",
+        "elapsed_s": 6.0160000000000045,
+        "pose": {
+          "x": -3.3490729238334263,
+          "y": 0.41356862438529357,
+          "yaw": 2.5382466060205795
+        },
+        "waiting_s": 2.3680000000000017,
+        "path_length_m": 0.5726684494570358,
+        "min_pedestrian_clearance_m": 0.01054361061502429,
+        "min_obstacle_clearance_m": 0.7464313756147064,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": true,
+          "pedestrian_1_finishes": true,
+          "pedestrian_2_finishes": true,
+          "pedestrian_3_finishes": true,
+          "pedestrian_4_finishes": true
+        }
+      },
+      "diagnostics": {
+        "control_steps": 94,
+        "infeasible_steps": 33,
+        "cap_override_steps": 51,
+        "minimum_robot_x_m": -3.3490729238334263,
+        "maximum_robot_x_m": -2.9875327021462788,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 8.881784197001252e-16,
+        "max_executed_acceleration_bound_excess": 3.469446951953614e-18,
+        "max_executed_angular_acceleration_bound_excess": 2.7755575615628914e-17,
+        "minimum_selected_model_adjusted_gap_m": 0.20888526893840476,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 61,
+          "null": 33
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "wall_persistent",
+      "lead_m": -0.7,
+      "planner": "predictive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "predictive",
+        "outcome": "collision",
+        "elapsed_s": 3.712000000000003,
+        "pose": {
+          "x": -3.0,
+          "y": 0.0,
+          "yaw": 0.01024
+        },
+        "waiting_s": 3.712000000000003,
+        "path_length_m": 0.0,
+        "min_pedestrian_clearance_m": -0.02679018470787714,
+        "min_obstacle_clearance_m": 1.1600000000000001,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 58,
+        "infeasible_steps": 57,
+        "cap_override_steps": 0,
+        "minimum_robot_x_m": -3.0,
+        "maximum_robot_x_m": -3.0,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 0.0,
+        "max_executed_angular_acceleration_bound_excess": 0.0,
+        "minimum_selected_model_adjusted_gap_m": 0.6861210113164468,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 1,
+          "null": 57
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "wall_persistent",
+      "lead_m": -1.0,
+      "planner": "reactive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "reactive",
+        "outcome": "collision",
+        "elapsed_s": 4.864000000000003,
+        "pose": {
+          "x": -3.3886288235706687,
+          "y": 0.3475644053132661,
+          "yaw": 2.6432825152745685
+        },
+        "waiting_s": 1.3440000000000007,
+        "path_length_m": 0.550470440847483,
+        "min_pedestrian_clearance_m": -0.009399496433191767,
+        "min_obstacle_clearance_m": 0.812435594686734,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 76,
+        "infeasible_steps": 15,
+        "cap_override_steps": 51,
+        "minimum_robot_x_m": -3.3886288235706687,
+        "maximum_robot_x_m": -2.9927599248453145,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 8.881784197001252e-16,
+        "max_executed_acceleration_bound_excess": 3.469446951953614e-18,
+        "max_executed_angular_acceleration_bound_excess": 2.7755575615628914e-17,
+        "minimum_selected_model_adjusted_gap_m": 0.2117338328279078,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 61,
+          "null": 15
+        }
+      },
+      "passes_six_second_geometry_check": false
+    },
+    {
+      "variant": "wall_persistent",
+      "lead_m": -1.0,
+      "planner": "predictive",
+      "measurements": {
+        "engine": "kinematic_development",
+        "family": "multi_oncoming_5",
+        "seed": 56,
+        "planner": "predictive",
+        "outcome": "collision",
+        "elapsed_s": 3.712000000000003,
+        "pose": {
+          "x": -3.0,
+          "y": 0.0,
+          "yaw": 0.01024
+        },
+        "waiting_s": 3.712000000000003,
+        "path_length_m": 0.0,
+        "min_pedestrian_clearance_m": -0.02679018470787714,
+        "min_obstacle_clearance_m": 1.1600000000000001,
+        "clearance_violation": true,
+        "events_reached": {
+          "pedestrian_0_finishes": false,
+          "pedestrian_1_finishes": false,
+          "pedestrian_2_finishes": false,
+          "pedestrian_3_finishes": false,
+          "pedestrian_4_finishes": false
+        }
+      },
+      "diagnostics": {
+        "control_steps": 58,
+        "infeasible_steps": 57,
+        "cap_override_steps": 0,
+        "minimum_robot_x_m": -3.0,
+        "maximum_robot_x_m": -3.0,
+        "max_executed_velocity_bound_excess": 0.0,
+        "max_executed_yaw_bound_excess": 0.0,
+        "max_executed_wheel_bound_excess": 0.0,
+        "max_executed_acceleration_bound_excess": 0.0,
+        "max_executed_angular_acceleration_bound_excess": 0.0,
+        "minimum_selected_model_adjusted_gap_m": 0.7632139909859759,
+        "within_longitudinal_ground_extent": true,
+        "continuation_policies": {
+          "target_tracking": 1,
+          "null": 57
+        }
+      },
+      "passes_six_second_geometry_check": false
+    }
+  ],
+  "frozen_source_unchanged_after": true,
+  "changed_source_paths": []
+}

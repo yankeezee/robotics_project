@@ -59,6 +59,20 @@ class Parameters:
     pedestrian_pass_clearance: float = 0.45
     passing_lookahead: float = 0.40
     pedestrian_model_buffer: float = 0.10  # Extra planning reserve; evaluation stays at 0.20 m.
+    recovery_enabled: bool = False  # Explicit new shared-controller version; legacy remains default.
+    recovery_yield_edges: bool = False
+    recovery_turn_before_drive: bool = False
+    recovery_velocity_samples: int = 7
+    recovery_yaw_samples: int = 13
+    recovery_sidestep_lead: float = 0.18
+    recovery_soft_model_buffer: bool = False
+    recovery_drive_during_turn: bool = False
+    recovery_heading_gain: float = 2.5
+    recovery_lane_primitive: bool = False
+    recovery_dynamic_escape: bool = False
+    recovery_primitive_nearest_side: bool = False
+    recovery_primitive_cruise_priority: bool = False
+    recovery_goal_shortcut: bool = False
 
 
 class Planner(Protocol):

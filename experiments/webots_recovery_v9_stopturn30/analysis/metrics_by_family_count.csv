@@ -1,0 +1,3 @@
+family,pedestrians,planner,n,successes,success_rate,collisions,timeouts,clearance_violations,both_success_pairs,median_travel_time_both_success_s,median_path_both_success_m,median_min_gap_all_m,worst_gap_all_m,median_wait_all_s,median_wait_both_success_s
+stop_turn,5,reactive,1,1,1.0,0,0,0,1,52.480000000000004,6.316142495836472,0.41656095413554217,0.41656095413554217,12.160000000000009,12.160000000000009
+stop_turn,5,predictive,1,1,1.0,0,0,0,1,52.480000000000004,6.316216484310504,0.41656095413554217,0.41656095413554217,12.160000000000009,12.160000000000009

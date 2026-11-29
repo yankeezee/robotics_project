@@ -1,0 +1,372 @@
+{
+  "kind": "Offline kinematic feasible-trajectory search; no Webots and no live planner changes",
+  "seed": 56,
+  "scenario": "multi_oncoming_5",
+  "dt_s": 0.064,
+  "physical": {
+    "wheel_radius": 0.033,
+    "wheel_separation": 0.16,
+    "max_wheel_speed": 6.67,
+    "robot_radius": 0.14,
+    "max_speed": 0.2,
+    "max_turn_rate": 1.5,
+    "max_acceleration": 0.35,
+    "max_angular_acceleration": 2.5,
+    "safety_margin": 0.2,
+    "horizon": 2.0,
+    "rollout_step": 0.1,
+    "goal_tolerance": 0.25,
+    "timeout": 120.0,
+    "waiting_speed": 0.01,
+    "route_buffer": 0.1,
+    "pedestrian_slowdown_distance": 1.5,
+    "pedestrian_detour_distance": 4.0,
+    "pedestrian_pass_clearance": 0.45,
+    "passing_lookahead": 0.4,
+    "pedestrian_model_buffer": 0.1,
+    "recovery_enabled": false,
+    "recovery_yield_edges": false,
+    "recovery_turn_before_drive": false,
+    "recovery_velocity_samples": 7,
+    "recovery_yaw_samples": 13,
+    "recovery_sidestep_lead": 0.18
+  },
+  "results": [
+    {
+      "angle": 1.4,
+      "gate": 0.5,
+      "min_gap": 0.2009269012616134,
+      "wall_gap": 0.5353395345166202,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.4,
+      "gate": 0.6,
+      "min_gap": 0.20236369739003435,
+      "wall_gap": 0.44704300429713895,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.4,
+      "gate": 0.65,
+      "min_gap": 0.20236369739003435,
+      "wall_gap": 0.3965879704779628,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.4,
+      "gate": 0.7,
+      "min_gap": 0.20236369739003435,
+      "wall_gap": 0.34613293668261125,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.4,
+      "gate": 0.75,
+      "min_gap": 0.20236369739003435,
+      "wall_gap": 0.29567790485338674,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.4,
+      "gate": 0.8,
+      "min_gap": 0.20236369739003435,
+      "wall_gap": 0.24990882457480934,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.6,
+      "gate": 0.5,
+      "min_gap": 0.21699792497517578,
+      "wall_gap": 0.5313229455806739,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.6,
+      "gate": 0.6,
+      "min_gap": 0.22768055051511438,
+      "wall_gap": 0.42896642776195004,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.6,
+      "gate": 0.65,
+      "min_gap": 0.22768055051511438,
+      "wall_gap": 0.3777882536164471,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.6,
+      "gate": 0.7,
+      "min_gap": 0.22768055051511438,
+      "wall_gap": 0.3266100884166181,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.6,
+      "gate": 0.75,
+      "min_gap": 0.22768055051511438,
+      "wall_gap": 0.27830391811029165,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.6,
+      "gate": 0.8,
+      "min_gap": 0.22768055051511438,
+      "wall_gap": 0.23859758123259722,
+      "min_x": -3.0,
+      "feasible": false
+    },
+    {
+      "angle": 1.8,
+      "gate": 0.5,
+      "min_gap": 0.22810620478588772,
+      "wall_gap": 0.5086334911720862,
+      "min_x": -3.045936424477465,
+      "feasible": false
+    },
+    {
+      "angle": 1.8,
+      "gate": 0.6,
+      "min_gap": 0.23683885959777007,
+      "wall_gap": 0.4089117267411554,
+      "min_x": -3.06920188270339,
+      "feasible": false
+    },
+    {
+      "angle": 1.8,
+      "gate": 0.65,
+      "min_gap": 0.23683885959777007,
+      "wall_gap": 0.359050734647259,
+      "min_x": -3.0808346293574806,
+      "feasible": false
+    },
+    {
+      "angle": 1.8,
+      "gate": 0.7,
+      "min_gap": 0.23683885959777007,
+      "wall_gap": 0.3143156939858147,
+      "min_x": -3.092467373411201,
+      "feasible": false
+    },
+    {
+      "angle": 1.8,
+      "gate": 0.75,
+      "min_gap": 0.23683885959777007,
+      "wall_gap": 0.278225381137053,
+      "min_x": -3.1041001206450782,
+      "feasible": false
+    },
+    {
+      "angle": 1.8,
+      "gate": 0.8,
+      "min_gap": 0.23683885959777007,
+      "wall_gap": 0.24915964405893865,
+      "min_x": -3.1157328678912903,
+      "feasible": false
+    },
+    {
+      "angle": 2.0,
+      "gate": 0.5,
+      "min_gap": 0.2194203314742783,
+      "wall_gap": 0.5067831872982909,
+      "min_x": -3.151625788708781,
+      "feasible": false
+    },
+    {
+      "angle": 2.0,
+      "gate": 0.6,
+      "min_gap": 0.2286040561005792,
+      "wall_gap": 0.40371588627339594,
+      "min_x": -3.1995658204549122,
+      "feasible": false
+    },
+    {
+      "angle": 2.0,
+      "gate": 0.65,
+      "min_gap": 0.2286040561005792,
+      "wall_gap": 0.3667776339477421,
+      "min_x": -3.2208725380055165,
+      "feasible": false
+    },
+    {
+      "angle": 2.0,
+      "gate": 0.7,
+      "min_gap": 0.2286040561005792,
+      "wall_gap": 0.3379747715206708,
+      "min_x": -3.24217925755806,
+      "feasible": false
+    },
+    {
+      "angle": 2.0,
+      "gate": 0.75,
+      "min_gap": 0.2286040561005792,
+      "wall_gap": 0.3093886209855865,
+      "min_x": -3.2688126550760894,
+      "feasible": false
+    },
+    {
+      "angle": 2.0,
+      "gate": 0.8,
+      "min_gap": 0.2286040561005792,
+      "wall_gap": 0.2916390369341302,
+      "min_x": -3.2877775934208078,
+      "feasible": false
+    },
+    {
+      "angle": 2.2,
+      "gate": 0.5,
+      "min_gap": 0.19963276156950782,
+      "wall_gap": 0.4967154070957761,
+      "min_x": -3.281717966976393,
+      "feasible": false
+    },
+    {
+      "angle": 2.2,
+      "gate": 0.6,
+      "min_gap": 0.20067123372763818,
+      "wall_gap": 0.4324346760199109,
+      "min_x": -3.3495133175059095,
+      "feasible": false
+    },
+    {
+      "angle": 2.2,
+      "gate": 0.65,
+      "min_gap": 0.20067123372763818,
+      "wall_gap": 0.4103900616651355,
+      "min_x": -3.3871773889732935,
+      "feasible": false
+    },
+    {
+      "angle": 2.2,
+      "gate": 0.7,
+      "min_gap": 0.20067123372763818,
+      "wall_gap": 0.39154497867939,
+      "min_x": -3.420250713109139,
+      "feasible": false
+    },
+    {
+      "angle": 2.2,
+      "gate": 0.75,
+      "min_gap": 0.20067123372763818,
+      "wall_gap": 0.3835384413475027,
+      "min_x": -3.434055553470835,
+      "feasible": false
+    },
+    {
+      "angle": 2.2,
+      "gate": 0.8,
+      "min_gap": 0.20067123372763818,
+      "wall_gap": 0.38344049252808043,
+      "min_x": -3.4345232170070186,
+      "feasible": false
+    },
+    {
+      "angle": 2.4,
+      "gate": 0.5,
+      "min_gap": 0.14942407319953255,
+      "wall_gap": 0.5333679810829914,
+      "min_x": -3.4473675597130535,
+      "feasible": false
+    },
+    {
+      "angle": 2.4,
+      "gate": 0.6,
+      "min_gap": 0.14942407319953255,
+      "wall_gap": 0.5080028261479218,
+      "min_x": -3.5358341422644313,
+      "feasible": false
+    },
+    {
+      "angle": 2.4,
+      "gate": 0.65,
+      "min_gap": 0.14942407319953255,
+      "wall_gap": 0.5045484900654889,
+      "min_x": -3.5465583704960695,
+      "feasible": false
+    },
+    {
+      "angle": 2.4,
+      "gate": 0.7,
+      "min_gap": 0.14942407319953255,
+      "wall_gap": 0.5045484900654889,
+      "min_x": -3.5465583704960695,
+      "feasible": false
+    },
+    {
+      "angle": 2.4,
+      "gate": 0.75,
+      "min_gap": 0.14942407319953255,
+      "wall_gap": 0.5045484900654889,
+      "min_x": -3.5465583704960695,
+      "feasible": false
+    },
+    {
+      "angle": 2.4,
+      "gate": 0.8,
+      "min_gap": 0.14942407319953255,
+      "wall_gap": 0.5045484900654889,
+      "min_x": -3.5465583704960695,
+      "feasible": false
+    },
+    {
+      "angle": 2.6,
+      "gate": 0.5,
+      "min_gap": 0.07171873589254335,
+      "wall_gap": 0.6412094501429385,
+      "min_x": -3.628908014726504,
+      "feasible": false
+    },
+    {
+      "angle": 2.6,
+      "gate": 0.6,
+      "min_gap": 0.07171873589254335,
+      "wall_gap": 0.6413013500649443,
+      "min_x": -3.629376904434989,
+      "feasible": false
+    },
+    {
+      "angle": 2.6,
+      "gate": 0.65,
+      "min_gap": 0.07171873589254335,
+      "wall_gap": 0.6413013500649443,
+      "min_x": -3.629376904434989,
+      "feasible": false
+    },
+    {
+      "angle": 2.6,
+      "gate": 0.7,
+      "min_gap": 0.07171873589254335,
+      "wall_gap": 0.6413013500649443,
+      "min_x": -3.629376904434989,
+      "feasible": false
+    },
+    {
+      "angle": 2.6,
+      "gate": 0.75,
+      "min_gap": 0.07171873589254335,
+      "wall_gap": 0.6413013500649443,
+      "min_x": -3.629376904434989,
+      "feasible": false
+    },
+    {
+      "angle": 2.6,
+      "gate": 0.8,
+      "min_gap": 0.07171873589254335,
+      "wall_gap": 0.6413013500649443,
+      "min_x": -3.629376904434989,
+      "feasible": false
+    }
+  ]
+}

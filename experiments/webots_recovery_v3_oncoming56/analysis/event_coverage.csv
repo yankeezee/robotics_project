@@ -1,0 +1,11 @@
+scenario,seed,planner,outcome,event,reached
+multi_oncoming_5,56,predictive,collision,pedestrian_0_finishes,False
+multi_oncoming_5,56,predictive,collision,pedestrian_1_finishes,False
+multi_oncoming_5,56,predictive,collision,pedestrian_2_finishes,False
+multi_oncoming_5,56,predictive,collision,pedestrian_3_finishes,False
+multi_oncoming_5,56,predictive,collision,pedestrian_4_finishes,False
+multi_oncoming_5,56,reactive,timeout,pedestrian_0_finishes,True
+multi_oncoming_5,56,reactive,timeout,pedestrian_1_finishes,True
+multi_oncoming_5,56,reactive,timeout,pedestrian_2_finishes,True
+multi_oncoming_5,56,reactive,timeout,pedestrian_3_finishes,True
+multi_oncoming_5,56,reactive,timeout,pedestrian_4_finishes,True

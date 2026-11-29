@@ -1,0 +1,34 @@
+{
+  "trials": [
+    {
+      "family": "multi_stop_turn_5",
+      "seed": 30,
+      "planner": "reactive",
+      "samples": 821,
+      "max_pedestrian_script_error_m": 4.551914400963142e-15,
+      "max_command_limit_violation": 2.7755575615628914e-17,
+      "raw_metrics_verified": true
+    },
+    {
+      "family": "multi_stop_turn_5",
+      "seed": 30,
+      "planner": "predictive",
+      "samples": 821,
+      "max_pedestrian_script_error_m": 4.551914400963142e-15,
+      "max_command_limit_violation": 8.881784197001252e-16,
+      "raw_metrics_verified": true
+    }
+  ],
+  "pairs": [
+    {
+      "family": "multi_stop_turn_5",
+      "seed": 30,
+      "scenario_sha256": "d4fcbee9cf43802f0e0f7061f47fd213b7f451539d1a6ac8f81610ea0707aacf",
+      "max_initial_state_difference": 0.0,
+      "identical_configuration": true,
+      "identical_source": true,
+      "identical_environment": true
+    }
+  ],
+  "errors": []
+}

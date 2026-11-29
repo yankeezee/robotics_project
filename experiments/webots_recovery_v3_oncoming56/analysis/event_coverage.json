@@ -1,0 +1,82 @@
+[
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "predictive",
+    "outcome": "collision",
+    "event": "pedestrian_0_finishes",
+    "reached": false
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "predictive",
+    "outcome": "collision",
+    "event": "pedestrian_1_finishes",
+    "reached": false
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "predictive",
+    "outcome": "collision",
+    "event": "pedestrian_2_finishes",
+    "reached": false
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "predictive",
+    "outcome": "collision",
+    "event": "pedestrian_3_finishes",
+    "reached": false
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "predictive",
+    "outcome": "collision",
+    "event": "pedestrian_4_finishes",
+    "reached": false
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "reactive",
+    "outcome": "timeout",
+    "event": "pedestrian_0_finishes",
+    "reached": true
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "reactive",
+    "outcome": "timeout",
+    "event": "pedestrian_1_finishes",
+    "reached": true
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "reactive",
+    "outcome": "timeout",
+    "event": "pedestrian_2_finishes",
+    "reached": true
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "reactive",
+    "outcome": "timeout",
+    "event": "pedestrian_3_finishes",
+    "reached": true
+  },
+  {
+    "scenario": "multi_oncoming_5",
+    "seed": 56,
+    "planner": "reactive",
+    "outcome": "timeout",
+    "event": "pedestrian_4_finishes",
+    "reached": true
+  }
+]

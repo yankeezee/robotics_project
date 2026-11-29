@@ -31,6 +31,21 @@ class VelocitySamplingPlanner:
                parameters.rollout_step, parameters.horizon) <= 0:
             raise ValueError('Acceleration, horizon and rollout-step values must be positive.')
         self.passing = PassingPreference(parameters)
+        self.recovery_guidance = None
+        if parameters.recovery_enabled:
+            if parameters.recovery_yield_edges:
+                from .recovery_guidance_v2 import RecoveryGuidanceV2
+                self.recovery_guidance = RecoveryGuidanceV2(parameters)
+            else:
+                from .recovery_guidance import RecoveryGuidance
+                self.recovery_guidance = RecoveryGuidance(parameters)
+            if (isinstance(parameters.recovery_velocity_samples,bool) or
+                not isinstance(parameters.recovery_velocity_samples,int) or
+                parameters.recovery_velocity_samples < 2 or
+                isinstance(parameters.recovery_yaw_samples,bool) or
+                not isinstance(parameters.recovery_yaw_samples,int) or
+                parameters.recovery_yaw_samples < 2):
+                raise ValueError('Recovery sampling counts must be integers >=2')
         self.diagnostics = {}
         self._position_cache = {}
         self._cache_observation = None
@@ -85,6 +100,9 @@ class VelocitySamplingPlanner:
         if math.dist((obs.pose.x, obs.pose.y), obs.goal) <= p.goal_tolerance:
             self.diagnostics = {'mode': 'goal_braking'}
             return brake(previous, dt, p)
+        if p.recovery_enabled:
+            from .recovery_planning import recovery_command
+            return recovery_command(self, obs, previous, dt)
         target = self.passing.target(obs)
         limit = proximity_speed_limit(obs, p)
         low = max(0.0, previous.v-p.max_acceleration*dt)

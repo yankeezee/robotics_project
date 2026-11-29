@@ -1,0 +1,6 @@
+plot_qa/
+pdf_render/
+video/preview.mp4
+video/preview_manifest.json
+video/render.log
+video/encoding.log

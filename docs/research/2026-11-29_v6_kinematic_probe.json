@@ -1,0 +1,138 @@
+{
+  "kind": "Six-second kinematic probe, not Webots",
+  "parameters": {
+    "wheel_radius": 0.033,
+    "wheel_separation": 0.16,
+    "max_wheel_speed": 6.67,
+    "robot_radius": 0.14,
+    "max_speed": 0.2,
+    "max_turn_rate": 1.5,
+    "max_acceleration": 0.35,
+    "max_angular_acceleration": 2.5,
+    "safety_margin": 0.2,
+    "horizon": 4.0,
+    "rollout_step": 0.1,
+    "goal_tolerance": 0.25,
+    "timeout": 6,
+    "waiting_speed": 0.01,
+    "route_buffer": 0.1,
+    "pedestrian_slowdown_distance": 1.5,
+    "pedestrian_detour_distance": 4.0,
+    "pedestrian_pass_clearance": 0.45,
+    "passing_lookahead": 0.4,
+    "pedestrian_model_buffer": 0.1,
+    "recovery_enabled": true,
+    "recovery_yield_edges": true,
+    "recovery_turn_before_drive": false,
+    "recovery_velocity_samples": 3,
+    "recovery_yaw_samples": 7,
+    "recovery_sidestep_lead": -0.18,
+    "recovery_soft_model_buffer": true,
+    "recovery_drive_during_turn": true,
+    "recovery_heading_gain": 6.0,
+    "recovery_lane_primitive": true,
+    "recovery_dynamic_escape": true
+  },
+  "results": [
+    {
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 30,
+      "planner": "reactive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.0699629669961634,
+        "y": 0.8226484604494788,
+        "yaw": 0.3792000006671786
+      },
+      "waiting_s": 0.0,
+      "path_length_m": 0.9131565709612167,
+      "min_pedestrian_clearance_m": 0.4068364474038877,
+      "min_obstacle_clearance_m": 0.3373515395505212,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": false,
+        "pedestrian_1_finishes": false,
+        "pedestrian_2_finishes": false,
+        "pedestrian_3_finishes": false,
+        "pedestrian_4_finishes": false
+      }
+    },
+    {
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 30,
+      "planner": "predictive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.0699629669961634,
+        "y": 0.8226484604494788,
+        "yaw": 0.3792000006671786
+      },
+      "waiting_s": 0.0,
+      "path_length_m": 0.9131565709612167,
+      "min_pedestrian_clearance_m": 0.4068364474038877,
+      "min_obstacle_clearance_m": 0.3373515395505212,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": false,
+        "pedestrian_1_finishes": false,
+        "pedestrian_2_finishes": false,
+        "pedestrian_3_finishes": false,
+        "pedestrian_4_finishes": false
+      }
+    },
+    {
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 56,
+      "planner": "reactive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.0064632911443465,
+        "y": 0.7015884049027186,
+        "yaw": -0.21599986232523882
+      },
+      "waiting_s": 0.0,
+      "path_length_m": 0.8140367997345599,
+      "min_pedestrian_clearance_m": 0.21293668410200428,
+      "min_obstacle_clearance_m": 0.45643915864552576,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": true,
+        "pedestrian_1_finishes": true,
+        "pedestrian_2_finishes": true,
+        "pedestrian_3_finishes": true,
+        "pedestrian_4_finishes": true
+      }
+    },
+    {
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 56,
+      "planner": "predictive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.0064632911443465,
+        "y": 0.7015884049027186,
+        "yaw": -0.21599986232523882
+      },
+      "waiting_s": 0.0,
+      "path_length_m": 0.8140367997345599,
+      "min_pedestrian_clearance_m": 0.21293668410200428,
+      "min_obstacle_clearance_m": 0.45643915864552576,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": true,
+        "pedestrian_1_finishes": true,
+        "pedestrian_2_finishes": true,
+        "pedestrian_3_finishes": true,
+        "pedestrian_4_finishes": true
+      }
+    }
+  ]
+}

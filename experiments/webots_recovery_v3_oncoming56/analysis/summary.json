@@ -1,0 +1,47 @@
+{
+  "phase": "development",
+  "metrics": [
+    {
+      "family": "oncoming",
+      "pedestrians": 5,
+      "planner": "reactive",
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "collisions": 0,
+      "timeouts": 1,
+      "clearance_violations": 1,
+      "both_success_pairs": 0,
+      "median_travel_time_both_success_s": null,
+      "median_path_both_success_m": null,
+      "median_min_gap_all_m": 0.14359478141411253,
+      "worst_gap_all_m": 0.14359478141411253,
+      "median_wait_all_s": 115.90399999999433,
+      "median_wait_both_success_s": null
+    },
+    {
+      "family": "oncoming",
+      "pedestrians": 5,
+      "planner": "predictive",
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "collisions": 1,
+      "timeouts": 0,
+      "clearance_violations": 1,
+      "both_success_pairs": 0,
+      "median_travel_time_both_success_s": null,
+      "median_path_both_success_m": null,
+      "median_min_gap_all_m": -0.028400872674698596,
+      "worst_gap_all_m": -0.028400872674698596,
+      "median_wait_all_s": 3.712000000000003,
+      "median_wait_both_success_s": null
+    }
+  ],
+  "event_counts": {
+    "reached": 5,
+    "declared": 10
+  },
+  "populations": "Success/collisions/timeouts/gaps/waiting: all outcomes. Travel time/path: only jointly successful pairs.",
+  "interpretation": "Descriptive results; neither independent effect of population count nor causal ablation claimed."
+}

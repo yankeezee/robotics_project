@@ -1,0 +1,83 @@
+{
+  "status": "complete",
+  "completed_runs": 2,
+  "expected_runs": 2,
+  "completed_pairs": 1,
+  "completed": [
+    {
+      "job": [
+        "multi_stop_turn_5",
+        30,
+        "predictive"
+      ],
+      "result": {
+        "scenario": "multi_stop_turn_5",
+        "seed": 30,
+        "planner": "predictive",
+        "outcome": "success",
+        "elapsed_s": 52.480000000000004,
+        "path_length_m": 6.316216484310504,
+        "waiting_s": 12.160000000000009,
+        "min_pedestrian_clearance_m": 0.41656095413554217,
+        "min_obstacle_clearance_m": 1.0352716353276032,
+        "clearance_violation": false,
+        "events_reached": {
+          "pedestrian_0_stops": true,
+          "pedestrian_0_turns": true,
+          "pedestrian_0_clears": true,
+          "pedestrian_1_stops": true,
+          "pedestrian_1_turns": true,
+          "pedestrian_1_clears": true,
+          "pedestrian_2_stops": true,
+          "pedestrian_2_turns": true,
+          "pedestrian_2_clears": true,
+          "pedestrian_3_stops": true,
+          "pedestrian_3_turns": true,
+          "pedestrian_3_clears": true,
+          "pedestrian_4_stops": true,
+          "pedestrian_4_turns": true,
+          "pedestrian_4_clears": true
+        },
+        "collision_definition": "conservative circle overlap or walkway wall overlap"
+      }
+    },
+    {
+      "job": [
+        "multi_stop_turn_5",
+        30,
+        "reactive"
+      ],
+      "result": {
+        "scenario": "multi_stop_turn_5",
+        "seed": 30,
+        "planner": "reactive",
+        "outcome": "success",
+        "elapsed_s": 52.480000000000004,
+        "path_length_m": 6.316142495836472,
+        "waiting_s": 12.160000000000009,
+        "min_pedestrian_clearance_m": 0.41656095413554217,
+        "min_obstacle_clearance_m": 1.035215813737827,
+        "clearance_violation": false,
+        "events_reached": {
+          "pedestrian_0_stops": true,
+          "pedestrian_0_turns": true,
+          "pedestrian_0_clears": true,
+          "pedestrian_1_stops": true,
+          "pedestrian_1_turns": true,
+          "pedestrian_1_clears": true,
+          "pedestrian_2_stops": true,
+          "pedestrian_2_turns": true,
+          "pedestrian_2_clears": true,
+          "pedestrian_3_stops": true,
+          "pedestrian_3_turns": true,
+          "pedestrian_3_clears": true,
+          "pedestrian_4_stops": true,
+          "pedestrian_4_turns": true,
+          "pedestrian_4_clears": true
+        },
+        "collision_definition": "conservative circle overlap or walkway wall overlap"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_0_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_0_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_0_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_1_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_1_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_1_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_2_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_2_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_2_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_3_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_3_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_3_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_4_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_4_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "predictive",
+    "outcome": "success",
+    "event": "pedestrian_4_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_0_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_0_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_0_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_1_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_1_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_1_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_2_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_2_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_2_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_3_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_3_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_3_clears",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_4_stops",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_4_turns",
+    "reached": true
+  },
+  {
+    "scenario": "multi_stop_turn_5",
+    "seed": 30,
+    "planner": "reactive",
+    "outcome": "success",
+    "event": "pedestrian_4_clears",
+    "reached": true
+  }
+]

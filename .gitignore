@@ -33,3 +33,6 @@ webots/worlds/current.wbt
 
 # Raw experiment logs are retained locally and published in raw_logs.zip.
 experiments/*/raw/
+
+# Temporary development staging; actual tested source is in navigation/.
+drafts/

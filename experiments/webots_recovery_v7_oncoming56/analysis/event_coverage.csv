@@ -1,0 +1,11 @@
+scenario,seed,planner,outcome,event,reached
+multi_oncoming_5,56,predictive,success,pedestrian_0_finishes,True
+multi_oncoming_5,56,predictive,success,pedestrian_1_finishes,True
+multi_oncoming_5,56,predictive,success,pedestrian_2_finishes,True
+multi_oncoming_5,56,predictive,success,pedestrian_3_finishes,True
+multi_oncoming_5,56,predictive,success,pedestrian_4_finishes,True
+multi_oncoming_5,56,reactive,success,pedestrian_0_finishes,True
+multi_oncoming_5,56,reactive,success,pedestrian_1_finishes,True
+multi_oncoming_5,56,reactive,success,pedestrian_2_finishes,True
+multi_oncoming_5,56,reactive,success,pedestrian_3_finishes,True
+multi_oncoming_5,56,reactive,success,pedestrian_4_finishes,True

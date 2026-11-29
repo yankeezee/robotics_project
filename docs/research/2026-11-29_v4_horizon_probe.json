@@ -1,0 +1,57 @@
+{
+  "kind": "Kinematic six-second horizon-design probe; no Webots",
+  "results": [
+    {
+      "horizon": 6.0,
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 56,
+      "planner": "predictive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.106476333142571,
+        "y": 0.48838718739450115,
+        "yaw": 2.0220286419753095
+      },
+      "waiting_s": 2.1120000000000014,
+      "path_length_m": 0.5470074894963308,
+      "min_pedestrian_clearance_m": 0.04888953350436964,
+      "min_obstacle_clearance_m": 0.6716128126054989,
+      "clearance_violation": true,
+      "events_reached": {
+        "pedestrian_0_finishes": true,
+        "pedestrian_1_finishes": true,
+        "pedestrian_2_finishes": true,
+        "pedestrian_3_finishes": true,
+        "pedestrian_4_finishes": true
+      }
+    },
+    {
+      "horizon": 8.0,
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 56,
+      "planner": "predictive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.1059968815099364,
+        "y": 0.48842004668115613,
+        "yaw": 2.0217850205761323
+      },
+      "waiting_s": 2.1120000000000014,
+      "path_length_m": 0.5471939424065404,
+      "min_pedestrian_clearance_m": 0.048918312654446794,
+      "min_obstacle_clearance_m": 0.6715799533188439,
+      "clearance_violation": true,
+      "events_reached": {
+        "pedestrian_0_finishes": true,
+        "pedestrian_1_finishes": true,
+        "pedestrian_2_finishes": true,
+        "pedestrian_3_finishes": true,
+        "pedestrian_4_finishes": true
+      }
+    }
+  ]
+}

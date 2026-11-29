@@ -1,0 +1,7 @@
+family,pedestrians,seed,reactive_outcome,predictive_outcome,both_success,predictive_minus_reactive_time_s,predictive_minus_reactive_path_m,predictive_minus_reactive_wait_all_s,predictive_minus_reactive_gap_all_m
+crossing,2,30,success,success,True,0.0,-0.021619879270248,0.7040000000000006,0.1361599724517118
+crossing,5,30,collision,collision,False,,,0.9600000000000005,0.005870410253653535
+oncoming,2,30,success,success,True,0.0,0.0,0.0,0.0
+oncoming,5,30,success,collision,False,,,2.2400000000000015,-0.29868685856347615
+stop_turn,2,30,success,success,True,0.1280000000000001,-0.01636656972059125,0.7040000000000006,0.1300132775908011
+stop_turn,5,30,collision,collision,False,,,1.8560000000000014,-0.006768870915248415

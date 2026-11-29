@@ -1,0 +1,136 @@
+{
+  "kind": "Kinematic only; six-second truncation, not goal-outcome evidence",
+  "parameters": {
+    "wheel_radius": 0.033,
+    "wheel_separation": 0.16,
+    "max_wheel_speed": 6.67,
+    "robot_radius": 0.14,
+    "max_speed": 0.2,
+    "max_turn_rate": 1.5,
+    "max_acceleration": 0.35,
+    "max_angular_acceleration": 2.5,
+    "safety_margin": 0.2,
+    "horizon": 4.0,
+    "rollout_step": 0.1,
+    "goal_tolerance": 0.25,
+    "timeout": 6,
+    "waiting_speed": 0.01,
+    "route_buffer": 0.1,
+    "pedestrian_slowdown_distance": 1.5,
+    "pedestrian_detour_distance": 4.0,
+    "pedestrian_pass_clearance": 0.45,
+    "passing_lookahead": 0.4,
+    "pedestrian_model_buffer": 0.1,
+    "recovery_enabled": true,
+    "recovery_yield_edges": true,
+    "recovery_turn_before_drive": false,
+    "recovery_velocity_samples": 3,
+    "recovery_yaw_samples": 7,
+    "recovery_sidestep_lead": -0.18,
+    "recovery_soft_model_buffer": true,
+    "recovery_drive_during_turn": true,
+    "recovery_heading_gain": 6.0
+  },
+  "results": [
+    {
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 30,
+      "planner": "reactive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.161888406026793,
+        "y": 0.6898113696861864,
+        "yaw": 0.4703875056309151
+      },
+      "waiting_s": 0.6400000000000001,
+      "path_length_m": 0.7837372883736554,
+      "min_pedestrian_clearance_m": 0.3463900867002361,
+      "min_obstacle_clearance_m": 0.47018863031381364,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": false,
+        "pedestrian_1_finishes": false,
+        "pedestrian_2_finishes": false,
+        "pedestrian_3_finishes": false,
+        "pedestrian_4_finishes": false
+      }
+    },
+    {
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 30,
+      "planner": "predictive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.161888406026793,
+        "y": 0.6898113696861864,
+        "yaw": 0.4703875056309151
+      },
+      "waiting_s": 0.6400000000000001,
+      "path_length_m": 0.7837372883736554,
+      "min_pedestrian_clearance_m": 0.3463900867002361,
+      "min_obstacle_clearance_m": 0.47018863031381364,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": false,
+        "pedestrian_1_finishes": false,
+        "pedestrian_2_finishes": false,
+        "pedestrian_3_finishes": false,
+        "pedestrian_4_finishes": false
+      }
+    },
+    {
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 56,
+      "planner": "reactive",
+      "outcome": "timeout",
+      "elapsed_s": 6.0160000000000045,
+      "pose": {
+        "x": -3.1690431588752146,
+        "y": 0.7439412271343019,
+        "yaw": 0.5001692181069952
+      },
+      "waiting_s": 0.32,
+      "path_length_m": 0.8475917776664152,
+      "min_pedestrian_clearance_m": 0.2126650972350792,
+      "min_obstacle_clearance_m": 0.41605877286569815,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": true,
+        "pedestrian_1_finishes": true,
+        "pedestrian_2_finishes": true,
+        "pedestrian_3_finishes": true,
+        "pedestrian_4_finishes": true
+      }
+    },
+    {
+      "engine": "kinematic_development",
+      "family": "multi_oncoming_5",
+      "seed": 56,
+      "planner": "predictive",
+      "outcome": "collision",
+      "elapsed_s": 3.712000000000003,
+      "pose": {
+        "x": -3.0,
+        "y": 0.0,
+        "yaw": 0.006826666666666667
+      },
+      "waiting_s": 3.712000000000003,
+      "path_length_m": 0.0,
+      "min_pedestrian_clearance_m": -0.02679018470787714,
+      "min_obstacle_clearance_m": 1.1600000000000001,
+      "clearance_violation": true,
+      "events_reached": {
+        "pedestrian_0_finishes": false,
+        "pedestrian_1_finishes": false,
+        "pedestrian_2_finishes": false,
+        "pedestrian_3_finishes": false,
+        "pedestrian_4_finishes": false
+      }
+    }
+  ]
+}
