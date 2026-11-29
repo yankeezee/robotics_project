@@ -54,7 +54,14 @@ def sequence_rollout(planner, obs, first, control_dt, target, cap, braking_only=
     if not 0 <= buffer <= p.pedestrian_model_buffer:
         raise ValueError('Model buffer must be between zero and the nominal reserve')
     checking=p if buffer==p.pedestrian_model_buffer else replace(p,pedestrian_model_buffer=buffer)
+    guard = None
     def step(pose,command,time,duration):
+        if guard is not None:
+            end=advance(pose,command,duration)
+            error=abs(command.v*command.omega)*duration*duration/8
+            ok=guard.check(obs,pose,end,planner._positions_for(obs,time),
+                           planner._positions_for(obs,time+duration),error,command,duration)
+            return end, p.safety_margin if ok else -math.inf
         if checking is p:
             return planner._step(obs,pose,command,time,duration)
         from .planning import segment_clearance
@@ -63,8 +70,10 @@ def sequence_rollout(planner, obs, first, control_dt, target, cap, braking_only=
         gap=segment_clearance(pose,end,planner._positions_for(obs,time),
                               planner._positions_for(obs,time+duration),obs,checking,error)
         return end,gap
-    # All tiers preserve the hard 0.20 m boundary gap for people, static
-    # obstacles and walls. Only the EXTRA pedestrian-model buffer can be soft.
+    # Ordinary tiers preserve 0.20 m physical clearance; the EXTRA model
+    # reserve can be soft. Opt-in margin restoration separately handles an
+    # existing pedestrian intrusion, with no worsening and a restored endpoint.
+    # Static obstacles and walls always retain the full margin.
     if getattr(p,'recovery_dynamic_escape',False):
         # Stopping into an oncoming person's future path is not a safe
         # recovery action. Require an immediate bounded stop for STATIC
@@ -103,6 +112,11 @@ def sequence_rollout(planner, obs, first, control_dt, target, cap, braking_only=
                 return None
             stop=brake(stop,stop_dt,p)
             stop_time+=stop_dt
+    if getattr(p,'recovery_restore_margin',False) and p.recovery_dynamic_escape and buffer==0:
+        from .margin_recovery import MarginRecoveryGuard
+        candidate_guard=MarginRecoveryGuard(obs,p)
+        if candidate_guard.active:
+            guard=candidate_guard
     pose, current, elapsed = obs.pose, first, 0.0
     minimum = math.inf
     profile = []
@@ -126,7 +140,7 @@ def sequence_rollout(planner, obs, first, control_dt, target, cap, braking_only=
         pose, gap = step(pose,current,elapsed,duration)
         if gap < p.safety_margin:
             return None
-        minimum = min(minimum,gap)
+        minimum = min(minimum,guard.minimum if guard is not None else gap)
         elapsed += duration
         progress_integral += (initial-math.dist((pose.x,pose.y),target))*duration
         heading = math.atan2(target[1]-pose.y,target[0]-pose.x)
@@ -134,6 +148,8 @@ def sequence_rollout(planner, obs, first, control_dt, target, cap, braking_only=
         speed_integral += current.v*duration
         turn_integral += abs(current.omega)*duration
         previous_hold = duration
+    if guard is not None and not guard.restored:
+        return None
     end_pose = pose
     # Check the tail from the actually rolled-out terminal command/state.
     tail = current
@@ -145,7 +161,7 @@ def sequence_rollout(planner, obs, first, control_dt, target, cap, braking_only=
         pose,gap = step(pose,tail,elapsed,duration)
         if gap < p.safety_margin:
             return None
-        minimum = min(minimum,gap)
+        minimum = min(minimum,guard.minimum if guard is not None else gap)
         tail = brake(tail,duration,p)
         elapsed += duration
     remaining = math.dist((end_pose.x,end_pose.y),target)
@@ -217,7 +233,8 @@ def recovery_command(planner, obs, previous, dt):
                 continuation_commands=profile,continuation_policy='lane_primitive',
                 strict_feasible_candidates=int(reserve==p.pedestrian_model_buffer),
                 nominal_model_buffer_m=p.pedestrian_model_buffer,selected_model_buffer_m=reserve,
-                reserve_relaxed=reserve<p.pedestrian_model_buffer,failure_reason=None)
+                reserve_relaxed=reserve<p.pedestrian_model_buffer,
+                margin_recovery_active=bool(p.recovery_restore_margin and gap<p.safety_margin),failure_reason=None)
             return command
     else:
         planner._lane_commitment=None
@@ -284,5 +301,6 @@ def recovery_command(planner, obs, previous, dt):
         strict_feasible_candidates=strict_feasible,
         nominal_model_buffer_m=p.pedestrian_model_buffer,selected_model_buffer_m=selected_buffer,
         reserve_relaxed=bool(best_result is not None and selected_buffer<p.pedestrian_model_buffer),
+        margin_recovery_active=bool(p.recovery_restore_margin and best_result is not None and best_result[1]<p.safety_margin),
         failure_reason='no_checked_continuation' if best_result is None else None)
     return best

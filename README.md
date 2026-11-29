@@ -1,3 +1,5 @@
+> Targeted liveness update: [experimental margin recovery](docs/MARGIN_RECOVERY.md) and [before/after regression](experiments/webots_margin_recovery_v3/BEFORE_AFTER.md). Both modes now complete the previously problematic oncoming case; the clearance tradeoff remains unresolved.
+
 > New interactive-rover development: [status and methods](docs/INTERACTIVE_PILOT_STATUS.md), [8-run pilot tables and plots](experiments/webots_interactive_pilot/RESULTS.md), [clear planning videos/GIFs](visualization/README.md). This separate pilot replaces scripted people with responsive bots and imports the supplied rover appearance; it does not replace historical evaluation results.
 
 

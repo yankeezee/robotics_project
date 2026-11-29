@@ -1,0 +1,27 @@
+{
+  "trials": [
+    {
+      "samples": 1173,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    {
+      "samples": 1173,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    }
+  ],
+  "pairs": [
+    {
+      "family": "interactive_oncoming",
+      "seed": 110,
+      "scenario_sha256": "d0937593272a3e9c6a4a0d270df4b57597f93520a3afc998de828dd506116794",
+      "max_initial_state_difference": 0.0,
+      "identical_configuration": true,
+      "identical_source": true,
+      "identical_environment": true
+    }
+  ]
+}

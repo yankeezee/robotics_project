@@ -72,6 +72,7 @@ class Parameters:
     recovery_dynamic_escape: bool = False
     recovery_primitive_nearest_side: bool = False
     recovery_primitive_cruise_priority: bool = False
+    recovery_restore_margin: bool = False  # Explicit escape from a pre-existing pedestrian intrusion.
     recovery_goal_shortcut: bool = False
 
 

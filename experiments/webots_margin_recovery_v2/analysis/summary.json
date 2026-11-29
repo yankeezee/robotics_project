@@ -1,0 +1,51 @@
+{
+  "phase": "development",
+  "metrics": [
+    {
+      "family": "interactive_oncoming",
+      "planner": "reactive",
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "collisions": 0,
+      "timeouts": 1,
+      "clearance_violations": 1,
+      "both_success_pairs": 0,
+      "median_time_both_success_s": null,
+      "median_path_both_success_m": null,
+      "median_min_gap_all_m": 0.17340280575851652,
+      "worst_min_gap_all_m": 0.17340280575851652,
+      "median_wait_all_s": 14.656000000000011,
+      "median_pedestrian_yield_time_s": 64.00000000000004,
+      "median_pedestrian_delay_s": 29.185752462149974,
+      "median_pedestrian_path_length_m": 130.22390381370843,
+      "median_pedestrian_transition_count": 272,
+      "median_pedestrian_constraint_violations": 0,
+      "total_pedestrian_constraint_violations": 0
+    },
+    {
+      "family": "interactive_oncoming",
+      "planner": "predictive",
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "collisions": 0,
+      "timeouts": 1,
+      "clearance_violations": 1,
+      "both_success_pairs": 0,
+      "median_time_both_success_s": null,
+      "median_path_both_success_m": null,
+      "median_min_gap_all_m": 0.17066968654501868,
+      "worst_min_gap_all_m": 0.17066968654501868,
+      "median_wait_all_s": 61.88800000000005,
+      "median_pedestrian_yield_time_s": 75.07199999999976,
+      "median_pedestrian_delay_s": 68.49382057461139,
+      "median_pedestrian_path_length_m": 97.65056628217522,
+      "median_pedestrian_transition_count": 104,
+      "median_pedestrian_constraint_violations": 0,
+      "total_pedestrian_constraint_violations": 0
+    }
+  ],
+  "causal_scope": "Shared initial scenes and behavioral rules; trajectories depend on robot actions and may diverge between modes.",
+  "pedestrian_metrics": "Copied from controller summaries; robot motion/gaps independently audited by runner."
+}

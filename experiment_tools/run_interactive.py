@@ -50,10 +50,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output',required=True,type=Path);p.add_argument('--resume',action='store_true')
     p.add_argument('--families',nargs='+',default=['interactive_'+k for k in ('crossing','oncoming','negotiation','stop_turn')])
+    p.add_argument('--parameters',type=Path,help='Shared configuration for both planners; historical default stays unchanged')
     p.add_argument('--seeds',nargs='+',type=int,default=[110]);p.add_argument('--timeout',type=float,default=75.)
     args=p.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=args.resume)
     freeze=source_manifest(ROOT)
-    protocol=dict(role='development smoke pilot; no statistical or held-out claims',families=args.families,seeds=args.seeds,timeout_s=args.timeout,source_manifest=freeze)
+    protocol=dict(role='development smoke pilot; no statistical or held-out claims',families=args.families,seeds=args.seeds,timeout_s=args.timeout,source_manifest=freeze,
+        parameters_file=str(args.parameters.resolve()) if args.parameters else None,
+        execution_sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (Path(__file__),Path(__file__).with_name('analyze_interactive.py'))})
     protocol_file=out/'protocol.json'
     if protocol_file.exists():assert json.loads(protocol_file.read_text())==protocol
     else:protocol_file.write_text(json.dumps(protocol,indent=2))
@@ -63,6 +66,7 @@ def main():
         if folder.exists():assert args.resume and (folder/'summary.json').exists()
         else:
             cmd=[sys.executable,str(ROOT/'pedestrian_navigation/run.py'),'--scenario',f,'--planner',m,'--seed',str(s),'--timeout',str(args.timeout),'--output-dir',str(folder),'--port',str(12511 if m=='reactive' else 12512),'--wall-timeout','360']
+            if args.parameters:cmd += ['--parameters',str(args.parameters.resolve())]
             result=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True)
             if result.returncode:raise RuntimeError(result.stdout+result.stderr)
         print(f'{f} seed={s} {m}: '+(folder/'summary.json').read_text(),flush=True)
