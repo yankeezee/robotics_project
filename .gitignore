@@ -36,3 +36,9 @@ experiments/*/raw/
 
 # Temporary development staging; actual tested source is in navigation/.
 drafts/
+
+# Archived integration smoke logs remain local.
+experiments/interactive_pilot/
+experiments/interactive_bounded/
+experiments/yandex_smoke_empty/
+**/worlds/.*.wbproj

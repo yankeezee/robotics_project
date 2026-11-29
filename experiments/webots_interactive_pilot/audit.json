@@ -1,0 +1,90 @@
+{
+  "trials": [
+    {
+      "samples": 802,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    {
+      "samples": 807,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    {
+      "samples": 1014,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    {
+      "samples": 1173,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    {
+      "samples": 178,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    {
+      "samples": 1173,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    {
+      "samples": 1173,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    {
+      "samples": 894,
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    }
+  ],
+  "pairs": [
+    {
+      "family": "interactive_crossing",
+      "seed": 110,
+      "scenario_sha256": "492b350a85db5863e92b942101a49b79a46d05712a33aef45ced7cc082b1e7e7",
+      "max_initial_state_difference": 0.0,
+      "identical_configuration": true,
+      "identical_source": true,
+      "identical_environment": true
+    },
+    {
+      "family": "interactive_oncoming",
+      "seed": 110,
+      "scenario_sha256": "d0937593272a3e9c6a4a0d270df4b57597f93520a3afc998de828dd506116794",
+      "max_initial_state_difference": 0.0,
+      "identical_configuration": true,
+      "identical_source": true,
+      "identical_environment": true
+    },
+    {
+      "family": "interactive_negotiation",
+      "seed": 110,
+      "scenario_sha256": "6fa076e0ddbb192b292cf71513dc2536385e5bff69be5551dbe05f8ee9c02377",
+      "max_initial_state_difference": 0.0,
+      "identical_configuration": true,
+      "identical_source": true,
+      "identical_environment": true
+    },
+    {
+      "family": "interactive_stop_turn",
+      "seed": 110,
+      "scenario_sha256": "75cb2a3e2a14e62aaf6587b1dec9a9eb44b30fc5cea54cffef3611c301f0e558",
+      "max_initial_state_difference": 0.0,
+      "identical_configuration": true,
+      "identical_source": true,
+      "identical_environment": true
+    }
+  ]
+}

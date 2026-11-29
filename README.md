@@ -1,3 +1,5 @@
+> New interactive-rover development: [status and methods](docs/INTERACTIVE_PILOT_STATUS.md), [8-run pilot tables and plots](experiments/webots_interactive_pilot/RESULTS.md), [clear planning videos/GIFs](visualization/README.md). This separate pilot replaces scripted people with responsive bots and imports the supplied rover appearance; it does not replace historical evaluation results.
+
 
 # Pedestrian-Aware Navigation for a Delivery Robot
 
@@ -108,7 +110,7 @@ The primary evaluation uses three scenario families:
 3. Unexpected stops or turns
 
 The completed Webots evaluation uses 20 paired trials per scenario family,
-seeds 6000вЂ“6019, for a total of 60 pairs / 120 runs. The current integrated
+seeds 6000РІР‚вЂњ6019, for a total of 60 pairs / 120 runs. The current integrated
 scenarios use one pedestrian per case.
 
 See the [full results and plots](experiments/webots_paired_2026-11-24/RESULTS.md),

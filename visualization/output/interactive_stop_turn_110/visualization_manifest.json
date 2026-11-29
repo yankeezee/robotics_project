@@ -1,0 +1,103 @@
+{
+  "kind": "Scientific 2D visualization of measured Webots logs; not a new simulation",
+  "scenarios": [
+    {
+      "scenario": "interactive_stop_turn",
+      "seed": 110,
+      "planner": "reactive",
+      "outcome": "timeout",
+      "elapsed_s": 75.008,
+      "path_length_m": 11.31256209811788,
+      "waiting_s": 25.66400000000002,
+      "min_pedestrian_clearance_m": 0.16690819798675127,
+      "min_obstacle_clearance_m": 0.23173261709064685,
+      "clearance_violation": true,
+      "events_reached": {},
+      "collision_definition": "conservative circle overlap or walkway wall overlap",
+      "pedestrian_yield_time_s": 81.21600000000007,
+      "pedestrian_delay_s": 41.369646296392126,
+      "pedestrian_path_length_m": 96.67084618038136,
+      "pedestrian_transition_count": 360,
+      "pedestrian_constraint_violations": 68,
+      "pedestrian_ever_violating_ids": [
+        "b_parallel",
+        "c_center"
+      ]
+    },
+    {
+      "scenario": "interactive_stop_turn",
+      "seed": 110,
+      "planner": "predictive",
+      "outcome": "success",
+      "elapsed_s": 57.152,
+      "path_length_m": 11.478956074295994,
+      "waiting_s": 7.040000000000005,
+      "min_pedestrian_clearance_m": 0.26787332038305656,
+      "min_obstacle_clearance_m": 0.21207927622413825,
+      "clearance_violation": false,
+      "events_reached": {},
+      "collision_definition": "conservative circle overlap or walkway wall overlap",
+      "pedestrian_yield_time_s": 57.792000000000044,
+      "pedestrian_delay_s": 20.305348854953866,
+      "pedestrian_path_length_m": 76.4733396744302,
+      "pedestrian_transition_count": 308,
+      "pedestrian_constraint_violations": 22,
+      "pedestrian_ever_violating_ids": [
+        "a_intent",
+        "b_parallel",
+        "c_center"
+      ]
+    }
+  ],
+  "input_folders": [
+    "C:\\Users\\nasty\\hse\\Robotics\\project\\robotics_project\\experiments\\webots_interactive_pilot\\raw\\interactive_stop_turn\\seed_000110\\reactive\\00_interactive_stop_turn_seed110",
+    "C:\\Users\\nasty\\hse\\Robotics\\project\\robotics_project\\experiments\\webots_interactive_pilot\\raw\\interactive_stop_turn\\seed_000110\\predictive\\00_interactive_stop_turn_seed110"
+  ],
+  "inputs": [
+    {
+      "observations.jsonl": "c43629075199e4ca9bfe0484a250d3436be746fb5b2608b7a9a977aa42a8a88f",
+      "pedestrian_states.jsonl": "e5ddeb1b2e66b3d57eb53d4cd22e23c7db23a810ed394bed437e6f7ba7364dda",
+      "planner_diagnostics.jsonl": "87bb5c4a88864424065c8be6d8cb9b8c358548544366dac5588d3609404aa456",
+      "scenario.json": "8780b713ce9d8601962fbb21742cfd780fec6ee5efcff64c2e6d7d5610f78ccd",
+      "static_route.json": "ec662699f1348d77fdad75da45c767314f898b9faf3625aaa3675f508666074a",
+      "summary.json": "0e1a914272edbe7410c26bbee8cf5ef5d4d2a19a887e83f1a2ef9edc4f3debe4",
+      "trajectory.csv": "7e8515f67c7c3c869b886f476e81480ba097633d05d8c20fe7a5ead8d88a309f"
+    },
+    {
+      "observations.jsonl": "b1dedb100b3f8ef3db2699b0f47c551cf02be78b3b88efc7a905da50f1aa1654",
+      "pedestrian_states.jsonl": "e490f5851e39e6606ec6f044605ac9c348b325792d6e1addcf5314cd82fba63c",
+      "planner_diagnostics.jsonl": "3cc6fe55a84fdf4b3cfcbecee9ddc544f8181b1c08000b4d9a1a6885ea1504fa",
+      "scenario.json": "8780b713ce9d8601962fbb21742cfd780fec6ee5efcff64c2e6d7d5610f78ccd",
+      "static_route.json": "ec662699f1348d77fdad75da45c767314f898b9faf3625aaa3675f508666074a",
+      "summary.json": "6d298ff6e1e79b19242f2f3b1c736a594274cee97ac6aaf9d12b6dbd34021e9f",
+      "trajectory.csv": "c216b9f2a6013c318f07d73d8630884b835a25bef141883d9365c7b19f437b4e"
+    }
+  ],
+  "simulated_duration_s": 75.008,
+  "video_duration_s": 45.0,
+  "playback_speed": 1.8294634146341462,
+  "terminal_hold_s": 4.0,
+  "gif": {
+    "start_simulation_s": 52.616,
+    "end_simulation_s": 62.616,
+    "video_duration_s": 12,
+    "selection": "Post hoc window around minimum measured clearance; illustrative, not representative"
+  },
+  "same_realized_pedestrian_positions": false,
+  "display": {
+    "interpolation": "None: latest measured sample at or before the synchronized simulation clock",
+    "planned_motion": "Exact integration of stored chosen continuation; no rejected candidate paths invented",
+    "forecast": "Predictive: logged estimator velocity times horizon. Reactive: current-position rings. Forecasts are not future ground truth.",
+    "pedestrian_state": "Logged current behavior state if available; otherwise inferred from current/past motion; no future intent disclosed",
+    "global_route": "Stored static_route.json with the measured initial position prepended",
+    "safety_envelope": "Pedestrian radius + robot radius + 0.20 m monitoring margin; extra planning buffer is not drawn"
+  },
+  "outputs": {
+    "encounter.gif": "ca849ad0f46fd6c9809199a6f73f6409242b9526f684edc8361863a9a0fb1ca8",
+    "encounter_preview.encoding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "encounter_preview.mp4": "10a397e19fbb33678b67ef03d687fb5c153ceb5552ed75162e019d7ee1d2e18f",
+    "planning_preview.png": "a281fdfabaaf01adf53f4ad9fd2a3fe31323cd796d8e3faca7d729fe4a0ea0c1",
+    "route_planning.encoding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "route_planning.mp4": "679e766532044fb8bcf4172a59f04e2d5289847bc7b20510e300105343881a14"
+  }
+}

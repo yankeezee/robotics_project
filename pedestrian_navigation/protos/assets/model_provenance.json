@@ -1,0 +1,17 @@
+{
+  "source_archive": "yandex-delivery-rover.zip",
+  "source_entry": "source/model.glb",
+  "source_glb_sha256": "7e0ac6fb24fdadcce04dd62be1c9b40e98037b2b4e77e14aa199e28423d94bc6",
+  "source_generator": "libmeshy",
+  "source_units": "unspecified",
+  "source_triangles": 1029536,
+  "visual_triangles": 24000,
+  "visual_size_m": [
+    0.64,
+    0.48,
+    0.65
+  ],
+  "coordinate_transform": "glTF X,Y,Z -> Webots X,-Z,Y; normalized independently to declared visual dimensions",
+  "physics": "approximate two-wheel differential-drive proxy; visual six wheels are not articulated; no manufacturer calibration",
+  "license": "No license metadata found in supplied archive; user-supplied asset"
+}

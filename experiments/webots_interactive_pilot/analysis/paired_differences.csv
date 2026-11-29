@@ -1,0 +1,5 @@
+family,seed,reactive_outcome,predictive_outcome,both_success,delta_time_both_success_s,delta_path_both_success_m,delta_gap_all_m,delta_wait_all_s,delta_pedestrian_yield_time_s,delta_pedestrian_delay_s,delta_pedestrian_path_length_m,delta_pedestrian_transition_count,delta_pedestrian_constraint_violations
+interactive_crossing,110,success,success,True,0.3200000000000003,0.03862490962463738,-0.05010922440874277,-0.3200000000000003,-6.720000000000006,-5.98021974266727,7.037383006504882,-3,-6
+interactive_negotiation,110,collision,timeout,False,,,0.23211989765297225,23.488000000000017,79.48800000000007,31.77974021606807,107.42074905698422,329,92
+interactive_oncoming,110,success,timeout,False,,,0.006679223600370432,45.31200000000004,28.799999999999727,48.33659694583753,-17.866614650209726,-88,0
+interactive_stop_turn,110,timeout,success,False,,,0.10096512239630528,-18.624000000000013,-23.42400000000002,-21.06429744143826,-20.197506505951154,-52,-46

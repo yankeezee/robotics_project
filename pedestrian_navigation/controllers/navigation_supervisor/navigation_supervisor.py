@@ -21,6 +21,8 @@ from navigation.core import (Circle, Command, Observation, Parameters, Pose,
                              clearance, segment_distance, wheel_speeds)
 from navigation.reactive import ReactivePlanner
 from navigation.scenarios import make_scenario
+from navigation.interactive_scenarios import make_interactive_scenario
+from navigation.interactive_pedestrians import RobotSnapshot
 from navigation.routing import static_route
 from tools.experiment_integrity import source_files
 
@@ -77,7 +79,9 @@ def run(supervisor):
     children = supervisor.getRoot().getField('children')
     summary = []
     for index, family in enumerate(settings['scenarios']):
-        scenario = make_scenario(family, int(settings.get('seed', 0)))
+        interactive = family.startswith('interactive_')
+        scenario = (make_interactive_scenario if interactive else make_scenario)(family, int(settings.get('seed', 0)))
+        population = scenario.make_population() if interactive else None
         if planner_name == 'predictive':
             # Load the NumPy-based estimator only when it is actually requested.
             from navigation.predictive import PredictivePlanner
@@ -129,9 +133,12 @@ def run(supervisor):
         distance = waiting = elapsed = 0.0
         min_pedestrian = min_obstacle = math.inf
         outcome = 'interrupted'
+        violation_intervals = 0
+        violation_ids = set()
         with (trial_dir / 'trajectory.csv').open('w', newline='', encoding='utf-8') as log, \
              (trial_dir / 'observations.jsonl').open('w', encoding='utf-8') as observations, \
-             (trial_dir / 'planner_diagnostics.jsonl').open('w', encoding='utf-8') as diagnostics:
+             (trial_dir / 'planner_diagnostics.jsonl').open('w', encoding='utf-8') as diagnostics, \
+             (trial_dir / 'pedestrian_states.jsonl').open('w', encoding='utf-8') as people_log:
             writer = csv.writer(log)
             writer.writerow(['time_s', 'x_m', 'y_m', 'yaw_rad', 'speed_m_s', 'omega_rad_s',
                              'command_v_m_s', 'command_omega_rad_s', 'goal_distance_m',
@@ -148,7 +155,7 @@ def run(supervisor):
                     waypoint_index += 1
                 obs = Observation(elapsed, pose, scenario.goal, pedestrians, scenario.obstacles,
                                   scenario.half_width, route[waypoint_index],
-                                  tuple(f"pedestrian_{j}" for j in range(len(pedestrians))))
+                                  population.ids if interactive else tuple(f"pedestrian_{j}" for j in range(len(pedestrians))))
                 gap = clearance(pose, pedestrians, p.robot_radius)
                 obstacle_gap = min(clearance(pose, scenario.obstacles, p.robot_radius),
                                    scenario.half_width - abs(pose.y) - p.robot_radius)
@@ -181,6 +188,8 @@ def run(supervisor):
                                  diagnostic.get('mode', ''), diagnostic.get('speed_limit_m_s', ''),
                                  diagnostic.get('feasible_candidates', ''), *target])
                 observations.write(json.dumps(asdict(obs)) + '\n')
+                if interactive:
+                    people_log.write(json.dumps(dict(time_s=elapsed, states=population.snapshot(), diagnostics=population.diagnostics))+'\n')
                 diagnostics.write(json.dumps(dict(time_s=elapsed, **diagnostic))+'\n')
                 supervisor.setLabel(0, f'{family} | {planner_name} | {elapsed:.1f}s | goal {goal_distance:.2f}m',
                                     0.02, 0.02, 0.07, 0xFFFFFF)
@@ -189,8 +198,14 @@ def run(supervisor):
                 if outcome != 'interrupted':
                     break
                 # Only the scene manager sees scripted future motion.
-                for node, script in zip(pedestrian_nodes, scenario.pedestrians):
-                    next_position = script.position(elapsed + dt)
+                if interactive:
+                    population.step(elapsed, dt, RobotSnapshot(pose.x, pose.y, velocity[0], velocity[1], p.robot_radius))
+                    next_people = population.circles
+                    violation_intervals += sum(q.constraint_violation for q in population.states)
+                    violation_ids.update(q.id for q in population.states if q.constraint_violation)
+                else:
+                    next_people = [script.position(elapsed + dt) for script in scenario.pedestrians]
+                for node, next_position in zip(pedestrian_nodes, next_people):
                     node.getField('translation').setSFVec3f([next_position.x, next_position.y, 0.45])
                 last_pose, last_pedestrians, previous = pose, pedestrians, command
                 if supervisor.step(step) == -1:
@@ -202,6 +217,15 @@ def run(supervisor):
                       clearance_violation=min_pedestrian < p.safety_margin,
                       events_reached={name: elapsed >= time for name, time in scenario.events},
                       collision_definition='conservative circle overlap or walkway wall overlap')
+        if interactive:
+            states = population.states
+            result.update(pedestrian_yield_time_s=sum(q.yield_time_s for q in states),
+                          pedestrian_delay_s=sum(q.delay_s for q in states),
+                          pedestrian_path_length_m=sum(q.path_length_m for q in states),
+                          pedestrian_transition_count=len(population.transitions),
+                          pedestrian_constraint_violations=violation_intervals,
+                          pedestrian_ever_violating_ids=sorted(violation_ids))
+            (trial_dir/'pedestrian_events.json').write_text(json.dumps(dict(transitions=population.transitions, intent_log=population.intent_log),indent=2),encoding='utf-8')
         (trial_dir / 'summary.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
         summary.append(result)
         (output / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')

@@ -11,6 +11,7 @@ import sys
 from navigation.core import Parameters
 
 from navigation.scenarios import FAMILIES
+from navigation.interactive_scenarios import INTERACTIVE_FAMILIES
 
 ROOT = Path(__file__).resolve().parent
 
@@ -29,7 +30,7 @@ def find_webots(explicit=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scenario', choices=FAMILIES, action='append', help='Repeat to run several development cases.')
+    parser.add_argument('--scenario', choices=FAMILIES + INTERACTIVE_FAMILIES, action='append', help='Repeat to run several development cases.')
     parser.add_argument('--planner', choices=('reactive', 'predictive'), default='reactive')
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--timeout', type=float)
@@ -37,10 +38,18 @@ def main():
     parser.add_argument('--output-dir', type=Path, help='New directory for this run; existing directories are refused.')
     parser.add_argument('--wall-timeout', type=float, default=600.0, help='Infrastructure watchdog, not simulation timeout.')
     parser.add_argument('--port', type=int, help='Dedicated Webots port for independent concurrent instances.')
+    parser.add_argument('--world', type=Path)
     parser.add_argument('--webots')
     parser.add_argument('--show', action='store_true', help='Show Webots while the batch runs.')
     parser.add_argument('--snapshot', action='store_true', help='Export a scene image at each trial start.')
     args = parser.parse_args()
+    interactive = any(f.startswith('interactive_') for f in (args.scenario or []))
+    if interactive and any(not f.startswith('interactive_') for f in args.scenario):
+        parser.error('Run historical and interactive suites separately')
+    args.world = args.world or Path('worlds/yandex_walkway.wbt' if interactive else 'worlds/walkway.wbt')
+    if interactive and args.world.name != 'yandex_walkway.wbt':
+        parser.error('Interactive scenarios require the declared rover world')
+    args.parameters = args.parameters or (ROOT/'config/yandex_interactive.json' if interactive else None)
     values = json.loads(args.parameters.read_text(encoding='utf-8')) if args.parameters else {}
     if args.timeout is not None:
         values['timeout'] = args.timeout
@@ -51,7 +60,7 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     config = output / 'launch_config.json'
     config.write_text(json.dumps(dict(planner=args.planner, scenarios=args.scenario or ['empty'],
-                                     seed=args.seed, parameters=parameters,
+                                     seed=args.seed, parameters=parameters, world=str(args.world),
                                      quit_on_complete=True, capture_image=args.snapshot,
                                      output_dir=str(output)), indent=2), encoding='utf-8')
     env = os.environ.copy()
@@ -65,7 +74,7 @@ def main():
         command.append('--minimize')
     if not args.show and not args.snapshot:
         command.append('--no-rendering')
-    command.append(str(ROOT / 'worlds/walkway.wbt'))
+    command.append(str((ROOT / args.world).resolve()))
     print(f'Running {args.planner} {args.scenario or ["empty"]}; results: {output}', flush=True)
     with (output / 'webots.log').open('w', encoding='utf-8') as log:
         process = subprocess.Popen(command, env=env, cwd=ROOT, stdout=log,

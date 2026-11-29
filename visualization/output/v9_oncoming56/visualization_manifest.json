@@ -1,0 +1,121 @@
+{
+  "kind": "Scientific 2D visualization of measured Webots logs; not a new simulation",
+  "scenarios": [
+    {
+      "scenario": "multi_oncoming_5",
+      "seed": 56,
+      "planner": "reactive",
+      "outcome": "success",
+      "elapsed_s": 35.776,
+      "path_length_m": 6.8758548418181356,
+      "waiting_s": 0.0,
+      "min_pedestrian_clearance_m": 0.23438100687517627,
+      "min_obstacle_clearance_m": 0.293961475161461,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": true,
+        "pedestrian_1_finishes": true,
+        "pedestrian_2_finishes": true,
+        "pedestrian_3_finishes": true,
+        "pedestrian_4_finishes": true
+      },
+      "collision_definition": "conservative circle overlap or walkway wall overlap"
+    },
+    {
+      "scenario": "multi_oncoming_5",
+      "seed": 56,
+      "planner": "predictive",
+      "outcome": "success",
+      "elapsed_s": 35.776,
+      "path_length_m": 6.8758548418181356,
+      "waiting_s": 0.0,
+      "min_pedestrian_clearance_m": 0.23438100687517627,
+      "min_obstacle_clearance_m": 0.293961475161461,
+      "clearance_violation": false,
+      "events_reached": {
+        "pedestrian_0_finishes": true,
+        "pedestrian_1_finishes": true,
+        "pedestrian_2_finishes": true,
+        "pedestrian_3_finishes": true,
+        "pedestrian_4_finishes": true
+      },
+      "collision_definition": "conservative circle overlap or walkway wall overlap"
+    }
+  ],
+  "input_folders": [
+    "C:\\Users\\nasty\\hse\\Robotics\\project\\robotics_project\\experiments\\webots_recovery_v9_oncoming56\\raw\\multi_oncoming_5\\seed_000056\\reactive\\00_multi_oncoming_5_seed56",
+    "C:\\Users\\nasty\\hse\\Robotics\\project\\robotics_project\\experiments\\webots_recovery_v9_oncoming56\\raw\\multi_oncoming_5\\seed_000056\\predictive\\00_multi_oncoming_5_seed56"
+  ],
+  "inputs": [
+    {
+      "observations.jsonl": "b0810b7a206b1fd1d9602a40da897ec753ca6ba794482f7505bb4afc92e381bf",
+      "planner_diagnostics.jsonl": "ed444a1321563e8b6c67d58bc8d9ebb1413d5afe7c4c6464842cd4b9c6bcda05",
+      "scenario.json": "db7a05addc1f3bada6081dc63e2f11bc663d3e1d2372c8ecd60734a966f3f036",
+      "static_route.json": "ec662699f1348d77fdad75da45c767314f898b9faf3625aaa3675f508666074a",
+      "summary.json": "216715587692ba59dab82a7f4b1bf28bcadecba1590b8d76fc4fdbf485380a48",
+      "trajectory.csv": "314e1e0605eb58cefa474e4ed911d9193bbf67b82d4ecf422e5cfe1008f3dbfc"
+    },
+    {
+      "observations.jsonl": "b0810b7a206b1fd1d9602a40da897ec753ca6ba794482f7505bb4afc92e381bf",
+      "planner_diagnostics.jsonl": "7fbe67c13537ecbafef355c076b9279db5628c19a0a512fd8ef3402ea476bbd3",
+      "scenario.json": "db7a05addc1f3bada6081dc63e2f11bc663d3e1d2372c8ecd60734a966f3f036",
+      "static_route.json": "ec662699f1348d77fdad75da45c767314f898b9faf3625aaa3675f508666074a",
+      "summary.json": "08299d8405ef0fecf869aaf04f531d0c2b8de74eca9f57e66f96cc6719326f6f",
+      "trajectory.csv": "314e1e0605eb58cefa474e4ed911d9193bbf67b82d4ecf422e5cfe1008f3dbfc"
+    }
+  ],
+  "simulated_duration_s": 35.776,
+  "video_duration_s": 75,
+  "playback_speed": 0.503887323943662,
+  "terminal_hold_s": 4.0,
+  "gif": {
+    "start_simulation_s": 1.032,
+    "end_simulation_s": 11.032,
+    "video_duration_s": 12,
+    "selection": "Post hoc window around minimum measured clearance; illustrative, not representative"
+  },
+  "same_realized_pedestrian_positions": true,
+  "display": {
+    "interpolation": "None: latest measured sample at or before the synchronized simulation clock",
+    "planned_motion": "Exact integration of stored chosen continuation; no rejected candidate paths invented",
+    "forecast": "Predictive: logged estimator velocity times horizon. Reactive: current-position rings. Forecasts are not future ground truth.",
+    "pedestrian_state": "Walking/standing/turning inferred from current and previous three measured positions, never future script",
+    "global_route": "Stored static_route.json with the measured initial position prepended",
+    "safety_envelope": "Pedestrian radius + robot radius + 0.20 m monitoring margin; extra planning buffer is not drawn"
+  },
+  "outputs": {
+    "encounter.gif": "e19fe457633770e1b1c9ea14c5adb4933d71fccefa7f439cd40437a3255ea039",
+    "encounter_preview.encoding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "encounter_preview.mp4": "5e9a3c813c52df1134103d07affebebd982af49c912a34e773dd8eefbfeee47f",
+    "planning_preview.png": "96dd6aa6cfa312c851020a5da1b2b2e3615f6f23e8bbf8721f18d0506492b65e",
+    "route_planning.encoding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "route_planning.mp4": "21f182525f1c6a0a6ee2bf1c11741995ee8e10bb0ec07fbf1fa911ab59b082da"
+  },
+  "renderer": {
+    "path": "visualization/animate_navigation.py",
+    "sha256": "fe44f3d4c4bbbf116cdc7d2d60e715824ccc6f124a449be53a74657bdd5b4cca"
+  },
+  "quality_checks": {
+    "geometry_tests": 3,
+    "first_command_checks": [
+      {
+        "planner": "reactive",
+        "samples": 560,
+        "chosen_first_commands_match_executed_log": 559
+      },
+      {
+        "planner": "predictive",
+        "samples": 560,
+        "chosen_first_commands_match_executed_log": 559
+      }
+    ],
+    "gif_frames": 120,
+    "gif_duration_s": 12.0,
+    "inspected": [
+      "planning_preview.png",
+      "GIF frames0/30/60/100",
+      "MP4 terminal frame at73s"
+    ],
+    "result": "Readable labels, no layout clipping of core text; viewport naturally clips objects outside the zoom, retained in overview"
+  }
+}

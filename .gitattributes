@@ -9,3 +9,7 @@ deliverables/**/*.svg -whitespace
 
 # Video verification records the exact renderer source bytes.
 demo/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+visualization/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+pedestrian_navigation/protos/assets/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+pedestrian_navigation/protos/assets/*.obj -whitespace

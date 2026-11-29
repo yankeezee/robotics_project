@@ -17,7 +17,8 @@ def source_files(repo):
     root = repo/'pedestrian_navigation'
     return sorted({*root.glob('navigation/*.py'), *root.glob('controllers/*/*.py'),
                    *root.glob('tests/*.py'), *root.glob('config/*.json'), *root.glob('tools/*.py'),
-                   *root.glob('worlds/*.wbt'), root/'run.py', root/'development.py',
+                   *root.glob('worlds/*.wbt'), *root.glob('protos/*.proto'),
+                   *root.glob('protos/assets/*.obj'), *root.glob('protos/assets/*.json'), root/'run.py', root/'development.py',
                    *repo.glob('pednav/**/*.py'), *repo.glob('scripts/*.py'),
                    *repo.glob('tests/*.py'), repo/'requirements.txt', repo/'pytest.ini'})
 
