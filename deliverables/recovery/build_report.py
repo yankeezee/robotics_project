@@ -110,7 +110,7 @@ def main():
 \usepackage[margin=18mm]{geometry}
 \usepackage{graphicx,booktabs,tabularx,amsmath,xcolor}
 \usepackage[hidelinks]{hyperref}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{3em}
 \title{Pedestrian-Aware Navigation: Controller Recovery\\\large Extended Webots Validation --- VERSION}
 \author{Anastasiia Ianke and Sophia Olsson}
@@ -122,7 +122,7 @@ This supplement documents a separately versioned shared controller for one to fi
 \section{Scope and comparison}
 The robot, Webots world, pedestrian scripts, control limits and observation interface are shared between modes. Reactive rollouts hold current pedestrian positions; predictive rollouts extrapolate the same causal four-sample velocity estimator. Neither planner receives future script waypoints. The extension changes the common navigation stack, so its outcomes must not be pooled with, or interpreted as a direct ablation of, the original controller.
 
-The robot remains forward-only in its body frame with $v\le0.20$ m/s, $|\omega|\le1.5$ rad/s, acceleration bounds 0.35 m/s$^2$ and 2.5 rad/s$^2$, and coupled wheel-speed limit 6.67 rad/s. A world-coordinate retreat is performed by turning and then driving forward. The hard modelled boundary gap remains 0.20 m for pedestrians, static obstacles and walls.
+Issued commands remain forward-only in the robot body frame with $v\le0.20$ m/s, $|\omega|\le1.5$ rad/s, acceleration bounds 0.35 m/s$^2$ and 2.5 rad/s$^2$, and coupled wheel-speed limit 6.67 rad/s. A world-coordinate retreat is performed by turning and then driving forward. The hard modelled boundary gap remains 0.20 m for pedestrians, static obstacles and walls.
 
 \section{What changed and why}
 \begin{itemize}
@@ -136,20 +136,18 @@ The robot remains forward-only in its body frame with $v\le0.20$ m/s, $|\omega|\
 \section{Development and retained failures}
 The initial seed-30 two/five-person suite had six successes and six collisions. Recovery V1 had seven successes and five collisions, including worse close passes in some two-person cases. V2 repaired crossing and stop/turn but still produced a predictive collision and a reactive timeout in five-person oncoming. V3 passed the slower oncoming case and failed the deliberately difficult development seed 56. The failed snapshots and logs remain archived. Kinematic probes were used for design only and are labelled separately from Webots evidence.
 
-The selected VERSION controller was then checked on development seeds 30--32, all three families and counts 1, 2 and 5. Development: DEVSUMMARY A separate fast-oncoming seed-56 pilot is development evidence. All tuning preceded the reserved evaluation; no failed trial was dropped or overwritten.
-\newpage
+V8 later passed most development cases but retained six five-person stop/turn timeouts caused by orbiting beside the goal. Those failures were retained. The selected VERSION controller was then checked on development seeds 30--32, all three families and counts 1, 2 and 5. Development: DEVSUMMARY A separate fast-oncoming seed-56 pilot is development evidence. All tuning preceded the reserved evaluation; no failed trial was dropped or overwritten.
 \section{Development results}
 DEVTABLE
-\begin{center}\includegraphics[width=\linewidth]{../../DEVFIG}\end{center}
+\begin{center}\includegraphics[width=.95\linewidth]{../../DEVFIG}\end{center}
 \textit{All panels retain failed outcomes; time/path panels use jointly successful pairs only.}
 
 \section{Prospective validation protocol}
 The final source/configuration/tooling freeze is commit \texttt{FREEZECOMMIT}. Reserved seeds EVALSEEDS were declared before evaluation. Every run used a fresh Webots process. Paired scripts, parameters, source, environment and full initial physical states were audited. Evaluation: EVALCOUNTS The maximum paired initial-state difference was INITIALDIFF.
 
-\newpage
 \section{Reserved-seed results}
 EVALTABLE
-\begin{center}\includegraphics[width=\linewidth]{../../EVALFIG}\end{center}
+\begin{center}\includegraphics[width=.95\linewidth]{../../EVALFIG}\end{center}
 \begin{center}\small
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 Family & Both succeed & $\Delta$ time (s) & $\Delta$ path (m) & $\Delta$ gap (m) & $\Delta$ waiting (s)\\\midrule
@@ -174,7 +172,7 @@ The original study, failed versions, final development suite and prospective eva
         'FINALSUMMARY':f"In {ev['runs']} reserved-seed Webots runs, there were {ev['successes']} goal arrivals, {ev['collisions']} collisions, {ev['timeouts']} timeouts and {ev['margin_violations']} runs below the monitoring margin.",
         'DEVSUMMARY':f"{dev['successes']}/{dev['runs']} successes, {dev['collisions']} collisions, {dev['timeouts']} timeouts, {dev['margin_violations']} margin violations; worst gap {dev['worst_gap_m']:.3f} m.",
         'DEVTABLE':results_table(development),'EVALTABLE':results_table(evaluation),
-        'DEVFIG':rel(development/'analysis/comparison.png'),'EVALFIG':rel(evaluation/'analysis/comparison.png'),
+        'DEVFIG':rel(development/'analysis/comparison.png'),'EVALFIG':rel(out/'figures/paired_validation.png') if (out/'figures/paired_validation.png').exists() else rel(evaluation/'analysis/comparison.png'),
         'FREEZECOMMIT':protocols[1]['git_commit'][:12],
         'EVALSEEDS':esc(', '.join(map(str,evaluation_seeds))),
         'EVALCOUNTS':f"{ev['pairs']} pairs / {ev['runs']} actual Webots runs.",

@@ -118,5 +118,17 @@
     "violations": 0,
     "worst_gap": 0.33541968083507057,
     "worst_static_wall": 0.29106350297632155
+  },
+  {
+    "label": "V9 reserved validation",
+    "directory": "webots_recovery_v9_evaluation",
+    "scope": "seeds8000-8004; count5",
+    "runs": 30,
+    "success": 30,
+    "collisions": 0,
+    "timeouts": 0,
+    "violations": 0,
+    "worst_gap": 0.33577519519328325,
+    "worst_static_wall": 0.293961475161461
   }
 ]

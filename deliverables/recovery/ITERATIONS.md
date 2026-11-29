@@ -14,6 +14,7 @@ All numbers below come from actual Webots trial summaries. Each row is a separat
 | [V8 matrix](../../experiments/webots_recovery_v8_development/RESULTS.md) | seeds30-32; counts1/2/5 | 54 | 48 | 0 | 6 | 0 | 0.201 |
 | [V9 pilot](../../experiments/webots_recovery_v9_stopturn30/RESULTS.md) | seed30; stop/turn5 | 2 | 2 | 0 | 0 | 0 | 0.417 |
 | [V9 development](../../experiments/webots_recovery_v9_development/RESULTS.md) | seeds30-32; counts1/2/5 | 54 | 54 | 0 | 0 | 0 | 0.335 |
+| [V9 reserved validation](../../experiments/webots_recovery_v9_evaluation/RESULTS.md) | seeds8000-8004; count5 | 30 | 30 | 0 | 0 | 0 | 0.336 |
 
 ## What the iterations established
 
@@ -36,3 +37,5 @@ Only the pedestrian motion model differs between reactive/predictive modes withi
 ## Scope limits
 
 Ground-truth sensing, nonreactive people, a walkway-specific edge prior, one crossing per ID and free retreat space restrict generalisation. A static edge person may cause waiting until timeout. No real-world safety guarantee or statistical superiority is inferred. The original120-run study is unchanged and remains separate from this extension.
+
+The exact final V9 configuration also passed the fast oncoming seed56 under both planners in Webots:35.776s, minimum gap0.234m. This is a separate development regression, not extra held-out evidence.

@@ -108,7 +108,7 @@ The primary evaluation uses three scenario families:
 3. Unexpected stops or turns
 
 The completed Webots evaluation uses 20 paired trials per scenario family,
-seeds 6000–6019, for a total of 60 pairs / 120 runs. The current integrated
+seeds 6000вЂ“6019, for a total of 60 pairs / 120 runs. The current integrated
 scenarios use one pedestrian per case.
 
 See the [full results and plots](experiments/webots_paired_2026-11-24/RESULTS.md),
@@ -164,3 +164,5 @@ clearly separates live planning from recorded trajectory playback.
 ## Repaired multi-pedestrian controller
 
 The opt-in [V9 recovery controller](docs/RECOVERY_CONTROLLER.md) passed [54 development runs](experiments/webots_recovery_v9_development/RESULTS.md) on seeds30-32 with one/two/five people, plus empty/static controls. Failed versions remain archived in the [iteration record](deliverables/recovery/ITERATIONS.md). The original120-run comparison is unchanged. A separate reserved-seed validation follows the [declared plan](docs/RECOVERY_EVALUATION_PLAN.md); consult its protocol/results for completion.
+
+Completed V9 validation: [30/30 reserved-seed trials](experiments/webots_recovery_v9_evaluation/RESULTS.md), no collisions/timeouts/margin violations. [New report and five-person video](deliverables/recovery/README.md).

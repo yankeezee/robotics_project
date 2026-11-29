@@ -1,0 +1,240 @@
+{
+  "kind": "Webots rendering of recorded measured poses; no live replanning",
+  "playback_speed": 1.25,
+  "fps": 25,
+  "frame_count": 3530,
+  "duration_s": 141.2,
+  "resolution": [
+    1280,
+    720
+  ],
+  "chapters": [
+    {
+      "family": "multi_crossing_5",
+      "seed": 8000,
+      "start_s": 7.0
+    },
+    {
+      "family": "multi_oncoming_5",
+      "seed": 8000,
+      "start_s": 50.12
+    },
+    {
+      "family": "multi_stop_turn_5",
+      "seed": 8000,
+      "start_s": 83.72
+    }
+  ],
+  "archive_sha256": "5eff3186cf81b68a20248729a2a05c6adb525ea95d2d5fe978f4bd0ec1074524",
+  "selection": "Cases are chosen by explicit seed/count arguments; full cohort metrics are shown separately; illustration is not a population estimate",
+  "terminal_policy": "Hold finished trajectory at final measured pose until both runs end",
+  "interpolation": "Linear positions and shortest-angle yaw between recorded 64 ms samples; metrics not recomputed from rendered frames",
+  "cases": {
+    "multi_crossing_5/8000": {
+      "reactive": {
+        "summary": {
+          "scenario": "multi_crossing_5",
+          "seed": 8000,
+          "planner": "reactive",
+          "outcome": "success",
+          "elapsed_s": 47.616,
+          "path_length_m": 6.19237451160197,
+          "waiting_s": 12.86400000000001,
+          "min_pedestrian_clearance_m": 0.3952562238669729,
+          "min_obstacle_clearance_m": 1.0921548049524672,
+          "clearance_violation": false,
+          "events_reached": {
+            "pedestrian_0_starts": true,
+            "pedestrian_0_finishes": true,
+            "pedestrian_1_starts": true,
+            "pedestrian_1_finishes": true,
+            "pedestrian_2_starts": true,
+            "pedestrian_2_finishes": true,
+            "pedestrian_3_starts": true,
+            "pedestrian_3_finishes": true,
+            "pedestrian_4_starts": true,
+            "pedestrian_4_finishes": true
+          },
+          "collision_definition": "conservative circle overlap or walkway wall overlap"
+        },
+        "hashes": {
+          "trajectory.csv": "2e1dc08c3dc1b751b294fa356c8c30f2c15e86cb392d36e09fd10aaa42581c0b",
+          "observations.jsonl": "2cd3e938a06178d2f1512ea537abfcf2bb9eeeaaffff29a317c79de4caa75acd",
+          "summary.json": "ab5e69ec8c8d2c6bd8b47c0eb139ad571c515e9cadca5975433393951879a63a"
+        }
+      },
+      "predictive": {
+        "summary": {
+          "scenario": "multi_crossing_5",
+          "seed": 8000,
+          "planner": "predictive",
+          "outcome": "success",
+          "elapsed_s": 47.616,
+          "path_length_m": 6.192444188720418,
+          "waiting_s": 12.86400000000001,
+          "min_pedestrian_clearance_m": 0.3952562238669729,
+          "min_obstacle_clearance_m": 1.0921548049524672,
+          "clearance_violation": false,
+          "events_reached": {
+            "pedestrian_0_starts": true,
+            "pedestrian_0_finishes": true,
+            "pedestrian_1_starts": true,
+            "pedestrian_1_finishes": true,
+            "pedestrian_2_starts": true,
+            "pedestrian_2_finishes": true,
+            "pedestrian_3_starts": true,
+            "pedestrian_3_finishes": true,
+            "pedestrian_4_starts": true,
+            "pedestrian_4_finishes": true
+          },
+          "collision_definition": "conservative circle overlap or walkway wall overlap"
+        },
+        "hashes": {
+          "trajectory.csv": "4e37094c1954f8d8ab780457a30889647e822549fb07e672680f3d339e8a7d40",
+          "observations.jsonl": "86a4b1df3a14107c067208ed76c63e183c9f5076579352189879ce70ac6d9013",
+          "summary.json": "80110c7a9311da308301cd05939a8fed361f51c82df6f50d2e3ecd777c74deb9"
+        }
+      }
+    },
+    "multi_oncoming_5/8000": {
+      "reactive": {
+        "summary": {
+          "scenario": "multi_oncoming_5",
+          "seed": 8000,
+          "planner": "reactive",
+          "outcome": "success",
+          "elapsed_s": 35.712,
+          "path_length_m": 6.863208199216521,
+          "waiting_s": 0.0,
+          "min_pedestrian_clearance_m": 0.39396062708383794,
+          "min_obstacle_clearance_m": 0.2939639111196525,
+          "clearance_violation": false,
+          "events_reached": {
+            "pedestrian_0_finishes": true,
+            "pedestrian_1_finishes": true,
+            "pedestrian_2_finishes": true,
+            "pedestrian_3_finishes": true,
+            "pedestrian_4_finishes": true
+          },
+          "collision_definition": "conservative circle overlap or walkway wall overlap"
+        },
+        "hashes": {
+          "trajectory.csv": "aba70b0995a6e778ec77026f3b80a9a94f2e6754b826bcdb6ed8f0700e7292aa",
+          "observations.jsonl": "173e1c7f258927cd72b91c7da68172526f500eeb2f22409d6ed025ac2ab46af4",
+          "summary.json": "c60139bebbdfe8301916c813f761e8cd2f26564d9167e083da1fbbb5a30a12ba"
+        }
+      },
+      "predictive": {
+        "summary": {
+          "scenario": "multi_oncoming_5",
+          "seed": 8000,
+          "planner": "predictive",
+          "outcome": "success",
+          "elapsed_s": 35.712,
+          "path_length_m": 6.863208199216521,
+          "waiting_s": 0.0,
+          "min_pedestrian_clearance_m": 0.39396062708383794,
+          "min_obstacle_clearance_m": 0.2939639111196525,
+          "clearance_violation": false,
+          "events_reached": {
+            "pedestrian_0_finishes": true,
+            "pedestrian_1_finishes": true,
+            "pedestrian_2_finishes": true,
+            "pedestrian_3_finishes": true,
+            "pedestrian_4_finishes": true
+          },
+          "collision_definition": "conservative circle overlap or walkway wall overlap"
+        },
+        "hashes": {
+          "trajectory.csv": "aba70b0995a6e778ec77026f3b80a9a94f2e6754b826bcdb6ed8f0700e7292aa",
+          "observations.jsonl": "173e1c7f258927cd72b91c7da68172526f500eeb2f22409d6ed025ac2ab46af4",
+          "summary.json": "cfc128e809d1d246e018a9a1e7d1bd0486a77dc4e879f4b3cfc8241869d12826"
+        }
+      }
+    },
+    "multi_stop_turn_5/8000": {
+      "reactive": {
+        "summary": {
+          "scenario": "multi_stop_turn_5",
+          "seed": 8000,
+          "planner": "reactive",
+          "outcome": "success",
+          "elapsed_s": 53.056,
+          "path_length_m": 6.223604159443013,
+          "waiting_s": 13.44000000000001,
+          "min_pedestrian_clearance_m": 0.4129487125428303,
+          "min_obstacle_clearance_m": 1.0914713428653178,
+          "clearance_violation": false,
+          "events_reached": {
+            "pedestrian_0_stops": true,
+            "pedestrian_0_turns": true,
+            "pedestrian_0_clears": true,
+            "pedestrian_1_stops": true,
+            "pedestrian_1_turns": true,
+            "pedestrian_1_clears": true,
+            "pedestrian_2_stops": true,
+            "pedestrian_2_turns": true,
+            "pedestrian_2_clears": true,
+            "pedestrian_3_stops": true,
+            "pedestrian_3_turns": true,
+            "pedestrian_3_clears": true,
+            "pedestrian_4_stops": true,
+            "pedestrian_4_turns": true,
+            "pedestrian_4_clears": true
+          },
+          "collision_definition": "conservative circle overlap or walkway wall overlap"
+        },
+        "hashes": {
+          "trajectory.csv": "438c5e2a8e33eec693833fd18cfe94fd9ef8a1e602ec7b968a2583c438456eea",
+          "observations.jsonl": "5755ca5799e41fc37ad7b2b88c1717b8472f0fbbe27012b3fcd965b7018f9202",
+          "summary.json": "789c1868d6c6d08f0abc4084e65d92d106a40f531ee5dc3555248a796bbfecbd"
+        }
+      },
+      "predictive": {
+        "summary": {
+          "scenario": "multi_stop_turn_5",
+          "seed": 8000,
+          "planner": "predictive",
+          "outcome": "success",
+          "elapsed_s": 53.056,
+          "path_length_m": 6.223667251360221,
+          "waiting_s": 13.44000000000001,
+          "min_pedestrian_clearance_m": 0.4129487125428303,
+          "min_obstacle_clearance_m": 1.0916582499150116,
+          "clearance_violation": false,
+          "events_reached": {
+            "pedestrian_0_stops": true,
+            "pedestrian_0_turns": true,
+            "pedestrian_0_clears": true,
+            "pedestrian_1_stops": true,
+            "pedestrian_1_turns": true,
+            "pedestrian_1_clears": true,
+            "pedestrian_2_stops": true,
+            "pedestrian_2_turns": true,
+            "pedestrian_2_clears": true,
+            "pedestrian_3_stops": true,
+            "pedestrian_3_turns": true,
+            "pedestrian_3_clears": true,
+            "pedestrian_4_stops": true,
+            "pedestrian_4_turns": true,
+            "pedestrian_4_clears": true
+          },
+          "collision_definition": "conservative circle overlap or walkway wall overlap"
+        },
+        "hashes": {
+          "trajectory.csv": "af5992390fe33f757b2214bbdb56b30723d464b8e19865788b2090322fad867f",
+          "observations.jsonl": "ae604dda4a0fe1375792be688dee0b6b915ffe7d2f4abea9501a0eac5f7f3458",
+          "summary.json": "2f236cf6484aa5d17c15e49f3be9df5d03d2e8676e2a8656bcdb914f10a989ad"
+        }
+      }
+    }
+  },
+  "video_sha256": "10d2d233060d29485ba9134e469a30ec4cd63f420f77a509ed35fe434d93f3fb",
+  "experiment": "experiments/webots_recovery_v9_evaluation",
+  "renderer_source_hashes": {
+    "demo/build_recovery_demo.py": "f00bef9ce6479c6709cf26e4d03698de5b51d37a1fbe0deee168b3d4685b9b90",
+    "demo/controllers/recovery_replay/recovery_replay.py": "0880fff16914a6bb06d8e03bfb01f01aac1b8eaa44c26a334712d141d46fd65c",
+    "demo/worlds/recovery_comparison.wbt": "8e1200c7ae3398985375d57e5737522079a6536ce2ff0008d0e34b72698c9209"
+  },
+  "renderer_archive_sha256": "78af373d4565f437835bb4a120ced059b7ea13dd7345c35bcebfe80e31985626"
+}

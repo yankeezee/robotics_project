@@ -1,0 +1,49 @@
+{
+  "version": "V9",
+  "development": {
+    "runs": 54,
+    "pairs": 27,
+    "successes": 54,
+    "collisions": 0,
+    "timeouts": 0,
+    "margin_violations": 0,
+    "worst_gap_m": 0.33541968083507057,
+    "worst_wall_static_gap_m": 0.29106350297632155,
+    "wall_static_margin_violations": 0,
+    "executed_intervals": 33912,
+    "reserve_relaxed_intervals": 2,
+    "lane_primitive_intervals": 5468,
+    "infeasible_intervals": 0,
+    "declared_events": 270,
+    "events_reached": 270,
+    "max_initial_state_difference": 0.0
+  },
+  "evaluation": {
+    "runs": 30,
+    "pairs": 15,
+    "successes": 30,
+    "collisions": 0,
+    "timeouts": 0,
+    "margin_violations": 0,
+    "worst_gap_m": 0.33577519519328325,
+    "worst_wall_static_gap_m": 0.293961475161461,
+    "wall_static_margin_violations": 0,
+    "executed_intervals": 21239,
+    "reserve_relaxed_intervals": 0,
+    "lane_primitive_intervals": 2996,
+    "infeasible_intervals": 0,
+    "declared_events": 300,
+    "events_reached": 300,
+    "max_initial_state_difference": 0.0
+  },
+  "development_directory": "experiments/webots_recovery_v9_development",
+  "evaluation_directory": "experiments/webots_recovery_v9_evaluation",
+  "reserved_seeds": [
+    8000,
+    8001,
+    8002,
+    8003,
+    8004
+  ],
+  "frozen_commit": "47d27a340608b291deccdcd26e2b99b13dbfbbc8"
+}

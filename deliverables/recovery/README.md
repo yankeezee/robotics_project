@@ -15,3 +15,11 @@ python deliverables/recovery/build_report.py --development experiments/webots_re
 ```
 
 The compilation requires pdfLaTeX; source figures are taken directly from the audited analysis folders. The builder verifies equal runtime/tool/configuration freezes before comparing the development and reserved cohorts. Failed versions are retained in their own directories and are never overwritten.
+
+## Completed reserved validation
+
+All30 runs on reserved seeds8000-8004 reached the goal: no collision, timeout or pedestrian-margin violation. Worst pedestrian gap0.335775m; worst wall/static gap0.293961m; all300 declared per-run events were reached. Both modes use the exact source/configuration/tool freeze47d27a340608. The median paired time/path/wait/gap differences are0.000 at three-decimal precision in each family; no predictive superiority is claimed.
+
+[PDF supplement](recovery_report.pdf) · [LaTeX](recovery_report.tex) · [video, 2:21](video/pedestrian_navigation_demo.mp4) · [figure](figures/paired_validation.png) · [all data](../../experiments/webots_recovery_v9_evaluation/RESULTS.md)
+
+The video is a synchronized Webots rendering of measured trajectories from the first declared reserved seed8000, played at1.25x for both modes. It is a replay, not an additional live experiment. Its source archive, input hashes and full3530-frame decode check are saved beside it.

@@ -1,0 +1,92 @@
+{
+  "unit_tests": 117,
+  "original_evaluation_unchanged": true,
+  "current_runtime_matches_frozen_evaluation": true,
+  "checks": [
+    {
+      "experiment": "webots_final_verification_2026-11-29",
+      "hashes": 118,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_integration_smoke_2026-11-24",
+      "hashes": 112,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_multi_development_2026-11-29",
+      "hashes": 16,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_paired_2026-11-24",
+      "hashes": 1825,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v1_dev30",
+      "hashes": 196,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v2_dev30",
+      "hashes": 196,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v3_oncoming30",
+      "hashes": 46,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v3_oncoming56",
+      "hashes": 46,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v7_oncoming56",
+      "hashes": 46,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v8_development",
+      "hashes": 826,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v8_oncoming56",
+      "hashes": 46,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v9_controls",
+      "hashes": 63,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v9_development",
+      "hashes": 826,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v9_evaluation",
+      "hashes": 466,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v9_oncoming56",
+      "hashes": 46,
+      "mismatches": 0
+    },
+    {
+      "experiment": "webots_recovery_v9_stopturn30",
+      "hashes": 46,
+      "mismatches": 0
+    },
+    {
+      "video_complete_decode": true,
+      "frames": 3530,
+      "duration_s": 141.2
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "files": {
+    ".gitignore": "af0ea0d61e0325396dba69e0e8423cd5923b9490b4f77c1770e00347a9b97509",
+    "build_report.py": "0359c5f4423e0c44413b3e9032b1e522ae14393a970596160439ba2dcdb1e23d",
+    "figure_manifest.json": "f6bddb6fdb0e22efd3d435dd4b6e02cc4a4b2252b79e7ff938550e6e88392adf",
+    "ITERATIONS.md": "06a311129332faaf1fe8abae3c719eb7843848d78a8c5b020581c9c3cb8593c4",
+    "iteration_summary.json": "11e7703eae4bdbf048a94b04d2e97e68ead5fea722f684a412f21bb36e0cfd79",
+    "package_verification.json": "b5c0103dcc7dcff173b3329d5d648d28360376279301f3f34e25495cf9a8c253",
+    "plot_validation.py": "5d9ec5f8b6d96e99f292dc157b58623804c636d8dee6e85650d16ab6b6064da3",
+    "README.md": "e20d6259493e87dce2e4ec99a3258571bd92ca10ee187f1204d051b04ac9aab3",
+    "recovery_report.pdf": "4deeaae5adeebf2fe384807a02e30f0be92233787b7b2f2558e63cf0451d1c33",
+    "recovery_report.tex": "03cd8cccc85d9b9509106932f063232c1de30fa5e0b617fc891adc43b76f80b7",
+    "update_iterations.py": "a38f4e8cfe0f6bb70605d46a8c6c818d29861c6518899d15906c19c01ec6dce0",
+    "validation_summary.json": "8e04a2e122475cc8b0242f9b7aa633a9cff9d243d2775a0af702a4d91ac75b77",
+    "verify_controls.py": "48dad92f9de8f1888ad2f6559ec1df29f6aa4de5041abcbc7c12b1cbd8a7b9b2",
+    "figures/paired_validation.png": "b18517e101f0f24d6003aef5428dbb84091ebbaf0d260dfee6e7395fd4d8d7c1",
+    "figures/paired_validation.svg": "c22d33ec9c9bf5f061d55788e092a3910e4966ca7154d81951c4c77abb2f12bf",
+    "video/demo_manifest.json": "b391791caab6adb5f4efba554a6d2a9168041ec4454f9dacfe70d4150c3756e6",
+    "video/multi_crossing_5_encounter.png": "e1bca22e6a7285c85661e0bb07f2d6e5831a197c9ac771ec03ec03c094db0d18",
+    "video/multi_crossing_5_preview.png": "499feb9d5a190e61d75047e873d50c183f3cabf0761e3c21d4ea8b3e1f5f9684",
+    "video/multi_oncoming_5_encounter.png": "1de784947680766eb410999e8244d9f9b431d2fbe771487114fdfcddc05fa0a9",
+    "video/multi_oncoming_5_preview.png": "eaad98bbaba08a5df49760ff0bc3579847c66161a8610f2fec0e5967d76d29da",
+    "video/multi_stop_turn_5_encounter.png": "1950d65861c6521bff1d702c4bbf1b17e095f69f3973ebf7e0ab2a5f7c1d5c7c",
+    "video/multi_stop_turn_5_preview.png": "7437683fcb11bc655313fef5cb7f11aa3e1e793e73f7e81373736fa7cc3fcea6",
+    "video/pedestrian_navigation_demo.mp4": "10d2d233060d29485ba9134e469a30ec4cd63f420f77a509ed35fe434d93f3fb",
+    "video/renderer_source.zip": "78af373d4565f437835bb4a120ced059b7ea13dd7345c35bcebfe80e31985626",
+    "video/video_verification.json": "e20473fa6459dd6f5323f89068580de13cbf3a5d253f5fe5ac90d2f0ce465b68"
+  }
+}

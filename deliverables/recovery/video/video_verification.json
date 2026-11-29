@@ -1,0 +1,25 @@
+{
+  "decoded_frames": 3530,
+  "expected_frames": 3530,
+  "duration_s": 141.2,
+  "video_sha256": "10d2d233060d29485ba9134e469a30ec4cd63f420f77a509ed35fe434d93f3fb",
+  "complete_decode": true,
+  "decoder_stderr": "",
+  "stills": [
+    {
+      "file": "multi_crossing_5_encounter.png",
+      "video_time_s": 22.0,
+      "scenario_time_s": 15.0
+    },
+    {
+      "file": "multi_oncoming_5_encounter.png",
+      "video_time_s": 60.08,
+      "scenario_time_s": 8.7
+    },
+    {
+      "file": "multi_stop_turn_5_encounter.png",
+      "video_time_s": 99.52,
+      "scenario_time_s": 16.0
+    }
+  ]
+}

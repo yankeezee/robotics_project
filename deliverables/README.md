@@ -1,3 +1,13 @@
+# Latest completed controller: V9
+
+[Recovery report PDF](recovery/recovery_report.pdf) · [LaTeX source](recovery/recovery_report.tex) · [five-person video, 2:21](recovery/video/pedestrian_navigation_demo.mp4) · [paired comparison plot](recovery/figures/paired_validation.png)
+
+V9 passed54/54 development trials,30/30 reserved-seed trials with five pedestrians, four empty/static controls, and the two-run fast-oncoming regression. The reserved cohort had no collisions, timeouts or pedestrian-margin violations; minimum observed pedestrian gap0.336m. These finite simulation results do not establish general safety. See [run instructions](../docs/RECOVERY_CONTROLLER.md) and [retained failed iterations](recovery/ITERATIONS.md).
+
+The original120-run study and its report/video remain separate below.
+
+---
+
 # Final project package
 
 ## Review and present
