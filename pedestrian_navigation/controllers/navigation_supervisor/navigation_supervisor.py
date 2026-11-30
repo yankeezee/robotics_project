@@ -82,6 +82,9 @@ def run(supervisor):
         interactive = family.startswith('interactive_')
         scenario = (make_interactive_scenario if interactive else make_scenario)(family, int(settings.get('seed', 0)))
         population = scenario.make_population() if interactive else None
+        if interactive and p.recovery_near_field_guard:
+            if p.pedestrian_speed_bound<1.2 or any(spec.max_acceleration>p.pedestrian_acceleration_bound for spec in scenario.specs):
+                raise ValueError('Near-field bounds must cover the declared pedestrian policy limits')
         if planner_name == 'predictive':
             # Load the NumPy-based estimator only when it is actually requested.
             from navigation.predictive import PredictivePlanner

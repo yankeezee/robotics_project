@@ -36,6 +36,9 @@ class PredictivePlanner(VelocitySamplingPlanner):
 
     def reset(self):
         self.estimator.reset()
+        self._previous_observation=None
+        self._near_velocities=()
+        self._near_rejections=0
         self._velocities = ()
         self.passing.index, self.passing.side = None, 0
         if self.recovery_guidance is not None:

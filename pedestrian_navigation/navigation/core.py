@@ -72,6 +72,11 @@ class Parameters:
     recovery_dynamic_escape: bool = False
     recovery_primitive_nearest_side: bool = False
     recovery_primitive_cruise_priority: bool = False
+    recovery_near_field_guard: bool = False
+    near_field_horizon: float = .4
+    pedestrian_acceleration_bound: float = 1.2
+    pedestrian_speed_bound: float = 1.2
+    recovery_keep_model_reserve: bool = False  # Restore the preferred reserve instead of spending it for motion.
     recovery_restore_margin: bool = False  # Explicit escape from a pre-existing pedestrian intrusion.
     recovery_goal_shortcut: bool = False
 

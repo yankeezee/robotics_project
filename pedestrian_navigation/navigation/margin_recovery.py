@@ -12,16 +12,17 @@ class MarginRecoveryGuard:
 
     def __init__(self, obs, p):
         self.p = p
+        self.target = p.safety_margin + (p.pedestrian_model_buffer if p.recovery_keep_model_reserve else 0.)
         gaps = [math.hypot(obs.pose.x-c.x, obs.pose.y-c.y)-p.robot_radius-c.radius
                 for c in obs.pedestrians]
-        self.floors = [min(p.safety_margin,g) for g in gaps]
-        self.active = any(0 < g < p.safety_margin for g in gaps)
+        self.floors = [min(self.target,g) for g in gaps]
+        self.active = any(0 < g < self.target for g in gaps)
         self.valid_start = all(g > 0 for g in gaps)
         self.minimum = math.inf
 
     @property
     def restored(self):
-        return all(g >= self.p.safety_margin-self.tolerance for g in self.floors)
+        return all(g >= self.target-self.tolerance for g in self.floors)
 
     def check(self, obs, start, end, before, after, arc_error, command, duration):
         p = self.p
@@ -39,7 +40,7 @@ class MarginRecoveryGuard:
             swept = segment_distance((start.x-a.x,start.y-a.y),
                 (end.x-b.x,end.y-b.y))-p.robot_radius-a.radius-arc_error
             endpoint = math.hypot(end.x-b.x,end.y-b.y)-p.robot_radius-b.radius
-            if floor < p.safety_margin:
+            if floor < self.target:
                 # Certify nondecreasing distance over this constant-twist /
                 # linear-person interval. d(r dot v_rel)/dt >= -|r| |v omega|.
                 rx,ry=start.x-a.x,start.y-a.y
@@ -53,6 +54,6 @@ class MarginRecoveryGuard:
             if swept <= 0 or swept < floor-self.tolerance:
                 return False
             self.minimum=min(self.minimum,swept)
-            next_floors.append(max(floor,min(p.safety_margin,endpoint)))
+            next_floors.append(max(floor,min(self.target,endpoint)))
         self.floors=next_floors
         return True

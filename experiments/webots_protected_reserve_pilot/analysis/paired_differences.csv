@@ -1,0 +1,2 @@
+family,seed,reactive_outcome,predictive_outcome,both_success,delta_time_both_success_s,delta_path_both_success_m,delta_gap_all_m,delta_wait_all_s,delta_pedestrian_yield_time_s,delta_pedestrian_delay_s,delta_pedestrian_path_length_m,delta_pedestrian_transition_count,delta_pedestrian_constraint_violations
+interactive_oncoming,110,success,timeout,False,,,-0.01457006010982409,32.83200000000002,27.200000000000024,24.179492105202076,1.0457787105259087,-28,0

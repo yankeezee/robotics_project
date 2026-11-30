@@ -30,6 +30,13 @@ class VelocitySamplingPlanner:
         if min(parameters.max_acceleration, parameters.max_angular_acceleration,
                parameters.rollout_step, parameters.horizon) <= 0:
             raise ValueError('Acceleration, horizon and rollout-step values must be positive.')
+        if parameters.recovery_keep_model_reserve and not (parameters.recovery_restore_margin and parameters.recovery_dynamic_escape and parameters.recovery_soft_model_buffer and parameters.pedestrian_model_buffer>0):
+            raise ValueError('Keeping the reserve requires margin recovery, dynamic escape, a soft tier and positive model buffer')
+        if parameters.recovery_near_field_guard and (not parameters.recovery_enabled or not 0<parameters.near_field_horizon<=parameters.horizon or parameters.pedestrian_acceleration_bound<0 or parameters.pedestrian_speed_bound<=0 or not all(math.isfinite(v) for v in (parameters.pedestrian_acceleration_bound,parameters.pedestrian_speed_bound))):
+            raise ValueError('Near-field guard requires recovery and valid motion bounds/horizon')
+        self._previous_observation = None
+        self._near_velocities = ()
+        self._near_rejections = 0
         self.passing = PassingPreference(parameters)
         self.recovery_guidance = None
         if parameters.recovery_enabled:
@@ -95,6 +102,11 @@ class VelocitySamplingPlanner:
         if dt <= 0:
             raise ValueError('Control dt must be positive.')
         p = self.p
+        if p.recovery_near_field_guard:
+            from .near_field import observed_velocities
+            self._near_velocities=observed_velocities(self._previous_observation,obs,p.pedestrian_speed_bound)
+            self._previous_observation=obs
+            self._near_rejections=0
         self._cache_observation = obs
         self._position_cache.clear()
         if math.dist((obs.pose.x, obs.pose.y), obs.goal) <= p.goal_tolerance:
@@ -102,7 +114,10 @@ class VelocitySamplingPlanner:
             return brake(previous, dt, p)
         if p.recovery_enabled:
             from .recovery_planning import recovery_command
-            return recovery_command(self, obs, previous, dt)
+            result=recovery_command(self, obs, previous, dt)
+            if p.recovery_near_field_guard:
+                self.diagnostics.update(near_field_rejections=self._near_rejections,near_field_velocity_m_s=self._near_velocities,near_field_horizon_s=p.near_field_horizon)
+            return result
         target = self.passing.target(obs)
         limit = proximity_speed_limit(obs, p)
         low = max(0.0, previous.v-p.max_acceleration*dt)

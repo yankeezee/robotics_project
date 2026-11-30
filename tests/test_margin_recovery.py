@@ -56,3 +56,24 @@ def test_zero_translation_cannot_hide_an_inward_moving_person():
     from navigation.margin_recovery import MarginRecoveryGuard
     p=params();obs=scene();guard=MarginRecoveryGuard(obs,p)
     assert not guard.check(obs,obs.pose,obs.pose,obs.pedestrians,(Circle(-.54,0,.25),),0,Command(),.064)
+
+
+def test_reserve_cannot_be_dropped_for_motion_from_an_initially_clear_state():
+    p=replace(params(),recovery_keep_model_reserve=True)
+    obs=scene(person=Circle(-1.,0,.25))
+    assert sequence_rollout(ReactivePlanner(p),obs,Command(.02,0),.064,(1,0),.2,model_buffer=0) is None
+    assert sequence_rollout(ReactivePlanner(p),obs,Command(.02,0),.064,(1,0),.2) is not None
+
+
+def test_existing_reserve_intrusion_requires_restoration_but_preserves_hard_margin():
+    obs=scene(person=Circle(-.64,0,.25))  # .25 m physical gap.
+    p=replace(params(),recovery_keep_model_reserve=True)
+    result=sequence_rollout(ReactivePlanner(p),obs,Command(.02,0),.064,(1,0),.2,model_buffer=0)
+    assert result is not None and result[1]==pytest.approx(.25)
+    assert sequence_rollout(ReactivePlanner(p),obs,Command(),.064,(1,0),0,True,0) is None
+    assert sequence_rollout(ReactivePlanner(params()),obs,Command(),.064,(1,0),0,True,0) is not None
+
+
+def test_protected_reserve_rejects_incompatible_parameters():
+    with pytest.raises(ValueError):
+        ReactivePlanner(Parameters(recovery_keep_model_reserve=True))

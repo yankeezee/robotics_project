@@ -1,7 +1,4 @@
-> Targeted liveness update: [experimental margin recovery](docs/MARGIN_RECOVERY.md) and [before/after regression](experiments/webots_margin_recovery_v3/BEFORE_AFTER.md). Both modes now complete the previously problematic oncoming case; the clearance tradeoff remains unresolved.
-
-> New interactive-rover development: [status and methods](docs/INTERACTIVE_PILOT_STATUS.md), [8-run pilot tables and plots](experiments/webots_interactive_pilot/RESULTS.md), [clear planning videos/GIFs](visualization/README.md). This separate pilot replaces scripted people with responsive bots and imports the supplied rover appearance; it does not replace historical evaluation results.
-
+> Current interactive-rover work: [status and methods](docs/INTERACTIVE_PILOT_STATUS.md), [planning videos/GIFs](visualization/README.md), and [30 November safety ablation](experiments/safety_ablation_2026-11-30/RESULTS.md). Experimental recovery/guard settings remain disabled by default: the targeted liveness fix succeeds, but predictive clearance and fallback behavior remain unresolved. Historical evaluation results are preserved separately.
 
 # Pedestrian-Aware Navigation for a Delivery Robot
 

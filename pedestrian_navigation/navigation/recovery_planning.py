@@ -56,6 +56,12 @@ def sequence_rollout(planner, obs, first, control_dt, target, cap, braking_only=
     checking=p if buffer==p.pedestrian_model_buffer else replace(p,pedestrian_model_buffer=buffer)
     guard = None
     def step(pose,command,time,duration):
+        if p.recovery_near_field_guard:
+            from .near_field import interval_clear
+            velocities=planner._near_velocities if len(planner._near_velocities)==len(obs.pedestrians) else tuple(None for _ in obs.pedestrians)
+            if not interval_clear(obs,pose,command,time,duration,control_dt,velocities,p):
+                planner._near_rejections+=1
+                return pose,-math.inf
         if guard is not None:
             end=advance(pose,command,duration)
             error=abs(command.v*command.omega)*duration*duration/8
@@ -117,6 +123,8 @@ def sequence_rollout(planner, obs, first, control_dt, target, cap, braking_only=
         candidate_guard=MarginRecoveryGuard(obs,p)
         if candidate_guard.active:
             guard=candidate_guard
+        elif p.recovery_keep_model_reserve and p.pedestrian_model_buffer>0:
+            return None  # No current reserve intrusion justifies dropping the reserve.
     pose, current, elapsed = obs.pose, first, 0.0
     minimum = math.inf
     profile = []
@@ -234,7 +242,8 @@ def recovery_command(planner, obs, previous, dt):
                 strict_feasible_candidates=int(reserve==p.pedestrian_model_buffer),
                 nominal_model_buffer_m=p.pedestrian_model_buffer,selected_model_buffer_m=reserve,
                 reserve_relaxed=reserve<p.pedestrian_model_buffer,
-                margin_recovery_active=bool(p.recovery_restore_margin and gap<p.safety_margin),failure_reason=None)
+                margin_recovery_active=bool(p.recovery_restore_margin and gap<p.safety_margin),
+                reserve_recovery_active=bool(p.recovery_keep_model_reserve and reserve==0 and gap<p.safety_margin+p.pedestrian_model_buffer),failure_reason=None)
             return command
     else:
         planner._lane_commitment=None
@@ -302,5 +311,6 @@ def recovery_command(planner, obs, previous, dt):
         nominal_model_buffer_m=p.pedestrian_model_buffer,selected_model_buffer_m=selected_buffer,
         reserve_relaxed=bool(best_result is not None and selected_buffer<p.pedestrian_model_buffer),
         margin_recovery_active=bool(p.recovery_restore_margin and best_result is not None and best_result[1]<p.safety_margin),
+        reserve_recovery_active=bool(p.recovery_keep_model_reserve and best_result is not None and selected_buffer==0 and best_result[1]<p.safety_margin+p.pedestrian_model_buffer),
         failure_reason='no_checked_continuation' if best_result is None else None)
     return best
