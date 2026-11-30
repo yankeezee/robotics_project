@@ -1,0 +1,55 @@
+{
+  "raw/lidar/interactive_oncoming/seed_000110/reactive": {
+    "motion": {
+      "samples": 1173,
+      "measurement_file": "ground_truth.jsonl",
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    "mode": "lidar",
+    "raw_to_observation_replay_verified": true,
+    "frames": 1173,
+    "odometry_position_rmse_m": 0.01868592032100521,
+    "odometry_max_position_error_m": 0.03011004062790545,
+    "heading_mean_abs_error_rad": 0.013139551860292151,
+    "matched_detection_position_rmse_m": 0.05614730518289633,
+    "visible_person_frames": 1844,
+    "detected_visible_person_frames": 1844,
+    "visible_person_detection_coverage": 1.0,
+    "unmatched_cluster_detections": 370,
+    "observed_track_frames": 2214,
+    "ghost_track_frames": 694
+  },
+  "raw/lidar/interactive_oncoming/seed_000110/predictive": {
+    "motion": {
+      "samples": 974,
+      "measurement_file": "ground_truth.jsonl",
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    "mode": "lidar",
+    "raw_to_observation_replay_verified": true,
+    "frames": 974,
+    "odometry_position_rmse_m": 0.014438838298522995,
+    "odometry_max_position_error_m": 0.021031256369589586,
+    "heading_mean_abs_error_rad": 0.011696005818791476,
+    "matched_detection_position_rmse_m": 0.04504322197689447,
+    "visible_person_frames": 1214,
+    "detected_visible_person_frames": 1213,
+    "visible_person_detection_coverage": 0.999176276771005,
+    "unmatched_cluster_detections": 803,
+    "observed_track_frames": 2016,
+    "ghost_track_frames": 1118
+  },
+  "lidar_pair": {
+    "family": "interactive_oncoming",
+    "seed": 110,
+    "scenario_sha256": "d0937593272a3e9c6a4a0d270df4b57597f93520a3afc998de828dd506116794",
+    "max_initial_state_difference": 0.0,
+    "identical_configuration": true,
+    "identical_source": true,
+    "identical_environment": true
+  }
+}

@@ -42,6 +42,8 @@ def audit_pair(reactive, predictive):
         raise ValueError('A fresh simulator process is required for every trial')
     if any(configs[0][k] != configs[1][k] for k in ('seed','scenarios','parameters')):
         raise ValueError('Pair seed/scenario/parameter mismatch')
+    if any(configs[0].get(k)!=configs[1].get(k) for k in ('world','perception','sensor_config','localization')):
+        raise ValueError('Pair world/perception/sensor setting mismatch')
     for filename in ('source_manifest.json', 'environment.json'):
         if read_json(folders[0]/filename) != read_json(folders[1]/filename):
             raise ValueError(f'Pair {filename} mismatch')

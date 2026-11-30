@@ -1,0 +1,58 @@
+#VRML_SIM R2025b utf8
+# User-supplied appearance; documented differential-drive physics proxy.
+PROTO YandexSensorRover [
+ field SFVec3f translation 0 0 0
+ field SFRotation rotation 0 0 1 0
+ field SFString name "Yandex delivery rover (proxy)"
+ field SFString controller "navigation_supervisor"
+ field SFBool supervisor TRUE
+] {
+ Robot {
+ translation IS translation
+ rotation IS rotation
+ name IS name
+ controller IS controller
+ supervisor IS supervisor
+ children [
+ Gyro { name "odometry gyro" }
+ Lidar {
+   translation 0 0 .75
+   rotation 0 0 1 0
+   name "navigation lidar"
+   horizontalResolution 360 fieldOfView 3.14159265359
+   verticalFieldOfView .02 numberOfLayers 1
+   near .03 minRange .05 maxRange 5
+   type "fixed" projection "cylindrical" noise .002 resolution .001
+ }
+ Camera {
+   translation .34 0 .57
+   rotation 0 0 1 0
+   name "front camera" width 320 height 192 fieldOfView 1.57079632679
+   near .02 far 8
+ }
+ Pose { translation 0 0 .75 children [ Shape { appearance PBRAppearance { baseColor .07 .09 .12 roughness 1 } geometry Cylinder { radius .06 height .04 } } ] }
+ Shape { appearance PBRAppearance { baseColor 0.96 0.73 0.08 roughness .75 metalness 0 } geometry Mesh { url ["assets/yandex_rover.obj"] } }
+ Pose { translation 0 0 .22 children [ Shape { appearance PBRAppearance { baseColor .12 .14 .17 roughness 1 } geometry Box { size .50 .36 .15 } } ] }
+HingeJoint {
+ jointParameters HingeJointParameters { axis 0 1 0 anchor 0 0.21 .08 }
+ device [ RotationalMotor { name "left wheel motor" maxVelocity 8 maxTorque 5 } PositionSensor { name "left wheel sensor" } ]
+ endPoint Solid { translation 0 0.21 .08 rotation 1 0 0 1.57079632679
+ children [ Shape { appearance PBRAppearance { baseColor .08 .08 .08 roughness 1 } geometry Cylinder { radius .08 height .035 } } ]
+ boundingObject Cylinder { radius .08 height .035 } physics Physics { density -1 mass .3 }
+ }
+}
+HingeJoint {
+ jointParameters HingeJointParameters { axis 0 1 0 anchor 0 -0.21 .08 }
+ device [ RotationalMotor { name "right wheel motor" maxVelocity 8 maxTorque 5 } PositionSensor { name "right wheel sensor" } ]
+ endPoint Solid { translation 0 -0.21 .08 rotation 1 0 0 1.57079632679
+ children [ Shape { appearance PBRAppearance { baseColor .08 .08 .08 roughness 1 } geometry Cylinder { radius .08 height .035 } } ]
+ boundingObject Cylinder { radius .08 height .035 } physics Physics { density -1 mass .3 }
+ }
+}
+Solid { translation -0.23 0 .025 children [ Shape { appearance PBRAppearance { baseColor .1 .1 .1 } geometry Sphere { radius .025 } } ] contactMaterial "caster" boundingObject Sphere { radius .025 } physics Physics { density -1 mass .05 } }
+Solid { translation 0.23 0 .025 children [ Shape { appearance PBRAppearance { baseColor .1 .1 .1 } geometry Sphere { radius .025 } } ] contactMaterial "caster" boundingObject Sphere { radius .025 } physics Physics { density -1 mass .05 } }
+ ]
+ boundingObject Pose { translation 0 0 .22 children [ Box { size .50 .36 .15 } ] }
+ physics Physics { density -1 mass 8 centerOfMass [ 0 0 .16 ] }
+ }
+}

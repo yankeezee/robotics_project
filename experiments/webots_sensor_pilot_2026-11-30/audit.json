@@ -1,0 +1,84 @@
+{
+  "raw/oracle/interactive_oncoming/seed_000110/reactive": {
+    "motion": {
+      "samples": 704,
+      "measurement_file": "ground_truth.jsonl",
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    "mode": "oracle"
+  },
+  "raw/oracle/interactive_oncoming/seed_000110/predictive": {
+    "motion": {
+      "samples": 1008,
+      "measurement_file": "ground_truth.jsonl",
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    "mode": "oracle"
+  },
+  "oracle_pair": {
+    "family": "interactive_oncoming",
+    "seed": 110,
+    "scenario_sha256": "d0937593272a3e9c6a4a0d270df4b57597f93520a3afc998de828dd506116794",
+    "max_initial_state_difference": 0.0,
+    "identical_configuration": true,
+    "identical_source": true,
+    "identical_environment": true
+  },
+  "raw/lidar/interactive_oncoming/seed_000110/reactive": {
+    "motion": {
+      "samples": 678,
+      "measurement_file": "ground_truth.jsonl",
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    "mode": "lidar",
+    "raw_to_observation_replay_verified": true,
+    "frames": 678,
+    "odometry_position_rmse_m": 0.2541105505800636,
+    "odometry_max_position_error_m": 0.6495895043467472,
+    "heading_mean_abs_error_rad": 0.22275047820220323,
+    "matched_detection_position_rmse_m": 0.28614957920747774,
+    "visible_person_frames": 866,
+    "detected_visible_person_frames": 408,
+    "visible_person_detection_coverage": 0.47113163972286376,
+    "unmatched_cluster_detections": 1653,
+    "observed_track_frames": 2061,
+    "ghost_track_frames": 629
+  },
+  "raw/lidar/interactive_oncoming/seed_000110/predictive": {
+    "motion": {
+      "samples": 986,
+      "measurement_file": "ground_truth.jsonl",
+      "metrics_recomputed": true,
+      "current_pedestrian_observations_verified": true,
+      "command_limits_verified": true
+    },
+    "mode": "lidar",
+    "raw_to_observation_replay_verified": true,
+    "frames": 986,
+    "odometry_position_rmse_m": 0.3534574803657131,
+    "odometry_max_position_error_m": 1.0710469971845447,
+    "heading_mean_abs_error_rad": 0.2363635541940201,
+    "matched_detection_position_rmse_m": 0.2809991197636115,
+    "visible_person_frames": 1356,
+    "detected_visible_person_frames": 535,
+    "visible_person_detection_coverage": 0.3945427728613569,
+    "unmatched_cluster_detections": 3870,
+    "observed_track_frames": 4411,
+    "ghost_track_frames": 840
+  },
+  "lidar_pair": {
+    "family": "interactive_oncoming",
+    "seed": 110,
+    "scenario_sha256": "d0937593272a3e9c6a4a0d270df4b57597f93520a3afc998de828dd506116794",
+    "max_initial_state_difference": 0.0,
+    "identical_configuration": true,
+    "identical_source": true,
+    "identical_environment": true
+  }
+}

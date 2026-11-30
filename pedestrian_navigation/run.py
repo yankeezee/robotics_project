@@ -31,6 +31,9 @@ def find_webots(explicit=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scenario', choices=FAMILIES + INTERACTIVE_FAMILIES, action='append', help='Repeat to run several development cases.')
+    parser.add_argument('--perception',choices=('oracle','lidar'),default='oracle')
+    parser.add_argument('--localization',choices=('wheel','wheel_gyro'),default='wheel')
+    parser.add_argument('--sensor-config',type=Path,help='Shared lidar processing settings')
     parser.add_argument('--planner', choices=('reactive', 'predictive'), default='reactive')
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--timeout', type=float)
@@ -46,10 +49,13 @@ def main():
     interactive = any(f.startswith('interactive_') for f in (args.scenario or []))
     if interactive and any(not f.startswith('interactive_') for f in args.scenario):
         parser.error('Run historical and interactive suites separately')
-    args.world = args.world or Path('worlds/yandex_walkway.wbt' if interactive else 'worlds/walkway.wbt')
-    if interactive and args.world.name != 'yandex_walkway.wbt':
+    args.world = args.world or Path('worlds/yandex_sensor_walkway.wbt' if args.perception=='lidar' else ('worlds/yandex_walkway.wbt' if interactive else 'worlds/walkway.wbt'))
+    expected_world='yandex_sensor_walkway.wbt' if args.perception=='lidar' else 'yandex_walkway.wbt'
+    allowed_worlds={expected_world} | ({'yandex_sensor_walkway.wbt'} if args.perception=='oracle' else set())
+    if (interactive or args.perception=='lidar') and args.world.name not in allowed_worlds:
         parser.error('Interactive scenarios require the declared rover world')
-    args.parameters = args.parameters or (ROOT/'config/yandex_interactive.json' if interactive else None)
+    args.parameters = args.parameters or (ROOT/'config/yandex_interactive.json' if interactive or args.perception=='lidar' else None)
+    sensor_values=json.loads((args.sensor_config or ROOT/'config/lidar_perception.json').read_text(encoding='utf-8')) if args.perception=='lidar' else None
     values = json.loads(args.parameters.read_text(encoding='utf-8')) if args.parameters else {}
     if args.timeout is not None:
         values['timeout'] = args.timeout
@@ -61,6 +67,7 @@ def main():
     config = output / 'launch_config.json'
     config.write_text(json.dumps(dict(planner=args.planner, scenarios=args.scenario or ['empty'],
                                      seed=args.seed, parameters=parameters, world=str(args.world),
+                                     perception=args.perception,sensor_config=sensor_values,localization=args.localization,
                                      quit_on_complete=True, capture_image=args.snapshot,
                                      output_dir=str(output)), indent=2), encoding='utf-8')
     env = os.environ.copy()

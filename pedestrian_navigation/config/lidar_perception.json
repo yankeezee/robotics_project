@@ -1,0 +1,16 @@
+{
+  "horizontal_resolution": 360,
+  "field_of_view_rad": 3.141592653589793,
+  "max_range_m": 5.0,
+  "lidar_height_m": 0.75,
+  "range_noise_std_m": 0.01,
+  "cluster_jump_m": 0.15,
+  "minimum_cluster_points": 3,
+  "static_filter_m": 0.05,
+  "nominal_obstacle_radius_m": 0.25,
+  "radius_reserve_m": 0.03,
+  "association_gate_m": 0.45,
+  "max_track_speed_m_s": 1.2,
+  "lost_track_ttl_s": 0.512,
+  "lost_radius_growth_m_s": 0.15
+}

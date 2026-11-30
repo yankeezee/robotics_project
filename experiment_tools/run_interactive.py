@@ -7,10 +7,10 @@ from navigation.core import Parameters,Command,segment_distance,wheel_speeds
 from tools.experiment_integrity import audit_pair,source_manifest
 from analyze_interactive import analyze
 
-def audit(folder):
+def audit(folder,measurement_file="observations.jsonl"):
     read=lambda p:json.loads(p.read_text(encoding='utf-8'))
     t=next(folder.glob('00_*'));p=Parameters(**read(folder/'run_config.json')['parameters'])
-    obs=[json.loads(x) for x in (t/'observations.jsonl').read_text().splitlines()]
+    obs=[json.loads(x) for x in (t/measurement_file).read_text().splitlines()]
     people=[json.loads(x) for x in (t/'pedestrian_states.jsonl').read_text().splitlines()]
     rows=list(csv.DictReader((t/'trajectory.csv').open()))
     assert len(rows)==len(obs)==len(people)>1
@@ -44,7 +44,7 @@ def audit(folder):
     s=read(t/'summary.json')
     for key,value in [('min_pedestrian_clearance_m',gap),('min_obstacle_clearance_m',static),('path_length_m',path),('waiting_s',wait)]:
         assert abs(s[key]-value)<1e-7,(key,s[key],value)
-    return dict(samples=len(rows),metrics_recomputed=True,current_pedestrian_observations_verified=True,command_limits_verified=True)
+    return dict(samples=len(rows),measurement_file=measurement_file,metrics_recomputed=True,current_pedestrian_observations_verified=True,command_limits_verified=True)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

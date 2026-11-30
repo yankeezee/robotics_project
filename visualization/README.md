@@ -34,3 +34,7 @@ Initial demonstration: `output/v9_oncoming56/` uses the difficult five-person on
 ## New responsive rover examples
 
 `output/interactive_oncoming_110/` shows a reactive success and predictive timeout. `output/interactive_stop_turn_110/` shows a reactive timeout and predictive success. Both use the same seed and policies; realised pedestrian paths differ. These are one-seed DEVELOPMENT examples, not aggregate evidence of superiority. Current state labels use `pedestrian_states.jsonl` when present; otherwise motion labels are inferred from past observations.
+
+## Actual onboard sensor recordings
+
+`sensor_view.py --run <lidar-run> --output <new-directory> --ffmpeg <executable>` creates a 30 s MP4 and 12 s GIF. Left: native recorded RGB, held between 1.024 s samples. Right: raw lidar points, estimated obstacle tracks and the logged selected continuation. Lower panel: measured truth versus estimated pose for evaluation only, with equal x/y scale. The overview is not controller input. `lidar_wheel_reactive_110` illustrates drift failure; `lidar_gyro_reactive_110` a timeout; `lidar_gyro_predictive_110` a completed run with a margin violation. All are one-seed DEVELOPMENT examples; RGB recording is not camera-based perception.

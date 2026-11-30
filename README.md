@@ -1,3 +1,5 @@
+> New onboard-sensor mode: [implementation and reproduction](docs/SENSOR_NAVIGATION.md), [oracle/lidar/gyro comparison](experiments/sensor_comparison_2026-11-30/RESULTS.md). Native lidar, RGB recordings, generated obstacle tracks and encoder/gyro localization are implemented. Oracle remains the default; all safety limitations and failed trials are retained.
+
 > Current interactive-rover work: [status and methods](docs/INTERACTIVE_PILOT_STATUS.md), [planning videos/GIFs](visualization/README.md), and [30 November safety ablation](experiments/safety_ablation_2026-11-30/RESULTS.md). Experimental recovery/guard settings remain disabled by default: the targeted liveness fix succeeds, but predictive clearance and fallback behavior remain unresolved. Historical evaluation results are preserved separately.
 
 # Pedestrian-Aware Navigation for a Delivery Robot

@@ -42,3 +42,7 @@ experiments/interactive_pilot/
 experiments/interactive_bounded/
 experiments/yandex_smoke_empty/
 **/worlds/.*.wbproj
+
+# Sensor calibration probes are archived separately.
+experiments/lidar_sensor_smoke/
+experiments/lidar_sensor_calibration/

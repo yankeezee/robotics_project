@@ -48,6 +48,12 @@ def run(supervisor):
     if planner_name not in ('reactive', 'predictive'):
         raise ValueError('planner must be reactive or predictive')
     p = Parameters(**settings.get('parameters', {}))
+    perception_mode=settings.get('perception','oracle')
+    if perception_mode not in ('oracle','lidar'):raise ValueError('Unknown perception mode')
+    sensor_cfg=None
+    if perception_mode=='lidar':
+        from navigation.lidar_perception import SensorConfig,LidarPerception,WheelOdometry
+        sensor_cfg=SensorConfig(**(settings.get('sensor_config') or {}))
     if not 0 < p.max_speed <= p.wheel_radius*p.max_wheel_speed:
         raise ValueError('Invalid maximum forward speed.')
     identifier = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
@@ -76,6 +82,14 @@ def run(supervisor):
         motor.setPosition(float('inf'))
         motor.setVelocity(0)
         motor.getPositionSensor().enable(step)
+    lidar=camera=gyro=None
+    if perception_mode=='lidar':
+        lidar=supervisor.getDevice('navigation lidar');lidar.enable(step);lidar.enablePointCloud()
+        camera=supervisor.getDevice('front camera');camera.enable(step)
+        if settings.get('localization','wheel')=='wheel_gyro':
+            gyro=supervisor.getDevice('odometry gyro');gyro.enable(step)
+        if lidar.getHorizontalResolution()!=sensor_cfg.horizontal_resolution or abs(lidar.getFov()-sensor_cfg.field_of_view_rad)>1e-5 or abs(lidar.getMaxRange()-sensor_cfg.max_range_m)>1e-5:
+            raise ValueError('Physical lidar and configured intrinsics differ')
     children = supervisor.getRoot().getField('children')
     summary = []
     for index, family in enumerate(settings['scenarios']):
@@ -130,6 +144,20 @@ def run(supervisor):
             wheel_positions=[motor.getPositionSensor().getValue() for motor in motors]), indent=2), encoding='utf-8')
         if settings.get('capture_image', False):
             supervisor.exportImage(str(trial_dir / 'scene.png'), 100)
+        estimator=None;odometry=None
+        if perception_mode=='lidar':
+            estimator=LidarPerception(sensor_cfg)
+            initial_wheels=[motor.getPositionSensor().getValue() for motor in motors]
+            odometry=WheelOdometry(scenario.start,*initial_wheels,p.wheel_radius,p.wheel_separation)
+            (trial_dir/'camera').mkdir()
+            (trial_dir/'sensor_metadata.json').write_text(json.dumps(dict(config=asdict(sensor_cfg),initial_encoder_rad=initial_wheels,initial_pose=asdict(scenario.start),local_point_transform='Webots R2025b ENU lidar: body x=lidar x, body y=lidar y; identity mounting rotation',camera_usage='Recorded RGB only, no semantic detector',known_map=True,localization='wheel odometry; calibrated initial pose; no SLAM'),indent=2),encoding='utf-8')
+        last_gyro_z=gyro.getValues()[2] if gyro else None
+        odometry_time=0.
+        if perception_mode=='lidar':
+            metadata=json.loads((trial_dir/'sensor_metadata.json').read_text())
+            metadata.update(localization=settings.get('localization','wheel'),initial_gyro_z_rad_s=last_gyro_z,gyro_model='ideal native simulator Gyro, no injected bias/noise' if gyro else None)
+            (trial_dir/'sensor_metadata.json').write_text(json.dumps(metadata,indent=2))
+        frame_index=0
         previous = Command()
         last_pose = None
         last_pedestrians = None
@@ -141,7 +169,9 @@ def run(supervisor):
         with (trial_dir / 'trajectory.csv').open('w', newline='', encoding='utf-8') as log, \
              (trial_dir / 'observations.jsonl').open('w', encoding='utf-8') as observations, \
              (trial_dir / 'planner_diagnostics.jsonl').open('w', encoding='utf-8') as diagnostics, \
-             (trial_dir / 'pedestrian_states.jsonl').open('w', encoding='utf-8') as people_log:
+             (trial_dir / 'pedestrian_states.jsonl').open('w', encoding='utf-8') as people_log, \
+             (trial_dir / 'ground_truth.jsonl').open('w', encoding='utf-8') as truth_log, \
+             (trial_dir / 'sensors.jsonl').open('w', encoding='utf-8') as sensor_log:
             writer = csv.writer(log)
             writer.writerow(['time_s', 'x_m', 'y_m', 'yaw_rad', 'speed_m_s', 'omega_rad_s',
                              'command_v_m_s', 'command_omega_rad_s', 'goal_distance_m',
@@ -154,11 +184,29 @@ def run(supervisor):
                 # Read observed nodes, never the next scripted position, for planning.
                 pedestrians = tuple(Circle(node.getPosition()[0], node.getPosition()[1], script.radius)
                                     for node, script in zip(pedestrian_nodes, scenario.pedestrians))
-                while waypoint_index < len(route)-1 and math.dist((pose.x, pose.y), route[waypoint_index]) < 0.08:
+                truth_ids=population.ids if interactive else tuple(f"pedestrian_{j}" for j in range(len(pedestrians)))
+                planner_pose=pose;planner_people=pedestrians;planner_ids=truth_ids
+                if perception_mode=='lidar':
+                    wheels=[motor.getPositionSensor().getValue() for motor in motors]
+                    gyro_z=gyro.getValues()[2] if gyro else None
+                    yaw_delta=.5*(last_gyro_z+gyro_z)*(elapsed-odometry_time) if gyro else None
+                    planner_pose=odometry.update(*wheels,yaw_increment=yaw_delta)
+                    last_gyro_z=gyro_z;odometry_time=elapsed
+                    cloud=lidar.getPointCloud()
+                    raw_cloud=[[float(point.x),float(point.y),float(point.z)] if all(math.isfinite(v) for v in (point.x,point.y,point.z)) else None for point in cloud]
+                    local_points=[(point[0],point[1]) if point is not None else None for point in raw_cloud]
+                    planner_people,planner_ids=estimator.update(elapsed,planner_pose,local_points,scenario.obstacles,scenario.half_width)
+                    ranges=[math.sqrt(sum(v*v for v in point)) if point is not None else None for point in raw_cloud]
+                    sensor_log.write(json.dumps(dict(time_s=elapsed,encoder_rad=wheels,gyro_z_rad_s=gyro_z,point_cloud_sensor_m=raw_cloud,local_points_m=local_points,ranges_m=ranges,perception=estimator.diagnostics))+'\n')
+                    if frame_index%16==0:
+                        camera.saveImage(str(trial_dir/'camera'/f'{frame_index:05d}.jpg'),85)
+                while waypoint_index < len(route)-1 and math.dist((planner_pose.x, planner_pose.y), route[waypoint_index]) < 0.08:
                     waypoint_index += 1
-                obs = Observation(elapsed, pose, scenario.goal, pedestrians, scenario.obstacles,
-                                  scenario.half_width, route[waypoint_index],
-                                  population.ids if interactive else tuple(f"pedestrian_{j}" for j in range(len(pedestrians))))
+                obs = Observation(elapsed, planner_pose, scenario.goal, planner_people, scenario.obstacles,
+                                  scenario.half_width, route[waypoint_index],planner_ids)
+                truth_obs=Observation(elapsed,pose,scenario.goal,pedestrians,scenario.obstacles,
+                                      scenario.half_width,route[waypoint_index],truth_ids)
+                truth_log.write(json.dumps(asdict(truth_obs))+'\n')
                 gap = clearance(pose, pedestrians, p.robot_radius)
                 obstacle_gap = min(clearance(pose, scenario.obstacles, p.robot_radius),
                                    scenario.half_width - abs(pose.y) - p.robot_radius)
@@ -210,6 +258,7 @@ def run(supervisor):
                     next_people = [script.position(elapsed + dt) for script in scenario.pedestrians]
                 for node, next_position in zip(pedestrian_nodes, next_people):
                     node.getField('translation').setSFVec3f([next_position.x, next_position.y, 0.45])
+                frame_index+=1
                 last_pose, last_pedestrians, previous = pose, pedestrians, command
                 if supervisor.step(step) == -1:
                     break
@@ -220,6 +269,8 @@ def run(supervisor):
                       clearance_violation=min_pedestrian < p.safety_margin,
                       events_reached={name: elapsed >= time for name, time in scenario.events},
                       collision_definition='conservative circle overlap or walkway wall overlap')
+        if perception_mode=='lidar':
+            result.update(perception='lidar',final_odometry_position_error_m=math.hypot(planner_pose.x-pose.x,planner_pose.y-pose.y),sensor_frames=frame_index+1)
         if interactive:
             states = population.states
             result.update(pedestrian_yield_time_s=sum(q.yield_time_s for q in states),
