@@ -1,0 +1,117 @@
+{
+  "blocks": 3,
+  "trials": 18,
+  "scan_frames": 6032,
+  "withheld_returns": 345,
+  "possible_pre_release_track_matches": 0,
+  "track_delays": [
+    {
+      "block": 0,
+      "arm": "predictive",
+      "delay_s": 0.4479999999999995
+    },
+    {
+      "block": 0,
+      "arm": "early-local",
+      "delay_s": 0.4479999999999995
+    },
+    {
+      "block": 0,
+      "arm": "trajectory",
+      "delay_s": 0.4479999999999995
+    },
+    {
+      "block": 3,
+      "arm": "predictive",
+      "delay_s": 0.4480000000000004
+    },
+    {
+      "block": 3,
+      "arm": "early-local",
+      "delay_s": 0.4480000000000004
+    },
+    {
+      "block": 3,
+      "arm": "trajectory",
+      "delay_s": 0.4480000000000004
+    },
+    {
+      "block": 7,
+      "arm": "predictive",
+      "delay_s": 0.4480000000000004
+    },
+    {
+      "block": 7,
+      "arm": "early-local",
+      "delay_s": 0.4480000000000004
+    },
+    {
+      "block": 7,
+      "arm": "trajectory",
+      "delay_s": 0.4480000000000004
+    }
+  ],
+  "cells": {
+    "predictive": {
+      "native": {
+        "runs": 3,
+        "outcomes": {
+          "pedestrian_collision": 3
+        },
+        "median_first_track_s": 4.8,
+        "median_minimum_gap_m": -0.0036969217750278394,
+        "side_targets": 0
+      },
+      "held": {
+        "runs": 3,
+        "outcomes": {
+          "pedestrian_collision": 3
+        },
+        "median_first_track_s": 5.248,
+        "median_minimum_gap_m": -0.0036969217750278394,
+        "side_targets": 0
+      }
+    },
+    "early-local": {
+      "native": {
+        "runs": 3,
+        "outcomes": {
+          "success": 3
+        },
+        "median_first_track_s": 4.8,
+        "median_minimum_gap_m": 0.26109462664302646,
+        "side_targets": 3
+      },
+      "held": {
+        "runs": 3,
+        "outcomes": {
+          "success": 3
+        },
+        "median_first_track_s": 5.248,
+        "median_minimum_gap_m": 0.23497205399781468,
+        "side_targets": 3
+      }
+    },
+    "trajectory": {
+      "native": {
+        "runs": 3,
+        "outcomes": {
+          "pedestrian_collision": 1,
+          "success": 2
+        },
+        "median_first_track_s": 4.8,
+        "median_minimum_gap_m": 0.2400703277701966,
+        "side_targets": 2
+      },
+      "held": {
+        "runs": 3,
+        "outcomes": {
+          "pedestrian_collision": 3
+        },
+        "median_first_track_s": 5.248,
+        "median_minimum_gap_m": -0.0037901976156481942,
+        "side_targets": 0
+      }
+    }
+  }
+}
