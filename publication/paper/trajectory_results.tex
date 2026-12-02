@@ -1,0 +1,36 @@
+\subsection{Timed ranking helps select a side, but late visibility can dominate}
+
+The endpoint baseline reached six goals in seven matched settings. The trajectory-ranked policy reached five. Each completed run met the 0.20\,m study margin. Both policies reached the goal in the reference, mirrored, and modest bollard-shift layouts. The larger bollard shift produced geometric overlap in both arms. In both walking-away controls, the trajectory-ranked controller skipped the lateral move and reached the goal in 13.312\,s, compared with 21.632\,s for the endpoint baseline.
+
+\begin{table}[tb]
+\centering
+\small
+\caption{Seven matched trajectory-ranking settings. Entries list the outcome and minimum boundary gap in meters. Exploratory speed-cap runs are excluded.}
+\label{tab:trajectory}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Layout & Endpoint baseline & Trajectory ranked \\
+\midrule
+Reference corridor & Goal, 0.242 & Goal, 0.258 \\
+Mirrored corridor & Goal, 0.243 & Goal, 0.261 \\
+Bollard moved upstream 0.16\,m & Goal, 0.322 & Goal, 0.259 \\
+Bollard moved upstream 0.71\,m & Overlap, $-0.004$ & Overlap, $-0.001$ \\
+Tall-screen oncoming & Goal, 0.210 & Overlap, $-0.002$ \\
+Walking away, low screen & Goal, 1.752 & Goal, 1.752 \\
+Walking away, tall screen & Goal, 1.752 & Goal, 1.752 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{trajectory-ranking.png}
+  \caption{Predicted motion from a logged decision at 3.968\,s in the mirrored corridor. Two orange robot approaches pass the static map and arrival checks but fail the timed pedestrian-gap check. The green path is the highest-scoring feasible approach in that frame. Dashed pink segments show constant-velocity track extrapolations. These paths are predictions used for selection. The executed rover achieved a minimum measured gap of 0.261\,m.}
+  \label{fig:trajectory}
+\end{figure}
+
+\paragraph{A timed rejection in the mirrored corridor.}
+At 3.968\,s the continuation forecast retained 0.390\,m of gap, and the braking forecast retained 0.274\,m. The earlier longitudinal closing gate requested a maneuver even though the direct forecast retained its reserve. Twelve of the 18 candidates failed the map check, two failed the pedestrian forecast and four remained feasible. The rover chose approximately \((-0.938,-0.885)\)\,m. This logged example isolates a decision that cannot be explained by obstacle geometry alone (Fig.~\ref{fig:trajectory}).
+
+\paragraph{Late detection and the speed-cap check.}
+With the tall screen, the endpoint baseline selected a target at 4.544\,s. The trajectory-ranked controller began searching at 6.976\,s, found no admissible lateral path, and overlapped a pedestrian at 12.608\,s. With the exploratory approach cap, the trigger and ranking rule were held fixed, the search started at 4.992\,s, and the rover reached the goal at 31.616\,s with 0.234\,m clearance. The capped walking-away control also avoided a side move, but took 23.552\,s. These contrasts illustrate both the space preserved by slowing and its time cost. The two exploratory runs do not establish the best speed for a wider set of layouts.

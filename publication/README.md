@@ -31,4 +31,4 @@ The [trajectory-ranking follow-up](passing/trajectory_results/) triggers on pred
 - [Scripted control and earlier reference cohorts](study_reference/) with run-level tables, analysis and matched logs.
 - [Container build](study_reference/container/) with the Dockerfiles and exact package revisions used for the experiments.
 
-The site runs directly from `index.html` in a browser. Its publishable assets also live at the root of the `codex/hunavsim-pages` branch. In GitHub Pages, select that branch and `/(root)` as the publishing source.
+The [study website](https://yankeezee.github.io/robotics_project/) includes the [interactive pedestrian lab](https://yankeezee.github.io/robotics_project/play.html), the recorded replays, and paper downloads. The publishable files live at the root of the `codex/hunavsim-pages` branch. The website also runs directly from `site/index.html`.

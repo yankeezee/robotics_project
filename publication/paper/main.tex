@@ -28,6 +28,7 @@ We study how initial LiDAR occlusion affects the value of a constant-velocity pe
 \input{interactive_abstract.tex}
 A supporting 48-run Webots experiment holds scripted crossing speed at 0.70\,m/s and isolates the time at which pedestrian returns reach the tracker. Delaying the first matched track by about 0.4\,s reduced the mean minimum-clearance gain from 4.11\,cm to 0.73\,mm across eight matched scenes. All 16 runs in the latest condition ended in geometric overlap, with identical robot commands between planners within each pair. These findings apply to the tested sensing, geometry, and controller.
 \input{passing_abstract.tex}
+In a seven-setting follow-up, timed side-path ranking avoided both unnecessary lateral moves in the walking-away controls and reached five goals versus six for the endpoint baseline. A separate cap trial recovered the tall-screen failure. These comparisons identify where a longer forecast can help and where visibility and available turning space govern the outcome.
 \end{abstract}
 
 \section{Why predict, and when should the robot slow?}
@@ -46,6 +47,13 @@ Francis et al.\ recommend explicit scenario definitions, reproducible comparison
 Tan et al.\ use changes in LiDAR measurements to handle unexpected people and obstacles in confined spaces~\cite{tan}. Zhu et al.\ study delay-aware control when pedestrian observations may already be stale~\cite{zhu}. Initial occlusion presents a different information condition: no pedestrian measurements are yet available to the tracker. We separate physical screening from a controlled release of pedestrian returns to estimate how much that initial gap changes the value of prediction.
 
 Shiba et al.\ found that participants preferred proactive lateral positioning to the tested stop and slow patterns in frontal hallway encounters, with no clear overall preference at a blind corner~\cite{shiba}. Chang et al.\ found that stopping does not prevent every contact with a pedestrian following a recorded trajectory, and that policy effects depend on pedestrian behavior~\cite{chang}. We use side positioning as an existing idea and isolate the trigger and release conditions in paired simulations.
+
+\subsection{Comparison with research and deployed navigation}
+The social-force NMPC approach of Trepella et al.\ jointly predicts robot and pedestrian trajectories inside an optimization loop~\cite{sfmnmpc}. Here, HuNavSim determines the pedestrians' responses in the simulator, while the rover receives only LiDAR tracks and predicts each track independently at constant velocity. Its finite candidate set makes the reasons for rejection explicit. Shiba et al.'s hallway system shifts sideways at about 8\,m from an approaching person and evaluates perceived safety, smoothness and politeness~\cite{shiba}. We instead vary the availability of short-range tracks, the criterion for yielding, and the criterion for resuming. We measure route completion and geometric clearance. Differences in layouts, inputs and outcomes prevent a numerical comparison.
+
+The ROS 2 Nav2 stack provides a useful engineering comparison. Its MPPI controller samples control sequences and scores the resulting paths with configurable critics, including costmap-based footprint checks~\cite{nav2mppi}. Its separate Collision Monitor offers sensor-based stop, slowdown and speed-limit actions, with an approach option that estimates time to contact from current robot speed and sensor points~\cite{nav2collision}. Our planner uses similar categories of action, with an explicit track-based lateral ranking stage and a release condition above the shared velocity sampler. Nav2 was not run as an experimental baseline.
+
+Public descriptions of production systems provide a different comparison. Starship describes cameras, radar and machine learning for sidewalk navigation, and human supervision with possible takeover~\cite{starship}. Its published materials do not specify a candidate ranking equivalent to ours. Waymo describes camera, radar and LiDAR fusion used with learned perception, behavior prediction and planning for road traffic~\cite{waymo}. These sources describe production capabilities and operating contexts. They supply neither comparable hallway trials nor a basis for a deployment-safety claim from our simulations.
 
 \section{Methods}
 \label{sec:methods}
@@ -104,6 +112,7 @@ Eight held-out scripted scenarios vary the scheduled crossing time within 8.95--
 Twelve additional cases provide 48 eligible runs, each completing both planners with open and occluded LiDAR views. Each case uses the same collision geometry in both views. The observed height of the twin cylindrical screen rises from 0.30 to 1.20\,m in the occluded view. Six cases have slower pedestrians (0.47--0.54\,m/s) and six have faster pedestrians (0.67--0.75\,m/s). We interpret the within-speed visibility contrast and keep the speed groups separate. Additional diagonal and stop-and-resume motions retain this geometry and serve as a sensitivity check.
 
 \input{passing_methods.tex}
+\input{trajectory_methods.tex}
 
 \section{Results}
 \label{sec:results}
@@ -145,6 +154,7 @@ All 48 runs in the separate physical-screen comparison completed the route. Pred
 In a 36-run sensitivity cohort, natural-release gains were 10.16 and 4.50\,cm for diagonal and stop-and-resume motion, respectively (three blocks each). Intermediate gains were \(-0.23\) and \(-0.11\)\,cm. All 12 late-release runs ended in overlap. These extensions share the original crossing layout. Trial-level tables report every held-out run.
 
 \input{passing_results.tex}
+\input{trajectory_results.tex}
 
 \section{Interpretation and limitations}
 
@@ -161,15 +171,22 @@ For a delivery robot in a mapped building, an integrator could label the approac
 
 The tested zone boundaries and speeds are simulation parameters. A physical implementation would first measure effective braking deceleration, sensing and command latency, localization error, blind-zone geometry, and the robot's swept footprint. A straight-line estimate \(v\tau_{\mathrm{system}}+v^2/(2a_{\mathrm{brake}})\) bounds nominal stopping distance only under the assumed response and deceleration; it does not describe lateral escape or a person continuing to move. The experiments support testing a configured cap together with perception and tracking under occlusion. They do not validate applying the same distances or speeds to hardware.
 
+\paragraph{Future work and course relevance.}
+The progression from a velocity forecast to a reachable, timed path uses the course's differential-drive kinematics, odometric coordinate transforms, LiDAR perception, and motion planning under actuation constraints. A follow-up should vary the trigger and full-path score independently, hold out distinct corridor geometries, and assess tracker and actuation error on hardware. A multimodal pedestrian predictor is also testable, especially where a person can stop or turn within the six-second maneuver horizon.
+
 \section{Conclusion}
 
 \input{interactive_conclusion.tex}
 The fixed-speed comparison shows that delaying initial LiDAR observations can reduce a measurable clearance advantage to a negligible mean difference in this controller. At the latest admission both modes executed the same commands. Evaluations of predictive navigation should report the time from the first supported track to a potential conflict, the available maneuvering space, and how changes in clearance relate to travel time.
 \input{passing_conclusion.tex}
+Timed approach ranking uses pedestrian motion to reject paths that the map alone would admit. Its benefit depends on retaining a feasible turn and drive at the time of the decision. In our tall-screen follow-up, a separate approach-speed cap preserved that option. The hardest bollard shift still ended in overlap.
 
 \section*{Reproduction materials}
 
-The repository bundles the frozen plans, eligibility and command audits, run tables, and plotting code. The figures can be regenerated from the supplied run tables and trajectories. The companion research site provides synchronized replays, labeled simulation captures, and a presentation guide. See \url{https://github.com/yankeezee/robotics_project}.
+The public dependencies are Cyberbotics Webots, ROS 2 Humble, the HuNavSim agent manager, and the HuNavSim Webots wrapper~\cite{webotscode,ros2code,hunavcode,hunavwrapper}. The project code adds the rover and obstacle fixtures, the LiDAR tracking and controller comparison, the timed side approach and release rules, paired experiment generation, auditing, and replay tools. The \href{https://github.com/yankeezee/robotics_project}{project repository} bundles the frozen plans, eligibility and command audits, run tables, plotting code, and presentation guide. The \href{https://yankeezee.github.io/robotics_project/}{companion site} provides synchronized recorded replays. In the \href{https://yankeezee.github.io/robotics_project/play.html}{browser demonstration}, the visitor controls the pedestrian. This interaction illustrates the policy and is separate from the reported Webots evaluations.
+
+\paragraph{Individual contributions.}
+The repository handoff attributes the Webots setup, simulation scenarios, reactive velocity-sampling baseline, and Webots trial logging to Anastasiia Ianke. It attributes the ID-based pedestrian velocity estimator, prediction adapter, and paired-analysis tooling to Sophia Olsson. Both are authors of this project report. This attribution describes the documented project foundations.
 
 \small
 \begin{thebibliography}{99}
@@ -193,5 +210,21 @@ D. Fox, W. Burgard, and S. Thrun. The dynamic window approach to collision avoid
 A. Shiba, M. Obata, N. Kau, et al. Look further: Socially-compliant navigation system in residential buildings. In \emph{ACM/IEEE International Conference on Human-Robot Interaction}, 2025. \url{https://doi.org/10.1109/HRI61500.2025.10973828}.
 \bibitem{chang}
 Y.-J. Chang, W.-H. Cheng, and H.-H. Liu. Adding navigation layers does not monotonically improve safety: A simulation ablation with scripted and recorded pedestrians. \emph{Frontiers in Robotics and AI}, 13, Article 1973389, 2026. \url{https://doi.org/10.3389/frobt.2026.1973389}.
+\bibitem{nav2mppi}
+Nav2 maintainers. Model Predictive Path Integral Controller. Nav2 Jazzy documentation, accessed December 2026. \href{https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/controller_plugins/mppi_controller/configuring_mppic/}{Controller documentation}.
+\bibitem{nav2collision}
+Nav2 maintainers. Collision Monitor Node. Nav2 documentation, accessed December 2026. \href{https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/}{Collision Monitor documentation}.
+\bibitem{starship}
+Starship Technologies. Frequently asked questions and robot technology overview. Company documentation, accessed December 2026. \url{https://www.starship.xyz/faq/} and \url{https://www.starship.xyz/}.
+\bibitem{waymo}
+Waymo Team. The Waymo Driver Handbook: Teaching an autonomous vehicle how to perceive and understand the world around it. October 2021. \href{https://waymo.com/blog/2021/10/the-waymo-driver-handbook-perception/}{Company technology description}.
+\bibitem{webotscode}
+Cyberbotics. Webots simulator source code. \url{https://github.com/cyberbotics/webots}.
+\bibitem{ros2code}
+Open Robotics. ROS 2 source manifest. \url{https://github.com/ros2/ros2}.
+\bibitem{hunavcode}
+Robotics UPO. HuNavSim source code. \url{https://github.com/robotics-upo/hunav_sim}.
+\bibitem{hunavwrapper}
+Robotics UPO. Webots wrapper for HuNavSim source code. \url{https://github.com/robotics-upo/hunav_webots_wrapper}.
 \end{thebibliography}
 \end{document}

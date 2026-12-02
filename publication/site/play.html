@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Control a pedestrian and watch a robot predict encounters, pick a yielding path, and rejoin its route.">
+  <title>Play the pedestrian | Robot navigation study</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/play.css">
+  <script defer src="assets/play.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lab">Skip to the simulator</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-name" href="index.html"><span class="logo" aria-hidden="true"></span>Occlusion study</a>
+      <nav aria-label="Project navigation">
+        <a href="index.html">Study overview</a>
+        <a href="passing.html">Recorded experiments</a>
+        <a href="downloads/paper.pdf">Paper</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap play-lab" id="lab">
+    <div class="play-intro">
+      <p class="label">Interactive simulation</p>
+      <h1>Play the pedestrian</h1>
+      <p>Walk into the robot’s path, approach it head-on, or keep moving away. Watch what it can see and how it decides when to brake or move aside.</p>
+    </div>
+
+    <section class="play-workspace" aria-label="Pedestrian simulator">
+      <div class="play-toolbar">
+        <label for="play-scene">Scene
+          <select id="play-scene">
+            <option value="corner">Blind corner</option>
+            <option value="headOn">Head-on narrowing</option>
+            <option value="away">Walking away</option>
+          </select>
+        </label>
+        <label class="play-check"><input type="checkbox" id="play-slow"> Slow at blind opening</label>
+        <label class="play-check"><input type="checkbox" id="play-candidates" checked> Candidate paths</label>
+        <div class="play-actions">
+          <button type="button" class="button primary" id="play-run" aria-pressed="false">Start</button>
+          <button type="button" class="button plain" id="play-reset">Reset</button>
+        </div>
+      </div>
+      <div class="play-layout">
+        <div class="play-map-panel">
+          <canvas id="play-map" width="960" height="432" tabindex="0" role="img"
+                aria-label="Top-down view of the robot, pedestrian, visibility and forecast paths"
+                aria-describedby="play-help play-scene-help"></canvas>
+          <div class="play-control-strip">
+            <div class="play-control-copy">
+              <p id="play-help">Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, arrow keys or the pad. Tap or drag on the map to set a destination.</p>
+              <p class="play-scenario-tip" id="play-scene-help"></p>
+            </div>
+            <div class="play-pad" aria-label="Pedestrian direction controls">
+              <button type="button" data-direction="up" aria-label="Walk up">↑</button>
+              <button type="button" data-direction="left" aria-label="Walk left">←</button>
+              <button type="button" data-direction="down" aria-label="Walk down">↓</button>
+              <button type="button" data-direction="right" aria-label="Walk right">→</button>
+            </div>
+          </div>
+          <ul class="play-legend" aria-label="Map legend">
+            <li class="lab-robot">Robot route and selected path</li>
+            <li class="lab-person">You and your trail</li>
+            <li class="lab-forecast">Lidar track and forecast</li>
+            <li class="lab-rejected">Candidate rejected by forecast</li>
+          </ul>
+        </div>
+        <aside class="play-inspector" aria-label="Robot decision and measurements">
+          <div class="play-decision" id="play-announcement" role="status" aria-live="polite">
+            <p class="label">Robot decision</p>
+            <h2 id="play-decision">Ready</h2>
+            <p id="play-reason">Start the simulation or move the pedestrian.</p>
+          </div>
+          <dl class="play-metrics">
+            <div><dt>Lidar track</dt><dd id="play-track">—</dd></div>
+            <div><dt>Minimum gap</dt><dd id="play-gap">—</dd></div>
+            <div><dt>Candidate paths</dt><dd id="play-ranking">—</dd></div>
+            <div><dt>Elapsed</dt><dd id="play-time">0.0 s</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <noscript><p class="play-noscript">Enable JavaScript to run the simulator. The <a href="passing.html">recorded Webots experiments</a> remain available.</p></noscript>
+    </section>
+
+    <section class="play-notes" aria-labelledby="play-notes-title">
+      <div>
+        <h2 id="play-notes-title">How to read the map</h2>
+        <p>The dashed amber line extrapolates the latest visible pedestrian position. Each possible robot path is checked against that forecast at matching future times. The orange paths would come too close. The mint path is the selected maneuver, when one is available.</p>
+      </div>
+      <div>
+        <h2>Simulation scope</h2>
+        <p>This browser model uses a simplified lidar visibility check, a single player-controlled pedestrian and approximate robot dynamics. The <a href="passing.html">paired Webots and HuNavSim recordings</a> provide the project’s experimental evidence.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a href="index.html">Back to the study</a>
+    <a href="https://github.com/yankeezee/robotics_project">Project repository</a>
+  </footer>
+</body>
+</html>

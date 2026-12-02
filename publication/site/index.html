@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A paired Webots study of when lidar-based pedestrian prediction improves navigation near occluded crossings.">
+  <meta name="description" content="Play a pedestrian, compare recorded Webots and HuNavSim trials, and see when a robot brakes or moves aside.">
   <title>When does prediction help? | Webots pedestrian navigation study</title>
-  <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/site.css?v=6">
   <script defer src="assets/study-data.js?v=5"></script>
   <script defer src="assets/replay.js?v=5"></script>
 </head>
@@ -15,10 +15,9 @@
     <div class="wrap header-inner">
       <a class="site-name" href="#top"><span class="logo" aria-hidden="true"></span>Occlusion study</a>
       <nav aria-label="Page sections">
+        <a href="play.html">Play the pedestrian</a>
         <a href="#replay">Replay</a>
-        <a href="passing.html">Passing experiment</a>
         <a href="#evidence">Evidence</a>
-        <a href="#methods">Methods</a>
         <a href="#materials">Materials</a>
       </nav>
     </div>
@@ -29,15 +28,35 @@
         <div class="intro">
           <p class="label">Mobile robot navigation · Webots</p>
           <h1>When does<br>prediction help?</h1>
-          <p>We vary when a lidar can first track a pedestrian, then measure how much a constant-velocity forecast changes the robot’s clearance.</p>
-          <a class="button primary" href="#replay">Explore the recorded runs</a>
-          <p><a href="passing.html">Compare four ways to yield and rejoin</a></p>
+          <p>When should a delivery robot brake or move aside? We measure how lidar visibility, forecast timing, and room to maneuver affect that decision.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="play.html">Play the pedestrian</a>
+            <a class="button outline-light" href="#replay">Watch recorded runs</a>
+          </div>
         </div>
         <figure class="hero-figure">
           <img src="assets/hero.png" alt="Top-down replay of an actual Webots trial. The planned route, robot trajectory, and pedestrian trajectory cross near an occluder.">
           <figcaption id="hero-caption">Top-down view from a recorded Webots trial.</figcaption>
         </figure>
       </div>
+    </section>
+    <section class="wrap study-guide" aria-labelledby="study-guide-title">
+      <h2 id="study-guide-title">Try three pedestrian encounters</h2>
+      <div class="study-scenes">
+        <article>
+          <h3>Blind corner</h3>
+          <p>Step out from behind a wall. See how much time the rover has after its first usable track, and toggle a slower approach.</p>
+        </article>
+        <article>
+          <h3>Head-on narrowing</h3>
+          <p>Walk toward the rover and watch it compare the timing and clearance of its candidate paths before moving aside.</p>
+        </article>
+        <article>
+          <h3>Walking away</h3>
+          <p>Keep moving along the corridor. A valid track can be visible even when the expected paths stay apart.</p>
+        </article>
+      </div>
+      <p>The <a href="play.html">interactive lab</a> uses a simplified browser model. The <a href="passing.html#trajectory-ranking">trajectory-ranking example</a> and replays below use recorded simulation data.</p>
     </section>
     <section class="wrap replay-section" id="replay">
       <div class="section-title">
@@ -202,11 +221,22 @@
             <a href="assets/presentation-montage.png" download>Simulation frame montage <span>PNG</span></a>
             <a href="assets/pipeline.png" download>Methods diagram <span>PNG</span></a>
             <a id="paper-link" href="downloads/paper.pdf" hidden>Research article <span>PDF</span></a>
+            <a href="downloads/course-report.docx">Course report <span>DOCX</span></a>
+            <a href="play.html">Interactive pedestrian lab <span>Web</span></a>
+            <a href="passing.html">Passing experiments and figures <span>Web</span></a>
             <a href="https://github.com/yankeezee/robotics_project/tree/codex/hunavsim-occlusion-study/publication/study">Experiment code and data <span>GitHub</span></a>
             <a href="https://github.com/yankeezee/robotics_project/blob/codex/hunavsim-occlusion-study/publication/paper/presentation-guide.md">Presentation guide <span>GitHub</span></a>
           </div>
         </div>
         <div id="photos" class="photos" hidden></div>
+        <div class="study-share">
+          <h3>Scan or open</h3>
+          <div class="study-scenes">
+            <a href="https://github.com/yankeezee/robotics_project"><img src="assets/qr/github.png" width="160" height="160" alt="QR code for the project GitHub repository" loading="lazy">GitHub repository</a>
+            <a href="index.html"><img src="assets/qr/website.png" width="160" height="160" alt="QR code for the published research website" loading="lazy">Study website</a>
+            <a href="play.html"><img src="assets/qr/lab.png" width="160" height="160" alt="QR code for the interactive pedestrian lab" loading="lazy">Pedestrian lab</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
