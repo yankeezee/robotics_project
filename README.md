@@ -1,0 +1,26 @@
+# Webots pedestrian occlusion study
+
+The site runs as static HTML, CSS and JavaScript. Open `index.html` to use it offline, or publish this directory on GitHub Pages with `.nojekyll` and the asset directories intact. Relative paths also support project sites hosted below a repository name.
+
+## What the replay shows
+
+- The main study uses Webots trajectories with HuNavSim pedestrians. The footage and comparison panels show the preselected block 03 in each available family. That is the lower central block among the eight planned block IDs.
+- The secondary replay shows archived fixed-speed block 44103, the lower central block among the eight scripted cases.
+- The results tables use all complete, eligible pairs. The representative GIF and video use the early and late arms at standard approach speed. The website also exposes the slowed conditions.
+- The robot path, route, pedestrian truth, tracker states and estimated velocity are drawn from logs. A dotted forecast is the recorded track estimate extrapolated over the run's configured horizon.
+
+## Rebuild the website data and media
+
+The Python data importer takes the archived replay and its fixed-speed summary. Pass the final HuNavSim run-directory path once per study family. Each accepted run directory contains `meta.json`, `summary.json`, `trace.jsonl`, and `exit_code.txt`. The importer requires a successful simulator process, zero invalid lidar frames, and at least one HuNavSim call. Valid collision and timeout outcomes are included.
+
+```powershell
+python tools/pack_replay.py --legacy-replay PATH_TO_ARCHIVED_REPLAY.html --legacy-effects PATH_TO_FIXED_SPEED_EFFECTS.json --study PATH_TO_MAIN_CROSSING_RUNS --study PATH_TO_MAIN_ONCOMING_RUNS --analysis PATH_TO_STUDY_SUMMARY.json --oncoming-audit PATH_TO_INDEPENDENT_ONCOMING_AUDIT.json
+python tools/render_media.py --ffmpeg PATH_TO_FFMPEG
+python tools/pack_replay.py --refresh-assets
+```
+
+The media renderer requires Pillow, Matplotlib, and an FFmpeg build with the `libx264` encoder. It creates a browser-compatible silent H.264 MP4 and a looping GIF. Static figures are also available as PNGs in `assets`. The native stills are from pose replay or original Webots camera output. Docker Desktop is a direct software screenshot. Captions in `photos/captions.md` record their origins. The Webots pose exporter in `tools/webots_media` uses the project's world and rover mesh, with the camera overlay omitted in a temporary rendering copy.
+
+The container export mounts the experiment `study` directory at `/study`, the project's `pedestrian_navigation` directory at `/project`, `tools/webots_media` at `/tools`, and the destination folder `photos` at `/photos`. Run `bash /tools/render_poses.sh runs crossing` and `bash /tools/render_poses.sh oncoming-runs oncoming` in the same Linux Webots runtime image used for the experiments.
+
+Place the compiled manuscript in `downloads/paper.pdf` and refresh the asset metadata to expose the download link.

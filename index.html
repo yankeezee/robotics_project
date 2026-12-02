@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A paired Webots study of when lidar-based pedestrian prediction improves navigation near occluded crossings.">
+  <title>When does prediction help? | Webots pedestrian navigation study</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/study-data.js"></script>
+  <script defer src="assets/replay.js"></script>
+</head>
+<body>
+  <a class="skip" href="#replay">Skip to replay</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-name" href="#top"><span class="logo" aria-hidden="true"></span>Occlusion study</a>
+      <nav aria-label="Page sections">
+        <a href="#replay">Replay</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#methods">Methods</a>
+        <a href="#materials">Materials</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <p class="label">Mobile robot navigation · Webots</p>
+          <h1>When does<br>prediction help?</h1>
+          <p>We vary when a lidar can first track a pedestrian, then measure how much a constant-velocity forecast changes the robot’s clearance.</p>
+          <a class="button primary" href="#replay">Explore the recorded runs</a>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/hero.png" alt="Top-down replay of an actual Webots trial. The planned route, robot trajectory, and pedestrian trajectory cross near an occluder.">
+          <figcaption id="hero-caption">Top-down view from a recorded Webots trial.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap replay-section" id="replay">
+      <div class="section-title">
+        <div>
+          <p class="label">Recorded trajectories</p>
+          <h2>Replay a matched pair</h2>
+        </div>
+        <p>Move through the same simulation time in both runs. The two panels share a scale and start from the same assigned case.</p>
+      </div>
+      <div class="replay">
+        <div class="filters">
+          <label>Study cohort <select id="cohort"></select></label>
+          <label>Scene <select id="family"></select></label>
+          <label>Visibility <select id="visibility"></select></label>
+          <label id="slowing-wrap">Approach speed policy <select id="slowing"></select></label>
+        </div>
+        <p class="replay-note" id="cohort-note"></p>
+        <div class="runs" id="runs">
+          <article class="run" data-mode="reactive">
+            <header><h3>Reactive</h3><span data-outcome></span></header>
+            <canvas class="map" role="img" aria-label="Reactive planner trajectory"></canvas>
+            <dl class="run-stats"><div><dt>Current clearance</dt><dd data-gap>—</dd></div><div><dt>Rover speed</dt><dd data-speed>—</dd></div><div><dt>Tracking</dt><dd data-track>—</dd></div></dl>
+          </article>
+          <article class="run" data-mode="predictive">
+            <header><h3>Predictive</h3><span data-outcome></span></header>
+            <canvas class="map" role="img" aria-label="Predictive planner trajectory"></canvas>
+            <dl class="run-stats"><div><dt>Current clearance</dt><dd data-gap>—</dd></div><div><dt>Rover speed</dt><dd data-speed>—</dd></div><div><dt>Tracking</dt><dd data-track>—</dd></div></dl>
+          </article>
+        </div>
+        <ul class="legend" aria-label="Map legend">
+          <li><i class="swatch robot"></i>Robot path</li>
+          <li><i class="swatch pedestrian"></i>Pedestrian truth</li>
+          <li><i class="swatch track"></i>Tracker output</li>
+          <li><i class="swatch forecast"></i>Forecast</li>
+          <li><i class="swatch route"></i>Planned route or waypoint</li>
+          <li><i class="swatch wall"></i>Obstacle</li>
+        </ul>
+        <div class="transport">
+          <button type="button" class="button primary" id="play">Play</button>
+          <button type="button" class="button plain" id="restart">Restart</button>
+          <label class="sr-only" for="seek">Simulation time</label>
+          <input id="seek" type="range" min="0" max="1" step="any" value="0">
+          <output id="clock" for="seek">0.00 s</output>
+        </div>
+        <canvas id="clearance" class="clearance" role="img" aria-label="Signed clearance over simulation time in the selected pair"></canvas>
+        <p class="replay-note chart-note" id="chart-note"></p>
+        <noscript><p class="replay-note">Enable JavaScript to replay the recorded trajectories. The evidence figure and downloads below remain available.</p></noscript>
+      </div>
+    </section>
+    <section id="evidence" class="evidence">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <p class="label">Paired results</p>
+            <h2>The observation window matters</h2>
+          </div>
+          <p>We calculate each clearance difference within a matched case, then summarize across cases. Positive values mean more room with prediction.</p>
+        </div>
+        <div id="hunav-evidence" hidden>
+          <h3>Reactive pedestrians in HuNavSim</h3>
+          <p id="hunav-evidence-note"></p>
+          <div class="finding" id="crossing-finding" hidden></div>
+          <div class="table-wrap">
+            <table class="results-table wide">
+              <caption class="sr-only">HuNavSim forecast contrasts by family, visibility and speed policy</caption>
+              <thead><tr><th scope="col">Scene</th><th scope="col">Visibility</th><th scope="col">Slow approach</th><th scope="col">Pairs</th><th scope="col">Mean gain</th><th scope="col">Collisions<br>reactive / predictive</th><th scope="col">Goals<br>reactive / predictive</th><th scope="col">Goals with ≥ 0.20 m<br>reactive / predictive</th></tr></thead>
+              <tbody id="hunav-rows"></tbody>
+            </table>
+          </div>
+          <figure class="evidence-figure" id="hunav-figure" hidden>
+            <img alt="Paired clearance gain across HuNavSim scene families and approach-speed policies." loading="lazy">
+            <figcaption>Each dot represents a complete case. Diamonds mark the mean gain for a visibility and approach-speed condition.</figcaption>
+          </figure>
+          <aside class="evidence-callout" id="oncoming-audit" hidden>
+            <h4>Oncoming contact with a stationary rover</h4>
+            <p id="oncoming-audit-result"></p>
+          </aside>
+        </div>
+        <div class="legacy-results">
+          <div class="evidence-copy">
+            <h3>Scripted control at fixed speed</h3>
+            <p>In 48 Webots runs at 0.70 m/s, later tracker access reduced the gain in all eight matched cases. At the latest schedule, the recorded navigation commands coincided in each pair and all 16 runs collided.</p>
+            <table class="results-table">
+              <caption class="sr-only">Fixed-speed timing and paired clearance gain</caption>
+              <thead><tr><th scope="col">Tracker access</th><th scope="col">Mean gain</th><th scope="col">Pairs</th></tr></thead>
+              <tbody id="legacy-rows"></tbody>
+            </table>
+          </div>
+          <figure class="evidence-figure">
+            <img src="assets/timing-results.png" alt="All paired clearance gains in the fixed-speed Webots cohort. Greater gain under native visibility collapses toward zero under delayed tracker access." loading="lazy">
+            <figcaption>Eight matched cases. Lines connect the same case across tracker-access schedules.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="wrap methods" id="methods">
+      <div class="section-title">
+        <div>
+          <p class="label">Experimental design</p>
+          <h2>Separate sensing from planning</h2>
+        </div>
+        <p>The project began with pedestrian-aware navigation. We narrowed the comparison to the first point when a forecast has enough measurements to change a command.</p>
+      </div>
+      <dl class="method-list">
+        <div>
+          <dt>Lidar and tracking</dt>
+          <dd>Webots generates a planar scan at 0.75 m. Increasing screen height changes which returns reach the tracker while keeping the collision envelope fixed. Ground truth identifies events and gaps for evaluation.</dd>
+        </div>
+        <div>
+          <dt>Policy comparison</dt>
+          <dd>The forecast arm extrapolates observed pedestrians at constant velocity. The reactive arm uses their current tracked positions. A map-aware slowdown can also reduce the approach speed before an occluded opening.</dd>
+        </div>
+        <div>
+          <dt>Timing and outcomes</dt>
+          <dd>We log the first return, first supported track, closest surface-to-surface clearance, and route outcome. HuNavSim provides responsive pedestrians in the main study. The scripted control holds pedestrian speed fixed.</dd>
+        </div>
+      </dl>
+      <p class="limitation">These results describe the tested models, controller, and simulation layouts. The study has no physical-robot trials.</p>
+    </section>
+    <section class="media-section" id="materials">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <p class="label">Presentation and reproduction</p>
+            <h2>Study materials</h2>
+          </div>
+          <p>The animation and video are rendered from the recorded simulation coordinates. The replay shows the same coordinate system and planner states.</p>
+        </div>
+        <div class="media-grid">
+          <figure class="video" id="video" hidden>
+            <video controls playsinline preload="metadata" poster="assets/hero.png">
+              <source src="assets/experiment-replay.mp4" type="video/mp4">
+              <a href="assets/experiment-replay.mp4">Download the MP4 video</a>
+            </video>
+            <figcaption>Recorded runs with robot position, pedestrian position, and tracker state. The video is silent and uses on-screen labels.</figcaption>
+          </figure>
+          <div class="downloads">
+            <h3>Download files</h3>
+            <a id="video-link" href="assets/experiment-replay.mp4" download hidden>Simulation video <span>MP4</span></a>
+            <a id="gif-link" href="assets/experiment-replay.gif" download hidden>Replay animation <span>GIF</span></a>
+            <a id="hunav-figure-link" href="assets/hunav-results.png" download hidden>HuNavSim result figure <span>PNG</span></a>
+            <a id="hunav-csv-link" href="downloads/hunav-summary.csv" download hidden>HuNavSim trial-level results <span>CSV</span></a>
+            <a href="assets/timing-results.png" download>Fixed-speed result figure <span>PNG</span></a>
+            <a href="assets/presentation-montage.png" download>Simulation frame montage <span>PNG</span></a>
+            <a href="assets/pipeline.png" download>Methods diagram <span>PNG</span></a>
+            <a id="paper-link" href="downloads/paper.pdf" hidden>Research article <span>PDF</span></a>
+            <a href="https://github.com/yankeezee/robotics_project/tree/codex/hunavsim-occlusion-study/publication/study">Experiment code and data <span>GitHub</span></a>
+            <a href="https://github.com/yankeezee/robotics_project/blob/codex/hunavsim-occlusion-study/publication/paper/presentation-guide.md">Presentation guide <span>GitHub</span></a>
+          </div>
+        </div>
+        <div id="photos" class="photos" hidden></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>HSE robotics project · Simulation study</p>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
