@@ -1,0 +1,6 @@
+# Figures from related studies
+
+- **Mora et al., Figure 30.** Alicia Mora, Adrian Prados, Alberto Mendez, Ramon Barber and Santiago Garrido. “Sensor Fusion for Social Navigation on a Mobile Robot Based on Fast Marching Square and Gaussian Mixture Model.” *Sensors*, 22(22), 8728, 2022. [Article and original figure](https://doi.org/10.3390/s22228728). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original figure combines photographs and navigation views from a doorway experiment. The figure is re-encoded as PNG without changing its content.
+- **Gravina et al., Figure 14.** Giovanbattista Gravina, D’Orazio, Cipriano, Belvedere and Oriolo. “Crowd navigation in a multi-room environment: a model predictive control framework for mobile robots.” *Frontiers in Robotics and AI*, 13, 2026. [Article and original figure](https://doi.org/10.3389/frobt.2026.1812386). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original figure shows six frames from a physical TIAGo experiment with planner overlays. The figure is re-encoded as PNG without changing its content.
+
+The presentation credits the images on the slides where they appear. Their authors’ experiments provide examples of related sensing and planning choices. The numeric comparisons in the presentation come from this repository's Webots and HuNavSim runs.

@@ -10,6 +10,13 @@ Team members:
 - Anastasiia Ianke
 - Sophia Olsson
 
+
+## Final research materials
+
+- [Research publication and experiment archive](publication/README.md)
+- [Defense presentation](publication/presentation/final-defense.pptx) and [animations](publication/presentation/animations/)
+- [Research website](https://yankeezee.github.io/robotics_project/) and [pedestrian simulator](https://yankeezee.github.io/robotics_project/play.html)
+
 ## Project Overview
 
 This project investigates whether short-horizon

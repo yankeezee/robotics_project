@@ -20,6 +20,8 @@ The [trajectory-ranking follow-up](passing/trajectory_results/) triggers on pred
 
 ## Read and present
 
+- [Final defense deck](presentation/final-defense.pptx), [four animations](presentation/animations/), and [figure credits](presentation/FIGURE_CREDITS.md)
+
 - [Research article (PDF)](paper/main.pdf) and [LaTeX source](paper/main.tex)
 - [Interactive replay](site/index.html), [GIF](site/assets/experiment-replay.gif) and [MP4](site/assets/experiment-replay.mp4)
 - [Passing comparison and clip gallery](site/passing.html) with 30 matched recordings, 10 GIFs, 10 MP4s and native Webots frames
@@ -27,8 +29,10 @@ The [trajectory-ranking follow-up](passing/trajectory_results/) triggers on pred
 
 ## Verify and reproduce
 
+- [Controlled detection delay in HuNavSim](passing/hunav_reveal_results/) and [controlled scripted crossing with passing](passing/reveal_passing_results/) with paired outcomes and audit traces.
+
 - [Main HuNavSim experiment](study/) with frozen plans, code, auditable traces, and the executed sources.
 - [Scripted control and earlier reference cohorts](study_reference/) with run-level tables, analysis and matched logs.
 - [Container build](study_reference/container/) with the Dockerfiles and exact package revisions used for the experiments.
 
-The [study website](https://yankeezee.github.io/robotics_project/) includes the [interactive pedestrian lab](https://yankeezee.github.io/robotics_project/play.html), the recorded replays, and paper downloads. The publishable files live at the root of the `codex/hunavsim-pages` branch. The website also runs directly from `site/index.html`.
+The [study website](https://yankeezee.github.io/robotics_project/) includes the [interactive pedestrian lab](https://yankeezee.github.io/robotics_project/play.html), the recorded replays, and paper downloads. The website source is in `publication/site/` on `main`. Open `site/index.html` to use it offline.
