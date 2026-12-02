@@ -15,7 +15,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="site-name" href="index.html"><span class="logo" aria-hidden="true"></span>Occlusion study</a>
-      <nav aria-label="Page sections"><a href="#compare">Compare</a><a href="#findings">Findings</a><a href="#target-selection">Target selection</a><a href="#clips">Clips</a></nav>
+      <nav aria-label="Page sections"><a href="#compare">Compare</a><a href="#findings">Findings</a><a href="#target-selection">Target selection</a><a href="#trajectory-ranking">Trajectory ranking</a><a href="#clips">Clips</a></nav>
     </div>
   </header>
   <main class="wrap passing">
@@ -81,6 +81,16 @@
           <details><summary>Play recorded GIF</summary><img src="assets/candidates/upstream-bollard.gif" alt="A different side target wins, but the run ends in pedestrian overlap." loading="lazy"></details></article>
       </div>
       <p><a href="downloads/candidate-scores.csv" download>Download the 72 logged candidate scores and rejection reasons</a></p>
+    </section>
+    <section id="trajectory-ranking" aria-labelledby="trajectory-ranking-title">
+      <h2 id="trajectory-ranking-title">Trigger and target based on predicted motion</h2>
+      <p>The follow-up controller starts searching if the rover is already too close, if continuing would leave too little clearance, or if an oncoming track is closing in at a mapped constriction. It can brake to yield when that leaves room for a pedestrian to cross.</p>
+      <p>Every candidate now has an approximate drive trajectory with its own turn, acceleration and arrival time. The rover checks its clearance against the pedestrian forecasts at the same future times and ranks by the smallest gap along the approach. In the recorded frame below, two map-feasible approaches fail this pedestrian motion check.</p>
+      <figure><img src="assets/candidates/trajectory-ranking.png" alt="Selected timed rover path in green and predicted pedestrian paths in pink, with two rejected rover approaches shown in orange." loading="lazy">
+        <figcaption>Mirrored corridor, planning time 3.97 s. The dashed lines show the tracked velocity estimates extrapolated over the six-second forecast window.</figcaption>
+      </figure>
+      <p>In seven matched settings the broad policy reached six goals and the trajectory policy reached five. The trajectory policy skipped both unnecessary maneuvers when people walked away. It lost a tall-screen trial because it found the conflict too late to make the side move. An additional slower-approach trial completed that case with 0.234 m minimum clearance. The hardest shifted-bollard scene still produced overlap.</p>
+      <p><a href="downloads/trajectory-trials.csv" download>Download the matched and exploratory outcomes</a></p>
     </section>
     <section id="clips" aria-labelledby="clips-title">
       <h2 id="clips-title">Clips and stills for slides</h2>
