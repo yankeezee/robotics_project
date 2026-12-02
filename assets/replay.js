@@ -34,7 +34,7 @@
     if (absolute > 1e-8 && absolute < 0.01) return `${sign}${(1000 * absolute).toFixed(2)} mm`;
     return `${sign}${(100 * absolute).toFixed(2)} cm`;
   };
-  const treatment = run => run.refuge_yielding ?? run.forecast;
+  const treatment = run => run.intervention ?? run.forecast;
 
   function options(select, choices, defaultValue) {
     const old = select.value;
@@ -54,7 +54,7 @@
     if (!replayRequests.has(replay)) {
       const request = new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = replay;
+        script.src = `${replay}?v=4`;
         script.onload = () => {
           script.remove();
           const frames = window.STUDY_REPLAYS[id];
@@ -94,7 +94,7 @@
     const policies = [...new Set(visible.map(run => Boolean(run.slowing)))].sort();
     options(controls.slowing, policies.map(on => [String(on), on ? "Map-aware slowing" : "Standard approach"]));
     $("#slowing-wrap").hidden = cohort.id !== "hunav";
-    const labels = cohort.id === "yield" ? ["Baseline", "Refuge yielding"] : ["Reactive", "Predictive"];
+    const labels = cohort.comparison || ["Reactive", "Predictive"];
     panels.forEach((panel, index) => { panel.querySelector("h3").textContent = labels[index]; });
     const pair = visible.filter(run => String(Boolean(run.slowing)) === controls.slowing.value)
       .sort((a, b) => Number(treatment(a)) - Number(treatment(b)));
@@ -360,11 +360,22 @@
 
   function evidence() {
     $("#legacy-rows").replaceChildren(...data.legacy_rows.map(r => row([r.label, gain(r.mean_gain_m), r.pairs])));
-    if (data.yielding) {
+    if (data.passing) {
+      const result = data.passing;
+      const [clearanceLow, clearanceHigh] = result.adaptive_clearance_range_m;
+      $("#yielding-evidence").hidden = false;
+      $("#yielding-result").textContent = `In ${result.validation_trials} matched validation runs, pedestrian-envelope overlap fell from ${result.baseline_overlaps} to ${result.adaptive_overlaps}. Adaptive passing reached the goal in ${result.adaptive_goals} runs and timed out in ${result.adaptive_timeouts} with the original 35 s limit. Minimum pedestrian clearance across runs was ${clearanceLow.toFixed(3)}–${clearanceHigh.toFixed(3)} m.`;
+      $("#open-yielding").addEventListener("click", () => {
+        controls.cohort.value = "passing";
+        configure("cohort");
+      });
+    } else if (data.yielding) {
       const result = data.yielding;
       const [clearanceLow, clearanceHigh] = result.yielding_clearance_range_m;
       const [timeLow, timeHigh] = result.yielding_elapsed_range_s;
       $("#yielding-evidence").hidden = false;
+      $("#yielding-title").textContent = "Yielding at a fixed holding point";
+      $("#open-yielding").textContent = "Replay the holding-point comparison";
       $("#yielding-result").textContent = `In ${result.validation_pairs} validation pairs, pedestrian-envelope overlap fell from ${result.baseline_pedestrian_overlaps} to ${result.yielding_pedestrian_overlaps}. All ${result.yielding_goals} yielding trials reached the goal by the 48 s deadline. Minimum clearance was ${clearanceLow.toFixed(3)}–${clearanceHigh.toFixed(3)} m and travel time was ${timeLow.toFixed(2)}–${timeHigh.toFixed(2)} s. None finished within the original 35 s deadline.`;
       $("#open-yielding").addEventListener("click", () => {
         controls.cohort.value = "yield";
