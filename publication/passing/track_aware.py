@@ -52,7 +52,7 @@ class TrackAwarePassing:
             for key, person in zip(obs.pedestrian_ids, obs.pedestrians)
         ]
 
-    def choose_side(self, obs, traffic):
+    def choose_side(self, obs, traffic, *, audit=None):
         p = self.parameters
         pose = obs.pose
         width = obs.half_width - p.robot_radius - p.safety_margin - p.route_buffer - 0.015
@@ -66,15 +66,25 @@ class TrackAwarePassing:
                 gap = min((segment_distance((pose.x - o.x, pose.y - o.y),
                                             (target[0] - o.x, target[1] - o.y)) - o.radius
                            for o in obs.obstacles), default=math.inf)
+                if audit is not None:
+                    row = {"target": target, "advance_m": advance,
+                           "map_gap_m": gap if math.isfinite(gap) else None,
+                           "track_gap_m": None, "status": "blocked_by_map", "score": None}
+                    audit.append(row)
                 if gap < p.robot_radius + p.safety_margin + p.route_buffer:
                     continue
                 separation = min(math.hypot(target[0] - person.x - vx * t, target[1] - person.y - vy * t)
                                  - person.radius for person, vx, vy in traffic for t in (0, 1, 2, 3))
+                if audit is not None:
+                    row.update(track_gap_m=separation, status="near_track")
                 if separation < p.robot_radius + p.safety_margin:
                     continue
-                candidates.append((target, separation, advance))
+                score = advance + 0.4 * min(separation, 2)
+                if audit is not None:
+                    row.update(status="feasible", score=score)
+                candidates.append((target, score))
         # Favor forward progress once the projected pedestrian buffer is adequate.
-        return max(candidates, key=lambda row: row[2] + 0.4 * min(row[1], 2))[0] if candidates else None
+        return max(candidates, key=lambda row: row[1])[0] if candidates else None
 
     def command(self, planner, obs, previous, dt):
         p = self.parameters

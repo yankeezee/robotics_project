@@ -14,6 +14,8 @@ The [pedestrian-behavior stress test](passing/behavior_stress/) adds 84 runs acr
 
 The [passing ablation](passing/conflict_results/) compares a broad and a forecast trigger against two departure rules in 120 additional runs. Checking the local departure window changed early-yield goal attainment from 0/24 to 24/24 at the 0.20 m clearance margin. The tested conflict trigger skipped all six unnecessary maneuvers in walking-away controls and made the side choice too late in all 24 oncoming settings. The [four-way replay](site/passing.html) shows those decisions with synchronized trajectories.
 
+The [target-selection demos](passing/candidate_demos/) show all 18 candidate points in four recorded decisions. Mirroring the corridor changes the selected side. Moving one bollard can also change the forward offset or expose a failure. The [site gallery](site/passing.html#target-selection) includes a diagram and four recorded GIFs.
+
 ## Read and present
 
 - [Research article (PDF)](paper/main.pdf) and [LaTeX source](paper/main.tex)

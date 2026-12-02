@@ -1,0 +1,94 @@
+[
+  {
+    "case": "reference",
+    "title": "Reference corridor",
+    "time_s": 0.0,
+    "selected": {
+      "target": [
+        -0.7527326222580859,
+        0.8850000000000002
+      ],
+      "advance_m": 1.6,
+      "map_gap_m": 0.7109317119075427,
+      "track_gap_m": 2.6475762833703462,
+      "status": "feasible",
+      "score": 2.4000000000000004
+    },
+    "counts": {
+      "blocked_by_map": 3,
+      "feasible": 15
+    },
+    "outcome": "success",
+    "elapsed_s": 32.32,
+    "minimum_clearance_m": 0.24211814176000718
+  },
+  {
+    "case": "mirrored",
+    "title": "Mirrored corridor",
+    "time_s": 0.0,
+    "selected": {
+      "target": [
+        -0.7527326222580859,
+        -0.8850000000000002
+      ],
+      "advance_m": 1.6,
+      "map_gap_m": 0.7109317119075427,
+      "track_gap_m": 2.642705285454549,
+      "status": "feasible",
+      "score": 2.4000000000000004
+    },
+    "counts": {
+      "feasible": 15,
+      "blocked_by_map": 3
+    },
+    "outcome": "success",
+    "elapsed_s": 32.0,
+    "minimum_clearance_m": 0.24325890856104565
+  },
+  {
+    "case": "shifted-bollard",
+    "title": "Bollard shifted 16 cm",
+    "time_s": 0.0,
+    "selected": {
+      "target": [
+        -1.002732622258086,
+        0.8850000000000002
+      ],
+      "advance_m": 1.35,
+      "map_gap_m": 0.7937305516871491,
+      "track_gap_m": 2.8311450798452316,
+      "status": "feasible",
+      "score": 2.1500000000000004
+    },
+    "counts": {
+      "blocked_by_map": 4,
+      "feasible": 14
+    },
+    "outcome": "success",
+    "elapsed_s": 33.792,
+    "minimum_clearance_m": 0.32200545007023934
+  },
+  {
+    "case": "upstream-bollard",
+    "title": "Bollard shifted 71 cm",
+    "time_s": 0.0,
+    "selected": {
+      "target": [
+        -1.502732622258086,
+        -0.8850000000000002
+      ],
+      "advance_m": 0.8500000000000001,
+      "map_gap_m": 0.94357273502551,
+      "track_gap_m": 2.584534279518134,
+      "status": "feasible",
+      "score": 1.6500000000000001
+    },
+    "counts": {
+      "blocked_by_map": 6,
+      "feasible": 12
+    },
+    "outcome": "pedestrian_collision",
+    "elapsed_s": 16.32,
+    "minimum_clearance_m": -0.003814474424144343
+  }
+]
