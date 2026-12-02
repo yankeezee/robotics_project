@@ -60,11 +60,11 @@ class ConflictPassing(TrackAwarePassing):
             speed = following
         return relevant_gap(points_at_distances(path, distances), people, p.robot_radius)
 
-    def brake_gap(self, pose, people, previous):
+    def brake_gap(self, pose, people, previous, horizon=HORIZON):
         p = self.parameters
         points = [(pose.x, pose.y)]
         command = previous
-        for _ in range(round(HORIZON / STEP)):
+        for _ in range(round(horizon / STEP)):
             pose = advance(pose, command, STEP)
             points.append((pose.x, pose.y))
             command = brake(command, STEP, p)

@@ -16,6 +16,8 @@ The [passing ablation](passing/conflict_results/) compares a broad and a forecas
 
 The [target-selection demos](passing/candidate_demos/) show all 18 candidate points in four recorded decisions. Mirroring the corridor changes the selected side. Moving one bollard can also change the forward offset or expose a failure. The [site gallery](site/passing.html#target-selection) includes a diagram and four recorded GIFs.
 
+The [trajectory-ranking follow-up](passing/trajectory_results/) triggers on predicted conflict, proximity, or closing at a constriction and scores the full approach at time-matched pedestrian positions. A [further diagram](site/passing.html#trajectory-ranking) shows two paths rejected by the forecast despite clearing the map. The experiment also records the late-visibility failure and a separate approach-speed check.
+
 ## Read and present
 
 - [Research article (PDF)](paper/main.pdf) and [LaTeX source](paper/main.tex)

@@ -1,0 +1,17 @@
+scene,mode,outcome,elapsed_s,minimum_clearance_m,margin_goal,first_search_s,first_selection_s,target_x_m,target_y_m,search_frames,braking_frames,frames,final_state,pedestrian_pair_overlap_frames,pedestrian_static_overlap_frames
+reference,baseline,success,32.32,0.24211814176000718,True,0.0,0.0,-0.7527326222580859,0.8850000000000002,1,0,506,rejoining,0,0
+reference,trajectory,success,31.68,0.2584698943777632,True,3.136,3.136,-0.9359239114984759,0.8850000000000002,1,0,496,rejoining,0,0
+mirrored,baseline,success,32.0,0.24325890856104565,True,0.0,0.0,-0.7527326222580859,-0.8850000000000002,1,0,501,rejoining,0,0
+mirrored,trajectory,success,31.424,0.26142656415207505,True,3.968,3.968,-0.9384262563797494,-0.8850000000000002,1,0,492,rejoining,0,0
+shifted-bollard,baseline,success,33.792,0.32200545007023934,True,0.0,0.0,-1.002732622258086,0.8850000000000002,1,0,529,rejoining,0,0
+shifted-bollard,trajectory,success,32.768,0.2587469628209827,True,3.136,3.136,-0.9359239114984759,0.8850000000000002,1,0,513,rejoining,0,0
+upstream-bollard,baseline,pedestrian_collision,16.32,-0.003814474424144343,False,0.0,0.0,-1.502732622258086,-0.8850000000000002,1,0,256,rejoining,0,0
+upstream-bollard,trajectory,pedestrian_collision,16.832,-0.0014373059220301188,False,3.136,3.136,-1.4359239114984759,-0.8850000000000002,1,0,264,checking_passage,0,0
+independent-late,baseline,success,31.744,0.21005603244877596,True,4.5440000000000005,4.5440000000000005,-0.767086651197028,0.8850000000000002,1,0,497,rejoining,0,0
+independent-late,trajectory,pedestrian_collision,12.608,-0.0024294840190174916,False,6.976,,,,89,73,198,following_route,0,0
+moving-away-early,baseline,success,21.632,1.7517215501903667,True,0.0,0.0,-0.7527326222580859,0.8850000000000002,1,0,339,rejoining,0,0
+moving-away-early,trajectory,success,13.312000000000001,1.7517212763041796,True,,,,,0,0,209,following_route,0,0
+moving-away-late,baseline,success,21.632,1.7517215501903667,True,0.0,0.0,-0.7527326222580859,0.8850000000000002,1,0,339,rejoining,0,0
+moving-away-late,trajectory,success,13.312000000000001,1.7517212763041796,True,,,,,0,0,209,following_route,0,0
+independent-late,visibility-guard,success,31.616,0.23408944028315765,True,4.992,4.992,-0.8563169598569924,0.8850000000000002,1,0,495,rejoining,0,0
+moving-away-late,visibility-guard,success,23.552,1.7517212763041796,True,,,,,0,0,369,following_route,0,0

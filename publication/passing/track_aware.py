@@ -21,6 +21,16 @@ class TrackAwarePassing:
     def select_target(self, obs, traffic, previous):
         return self.choose_side(obs, traffic)
 
+    def passing_traffic(self, obs, people):
+        x = obs.pose.x
+        traffic = [row for row in people if 0 < self.direction * (row[0].x - x) < 4.0]
+        constriction = any(
+            0 <= self.direction * (obstacle.x - x) <= 3.0
+            and abs(obstacle.y) - obstacle.radius < obs.half_width - self.parameters.robot_radius
+            for obstacle in obs.obstacles
+        )
+        return traffic if constriction else []
+
     def path_blocked(self, path, people, previous):
         p = self.parameters
         return any(
@@ -92,13 +102,8 @@ class TrackAwarePassing:
         position = (pose.x, pose.y)
         people = self.update_tracks(obs)
         if self.state == "following_route":
-            traffic = [row for row in people if 0 < self.direction * (row[0].x - pose.x) < 4.0]
-            constriction = any(
-                0 <= self.direction * (obstacle.x - pose.x) <= 3.0
-                and abs(obstacle.y) - obstacle.radius < obs.half_width - p.robot_radius
-                for obstacle in obs.obstacles
-            )
-            target = self.select_target(obs, traffic, previous) if traffic and constriction else None
+            traffic = self.passing_traffic(obs, people)
+            target = self.select_target(obs, traffic, previous) if traffic else None
             if target:
                 self.target = target
                 self.exit_route = static_route(target, obs.goal, obs.obstacles, obs.half_width, p)
