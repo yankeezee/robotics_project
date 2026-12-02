@@ -15,7 +15,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="site-name" href="index.html"><span class="logo" aria-hidden="true"></span>Occlusion study</a>
-      <nav aria-label="Page sections"><a href="#compare">Compare</a><a href="#findings">Findings</a><a href="#clips">Clips</a></nav>
+      <nav aria-label="Page sections"><a href="#compare">Compare</a><a href="#findings">Findings</a><a href="#target-selection">Target selection</a><a href="#clips">Clips</a></nav>
     </div>
   </header>
   <main class="wrap passing">
@@ -58,6 +58,29 @@
         </figure>
       </div>
       <p><a href="downloads/passing-trials.csv">Download trial-level CSV</a> · <a href="downloads/passing-summary.json">Download audited JSON</a></p>
+    </section>
+    <section id="target-selection" aria-labelledby="target-selection-title">
+      <h2 id="target-selection-title">How the rover picks a point</h2>
+      <p>The rover commits to one side target per maneuver. It samples nine longitudinal offsets along each side of the corridor. The side offset comes from the corridor width and the rover's footprint and buffers. Repeated runs in the same geometry often give the same winner.</p>
+      <ol>
+        <li>Reject a point if the straight approach comes within 0.70 m of a mapped obstacle's surface, measured from the rover's centre.</li>
+        <li>Reject a point if its centre comes within 0.60 m of a tracked pedestrian's estimated surface at any of the four sampled forecast times, from 0 to 3 s.</li>
+        <li>Score the remaining points by forward advance plus 0.4 times the worst predicted pedestrian distance, capped at 2 m. The highest score wins. The local planner handles the actual drive.</li>
+      </ol>
+      <figure><a href="assets/candidates/candidate-selection.png"><img src="assets/candidates/candidate-selection.png" alt="All eighteen candidate target positions in four recorded scenes. Crosses mark points rejected by the map. Green stars and lines show the selected target." loading="lazy"></a>
+        <figcaption>Four actual decision frames. Each green star marks the target that the rover committed to at the first successful selection. In these early frames every candidate that passed the map check also passed the track check.</figcaption>
+      </figure>
+      <div class="passing-grid">
+        <article><h3>Reference corridor</h3><p>The farthest reachable point is 1.60 m ahead, on the positive-y side. The rover reaches the goal in 32.32 s.</p>
+          <details><summary>Play recorded GIF</summary><img src="assets/candidates/reference.gif" alt="The rover selects the upper target and reaches the goal." loading="lazy"></details></article>
+        <article><h3>Mirrored corridor</h3><p>The screen and pedestrians switch sides. The rover chooses the opposite side and reaches the goal in 32.00 s.</p>
+          <details><summary>Play recorded GIF</summary><img src="assets/candidates/mirrored.gif" alt="The rover selects the opposite target in the mirrored corridor." loading="lazy"></details></article>
+        <article><h3>Bollard shifted 16 cm</h3><p>The farthest point on the original side fails the map check. The winner stays on that side, 25 cm closer to the rover. The rover reaches the goal in 33.79 s.</p>
+          <details><summary>Play recorded GIF</summary><img src="assets/candidates/shifted-bollard.gif" alt="The same-side target moves rearward by one sampling step." loading="lazy"></details></article>
+        <article><h3>Bollard shifted 71 cm</h3><p>More approach segments become blocked. Two points tie for the best score. The search picks the negative-y point first. The run ends in geometric overlap at 16.32 s, so passing the initial filters does not guarantee a safe encounter.</p>
+          <details><summary>Play recorded GIF</summary><img src="assets/candidates/upstream-bollard.gif" alt="A different side target wins, but the run ends in pedestrian overlap." loading="lazy"></details></article>
+      </div>
+      <p><a href="downloads/candidate-scores.csv" download>Download the 72 logged candidate scores and rejection reasons</a></p>
     </section>
     <section id="clips" aria-labelledby="clips-title">
       <h2 id="clips-title">Clips and stills for slides</h2>

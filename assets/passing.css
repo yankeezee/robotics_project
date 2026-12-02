@@ -25,6 +25,9 @@
 .passing figure img, .passing video { display: block; width: 100%; height: auto; border-radius: 8px; }
 .passing figcaption { margin-top: .5rem; color: #375364; font-size: .9rem; }
 .passing .passing-downloads { display: flex; gap: 1rem; }
+.passing details { margin-top: .6rem; }
+.passing summary { cursor: pointer; color: #00645a; }
+.passing details img { display: block; width: 100%; height: auto; margin-top: .5rem; border-radius: 6px; }
 .passing #replay-status:empty { display: none; }
 @media (max-width: 700px) {
   .passing-grid, .passing-pair { grid-template-columns: 1fr; }
