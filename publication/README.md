@@ -8,6 +8,8 @@ All 64 oncoming-group runs reached geometric pedestrian-envelope overlap. At ove
 
 The [refuge-yielding follow-up](yielding/) tests that policy on the same oncoming layout. Geometric overlaps fell from 14/14 to 0/14 in the held-out comparison. All 14 yielding runs reached the goal by the 48 s follow-up deadline and took longer than the original 35 s limit. The site includes matched baseline and refuge replays.
 
+The [adaptive passing follow-up](passing/) selects the lateral position from the map and tracked pedestrians. Under the original deadline it avoided overlap in all 14 held-out runs, reached the goal in nine, and timed out in five. Paired replays show the adaptive maneuver and the original predictive controller.
+
 ## Read and present
 
 - [Research article (PDF)](paper/main.pdf) and [LaTeX source](paper/main.tex)

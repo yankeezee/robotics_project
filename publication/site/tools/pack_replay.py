@@ -199,7 +199,7 @@ def write_replay_pairs(cohort, site):
                 run["visibility"], run["slowing"])
 
     def treatment(run):
-        return run.get("refuge_yielding", run["forecast"])
+        return run.get("intervention", run["forecast"])
 
     directory = site / "assets" / "replays"
     directory.mkdir(parents=True, exist_ok=True)
@@ -219,26 +219,28 @@ def write_replay_pairs(cohort, site):
             run["replay"] = file.relative_to(site).as_posix()
 
 
-def yielding_cohort(results, baselines):
+def yielding_cohort(results, baselines, comparison):
     baseline_by_id = {run["id"]: (root, run) for root, runs in baselines for run in runs
                       if run["family"] == "Oncoming group" and run["forecast"] and not run["slowing"]}
     trials = [(folder, run) for folder in results for run in read_hunav(folder)]
     if len(trials) != len(baseline_by_id) or {run["id"] for _, run in trials} != set(baseline_by_id):
         raise ValueError("Yielding results must cover the matched oncoming cases")
     runs = []
+    cohort_id, label, description = comparison
     for folder, trial in trials:
         old_folder, old = baseline_by_id[trial["id"]]
         before = replay_frames(old_folder, old)
         after = replay_frames(folder, trial)
-        runs.append(dict(before, id=f"yield-base-{old['id']}", refuge_yielding=False))
-        runs.append(dict(after, id=f"yield-refuge-{trial['id']}", refuge_yielding=True, route=[]))
+        runs.append(dict(before, id=f"{cohort_id}-base-{old['id']}", intervention=False))
+        runs.append(dict(after, id=f"{cohort_id}-active-{trial['id']}", intervention=True, route=[]))
     return {
-        "id": "yield",
-        "label": "Refuge yielding",
+        "id": cohort_id,
+        "label": label,
+        "comparison": ["Baseline", label],
         "runs": runs,
         "trial_count": len(runs),
         "default_block": "3",
-        "description": "Both modes use prediction. Refuge yielding moves the rover outside the constriction and waits for the exit path to clear. Case 03 was used for development. Both visibility settings are available for the other seven cases.",
+        "description": description,
     }
 
 
@@ -332,6 +334,9 @@ def main():
     parser.add_argument("--yield-trials", action="append", type=Path, default=[],
                         help="Directory holding the oncoming trials with refuge yielding enabled.")
     parser.add_argument("--yield-summary", type=Path, help="Audited outcomes for refuge yielding.")
+    parser.add_argument("--passing-trials", action="append", type=Path, default=[],
+                        help="Directory holding the recorded adaptive-passing trials.")
+    parser.add_argument("--passing-summary", type=Path, help="Audited outcomes for adaptive passing.")
     parser.add_argument("--analysis", type=Path, help="Frozen pair-level summary of eligible HuNavSim trials.")
     parser.add_argument("--output", type=Path, default=SITE / "assets" / "study-data.js")
     args = parser.parse_args()
@@ -398,7 +403,15 @@ def main():
             analysis = matched_analysis(args.analysis, all_runs)
             results_csv(site, all_runs)
             if args.yield_trials:
-                cohorts.insert(1, yielding_cohort(args.yield_trials, per_root))
+                cohorts.append(yielding_cohort(args.yield_trials, per_root, (
+                    "yield", "Fixed holding point",
+                    "Earlier follow-up using a fixed map point and a 48 s deadline. Both modes use prediction; case 03 was used for development.",
+                )))
+            if args.passing_trials:
+                cohorts.insert(1, yielding_cohort(args.passing_trials, per_root, (
+                    "passing", "Adaptive passing",
+                    "The rover selects a side using the map and current LiDAR tracks. Both modes use prediction and the original 35 s deadline. Case 03 was used for development.",
+                )))
     for cohort in cohorts:
         if not cohort.get("preview") and cohort["trial_count"] != len(cohort["runs"]):
             raise ValueError(f"{cohort['label']}: replay catalog does not cover every eligible trial")
@@ -407,6 +420,7 @@ def main():
         "cohorts": cohorts, "legacy_rows": rows, "hunav_rows": hunav_rows, "oncoming_audit": audit,
         "analysis": analysis,
         "yielding": read(args.yield_summary) if args.yield_summary else None,
+        "passing": read(args.passing_summary) if args.passing_summary else None,
         "assets": newest_assets(site),
     }
     encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))

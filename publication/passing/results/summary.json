@@ -1,0 +1,75 @@
+{
+  "validation_trials": 14,
+  "validation_case_blocks": 7,
+  "baseline_overlaps": 14,
+  "adaptive_overlaps": 0,
+  "adaptive_goals": 9,
+  "adaptive_goals_with_margin": 7,
+  "adaptive_timeouts": 5,
+  "adaptive_clearance_range_m": [
+    0.18299377335675288,
+    0.2909151795118799
+  ],
+  "adaptive_elapsed_range_s": [
+    34.048,
+    35.008
+  ],
+  "adaptive_median_elapsed_s": 34.752,
+  "invalid_scan_frames": 0,
+  "mirror": [
+    {
+      "case_id": "oncoming-03-early-f1s0",
+      "phase": "passing-mirror",
+      "visibility": "early",
+      "baseline_outcome": null,
+      "outcome": "success",
+      "clearance_m": 0.21790527284708877,
+      "elapsed_s": 34.304,
+      "meets_margin": true,
+      "selected_side_y_m": -0.8850000000000002,
+      "scan_frames": 537,
+      "invalid_scan_frames": 0
+    },
+    {
+      "case_id": "oncoming-03-late-f1s0",
+      "phase": "passing-mirror",
+      "visibility": "late",
+      "baseline_outcome": null,
+      "outcome": "success",
+      "clearance_m": 0.24759182607197144,
+      "elapsed_s": 34.816,
+      "meets_margin": true,
+      "selected_side_y_m": -0.8850000000000002,
+      "scan_frames": 545,
+      "invalid_scan_frames": 0
+    }
+  ],
+  "empty": [
+    {
+      "case_id": "oncoming-03-early-f1s0",
+      "phase": "passing-empty",
+      "visibility": "early",
+      "baseline_outcome": null,
+      "outcome": "success",
+      "clearance_m": null,
+      "elapsed_s": 18.752,
+      "meets_margin": true,
+      "selected_side_y_m": null,
+      "scan_frames": 294,
+      "invalid_scan_frames": 0
+    },
+    {
+      "case_id": "oncoming-03-late-f1s0",
+      "phase": "passing-empty",
+      "visibility": "late",
+      "baseline_outcome": null,
+      "outcome": "success",
+      "clearance_m": null,
+      "elapsed_s": 18.752,
+      "meets_margin": true,
+      "selected_side_y_m": null,
+      "scan_frames": 294,
+      "invalid_scan_frames": 0
+    }
+  ]
+}

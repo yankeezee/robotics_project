@@ -6,7 +6,8 @@ The site runs as static HTML, CSS and JavaScript. Open `index.html` to use it of
 
 - The main replay covers all 128 eligible HuNavSim runs. Choose one of eight cases per scene, then select visibility and approach speed. Case 03 opens by default.
 - The secondary replay covers all 48 archived fixed-speed runs across eight cases. Case 44103 opens by default.
-- The refuge-yielding cohort pairs the 16 follow-up runs with the original predictive controller at standard speed. Case 03 is a development example. The other seven cases contribute to the validation summary.
+- Adaptive passing pairs 16 new LiDAR-driven passing trials with the original predictive controller at standard speed. Case 03 is a development example. The other seven cases contribute to the validation summary.
+- Fixed holding point retains the earlier follow-up with the longer deadline.
 - Each matched pair loads on demand from `assets/replays/`, including when opening the site directly from disk. The GIF and video still illustrate the preselected cases at standard approach speed.
 - The robot path, route, pedestrian truth, tracker states and estimated velocity are drawn from logs. A dotted forecast is the recorded track estimate extrapolated over the run's configured horizon.
 
@@ -20,7 +21,7 @@ python tools/render_media.py --ffmpeg PATH_TO_FFMPEG
 python tools/pack_replay.py --refresh-assets
 ```
 
-For the refuge-yielding comparison, add `--yield-trials` for both follow-up run directories and `--yield-summary` pointing to the audited follow-up summary.
+For adaptive passing, add `--passing-trials` for both recorded run directories and `--passing-summary` for the audited summary. For the earlier comparison, use `--yield-trials` and `--yield-summary`.
 
 The media renderer requires Pillow, Matplotlib, and an FFmpeg build with the `libx264` encoder. It creates a browser-compatible silent H.264 MP4 and a looping GIF. Static figures are also available as PNGs in `assets`. The native stills are from pose replay or original Webots camera output. Docker Desktop is a direct software screenshot. Captions in `photos/captions.md` record their origins. The Webots pose exporter in `tools/webots_media` uses the project's world and rover mesh, with the camera overlay omitted in a temporary rendering copy.
 
