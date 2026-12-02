@@ -1,0 +1,260 @@
+{
+  "runs": 64,
+  "frames": 30358,
+  "valid_frames": 30358,
+  "valid_frames_with_no_finite_return": 6017,
+  "hunav_calls": 23510,
+  "cells": [
+    {
+      "family": "crossing",
+      "visibility": "early",
+      "forecast": false,
+      "slowing": false,
+      "runs": 8,
+      "outcomes": {
+        "success": 8
+      },
+      "successful_with_margin": 8,
+      "median_clearance_m": 0.4442357276971499,
+      "median_moving_track_lead_s": 4.224,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 4.224
+    },
+    {
+      "family": "crossing",
+      "visibility": "early",
+      "forecast": false,
+      "slowing": true,
+      "runs": 8,
+      "outcomes": {
+        "success": 8
+      },
+      "successful_with_margin": 8,
+      "median_clearance_m": 0.6081412488339908,
+      "median_moving_track_lead_s": 4.288000000000001,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 4.288000000000001
+    },
+    {
+      "family": "crossing",
+      "visibility": "early",
+      "forecast": true,
+      "slowing": false,
+      "runs": 8,
+      "outcomes": {
+        "success": 8
+      },
+      "successful_with_margin": 8,
+      "median_clearance_m": 0.45283644762748254,
+      "median_moving_track_lead_s": 4.288,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 4.288
+    },
+    {
+      "family": "crossing",
+      "visibility": "early",
+      "forecast": true,
+      "slowing": true,
+      "runs": 8,
+      "outcomes": {
+        "success": 8
+      },
+      "successful_with_margin": 8,
+      "median_clearance_m": 0.6089051784232707,
+      "median_moving_track_lead_s": 4.288,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 4.288
+    },
+    {
+      "family": "crossing",
+      "visibility": "late",
+      "forecast": false,
+      "slowing": false,
+      "runs": 8,
+      "outcomes": {
+        "success": 8
+      },
+      "successful_with_margin": 8,
+      "median_clearance_m": 0.42417830503006526,
+      "median_moving_track_lead_s": 3.6799999999999997,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 3.6799999999999997
+    },
+    {
+      "family": "crossing",
+      "visibility": "late",
+      "forecast": false,
+      "slowing": true,
+      "runs": 8,
+      "outcomes": {
+        "success": 8
+      },
+      "successful_with_margin": 8,
+      "median_clearance_m": 0.5926051951093917,
+      "median_moving_track_lead_s": 3.7439999999999998,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 3.7439999999999998
+    },
+    {
+      "family": "crossing",
+      "visibility": "late",
+      "forecast": true,
+      "slowing": false,
+      "runs": 8,
+      "outcomes": {
+        "success": 8
+      },
+      "successful_with_margin": 8,
+      "median_clearance_m": 0.4247570891388356,
+      "median_moving_track_lead_s": 3.6480000000000006,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 3.6480000000000006
+    },
+    {
+      "family": "crossing",
+      "visibility": "late",
+      "forecast": true,
+      "slowing": true,
+      "runs": 8,
+      "outcomes": {
+        "success": 8
+      },
+      "successful_with_margin": 8,
+      "median_clearance_m": 0.5927616260234078,
+      "median_moving_track_lead_s": 3.7120000000000006,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 3.7120000000000006
+    }
+  ],
+  "contrasts": [
+    {
+      "family": "crossing",
+      "visibility": "early",
+      "effect": "forecast",
+      "held_factor_on": false,
+      "blocks": 8,
+      "positive_blocks": 6,
+      "mean_m": 0.0032462008556014,
+      "bootstrap_95_m": [
+        -0.00840004742953104,
+        0.013716237345230198
+      ]
+    },
+    {
+      "family": "crossing",
+      "visibility": "early",
+      "effect": "forecast",
+      "held_factor_on": true,
+      "blocks": 8,
+      "positive_blocks": 6,
+      "mean_m": 0.006824298213551211,
+      "bootstrap_95_m": [
+        0.0014295675386476942,
+        0.01327162479584082
+      ]
+    },
+    {
+      "family": "crossing",
+      "visibility": "early",
+      "effect": "slowing",
+      "held_factor_on": false,
+      "blocks": 8,
+      "positive_blocks": 8,
+      "mean_m": 0.16427254776301273,
+      "bootstrap_95_m": [
+        0.15439946490116435,
+        0.17290239139078706
+      ]
+    },
+    {
+      "family": "crossing",
+      "visibility": "early",
+      "effect": "slowing",
+      "held_factor_on": true,
+      "blocks": 8,
+      "positive_blocks": 8,
+      "mean_m": 0.16785064512096254,
+      "bootstrap_95_m": [
+        0.15647817424284488,
+        0.1788909458380894
+      ]
+    },
+    {
+      "family": "crossing",
+      "visibility": "late",
+      "effect": "forecast",
+      "held_factor_on": false,
+      "blocks": 8,
+      "positive_blocks": 4,
+      "mean_m": 0.0011402609566507904,
+      "bootstrap_95_m": [
+        -0.00021089896319853168,
+        0.0027400765033389063
+      ]
+    },
+    {
+      "family": "crossing",
+      "visibility": "late",
+      "effect": "forecast",
+      "held_factor_on": true,
+      "blocks": 8,
+      "positive_blocks": 3,
+      "mean_m": 0.0031049271570688097,
+      "bootstrap_95_m": [
+        -0.00025083735848394073,
+        0.009453565740539877
+      ]
+    },
+    {
+      "family": "crossing",
+      "visibility": "late",
+      "effect": "slowing",
+      "held_factor_on": false,
+      "blocks": 8,
+      "positive_blocks": 8,
+      "mean_m": 0.16887157470468112,
+      "bootstrap_95_m": [
+        0.16085620381219956,
+        0.17747769757315762
+      ]
+    },
+    {
+      "family": "crossing",
+      "visibility": "late",
+      "effect": "slowing",
+      "held_factor_on": true,
+      "blocks": 8,
+      "positive_blocks": 8,
+      "mean_m": 0.17083624090509913,
+      "bootstrap_95_m": [
+        0.1585160881532907,
+        0.18622752758739905
+      ]
+    }
+  ],
+  "early_minus_late_forecast_effect": [
+    {
+      "family": "crossing",
+      "slowing": false,
+      "blocks": 8,
+      "positive_blocks": 6,
+      "mean_m": 0.0021059398989506095,
+      "bootstrap_95_m": [
+        -0.0103882113596232,
+        0.013239241733391277
+      ]
+    },
+    {
+      "family": "crossing",
+      "slowing": true,
+      "blocks": 8,
+      "positive_blocks": 6,
+      "mean_m": 0.003719371056482401,
+      "bootstrap_95_m": [
+        -0.006200330629979013,
+        0.012565060694332488
+      ]
+    }
+  ],
+  "pedestrian_contacts": []
+}

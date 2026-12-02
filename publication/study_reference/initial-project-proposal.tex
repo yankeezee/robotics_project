@@ -1,0 +1,117 @@
+% Compile twice with pdfLaTeX. No external images or bibliography files required.
+% Replace the two names below before submission.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\MemberOne}{Anastasiia Ianke}
+\newcommand{\MemberTwo}{Sophia Olsson}
+\newcommand{\question}[2]{\section*{\large Q#1. #2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\makeatletter
+\def\@listi{\leftmargin\leftmargini\parsep0pt\topsep3pt\itemsep2pt}
+\let\@listI\@listi
+\makeatother
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Pedestrian Aware Navigation for a Delivery Robot},
+ pdfsubject={ME4670J Project Proposal}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Pedestrian Aware Navigation\\[3pt]for a Delivery Robot\par}
+\vspace{8pt}
+\textbf{Team Members:} \MemberOne{} and \MemberTwo\par
+\vspace{4pt}
+ME4670J Project Proposal
+\end{center}
+\vspace{3pt}
+
+\question{1}{What is the problem you are going to solve in this project?}
+We will investigate how a mobile delivery robot can reach a goal while avoiding pedestrians on a shared walkway. Reacting only to a pedestrian's current position may cause unnecessary stops or late avoidance actions. Predicting future motion could improve navigation, but an incorrect prediction may also lead to poor decisions.
+
+Our research question is: \textit{When does short-horizon pedestrian motion prediction improve navigation efficiency without increasing collisions or unsafe proximity?} We will compare two local planners in Webots: a reactive planner that treats pedestrians as stationary during each planning step, and a predictive planner that extrapolates their motion. Both will receive the same observations and use the same robot model and control limits.
+
+The project will focus on one differential-drive robot, a known static layout, and one to five simulated pedestrians. We will use simulator-provided positions to isolate the planning problem. Camera-based detection, mapping, learned pedestrian models, and physical hardware are outside the core scope.
+
+\question{2}{Why is this problem important?}
+Delivery robots share space with people whose movements are not fully predictable. A useful robot must make progress while maintaining adequate clearance; excessive waiting reduces delivery efficiency, whereas aggressive motion can create hazardous interactions.
+
+This trade-off is relevant to current delivery systems. In May 2026, Yandex reported introducing a neural trajectory planner to improve motion prediction and reduce delivery time~\cite{yandex}. Our project studies a smaller, interpretable version of this planning problem. We will test whether a simple motion model is useful and identify its limitations, rather than attempt to reproduce Yandex's system.
+
+\question{3}{What are the difficulties/challenges with this problem?}
+\begin{itemize}
+\item \textbf{Changing pedestrian motion.} A person may stop or turn, making a constant-velocity prediction inaccurate.
+\item \textbf{Robot motion constraints.} A differential-drive robot cannot move sideways directly and has limited wheel speed and acceleration.
+\item \textbf{Efficiency versus clearance.} Large safety margins can cause waiting or deadlock; small margins can increase close encounters.
+\item \textbf{Fair evaluation.} Differences in tuning, starting conditions, or pedestrian paths can obscure the effect of prediction. Accurate simulator observations also limit how directly results transfer to real robots.
+\end{itemize}
+
+\newpage
+\question{4}{What is your approach to address the difficulties?}
+\textbf{Simulation setup.} We will use Webots with Python controllers and a ready-made TurtleBot3 model~\cite{webots}. Pedestrians will initially be represented by moving cylinders following scripted paths. A Supervisor controller will provide current object positions, reset scenarios, and record measurements. The planner will not receive future scripted paths.
+
+\textbf{Two comparable planners.} Both planners will sample feasible forward and turning velocities, roll out short candidate trajectories, reject predicted collisions, and score the remaining candidates using goal progress, clearance, and smoothness. This is a simplified velocity-sampling approach inspired by the Dynamic Window Approach~\cite{dwa}; we will not claim its full stopping-safety guarantees. The two variants will differ only in the pedestrian position model used during rollout:
+\begin{equation*}
+\hat{\mathbf p}_i(t+\tau)=
+\begin{cases}
+\mathbf p_i(t), & \text{reactive planner},\\
+\mathbf p_i(t)+\hat{\mathbf v}_i(t)\tau, & \text{predictive planner}.
+\end{cases}
+\end{equation*}
+Here, $\mathbf p_i$ is pedestrian $i$'s current position, $\hat{\mathbf v}_i$ is estimated from recent position samples, and $\tau$ is time within the prediction horizon. We will start with a two-second horizon and replan at each control update. Candidate commands will respect the model's wheel limits and a conservative acceleration bound. Both planners will use the same emergency-braking rule; if no candidate is feasible, they will command braking. This is a fallback, not a guarantee against a pedestrian walking into a stopped robot.
+
+\textbf{Controlled experiments.} We will implement three scenario families: a pedestrian crossing the robot's path, an oncoming pedestrian in a narrow passage with room to pass, and a pedestrian who unexpectedly stops or turns. After tuning on separate development cases, we will freeze shared settings and run 20 held-out, seeded trials per family for each planner: 60 paired cases, or 120 runs. Each pair will use identical starts, goals, pedestrian paths, and time limits. We will vary pedestrian speeds and starting offsets and include cases with multiple pedestrians. Prediction-horizon sensitivity will be an optional extension.
+
+\textbf{Implementation plan.} We will first validate basic motion and static-obstacle avoidance, then implement the reactive planner, add prediction, and run the comparison. One member will lead scenario generation, the baseline, and logging; the other will lead prediction, planner integration, and analysis. Both will review the shared controller and prepare the report and demonstration.
+
+\question{5}{How is this project relevant to the course?}
+The project applies configuration space, coordinate frames, and forward kinematics. We will represent the robot configuration as $q=(x,y,\theta)$ and convert body velocity commands into wheel velocities:
+\[
+\dot{x}=v\cos\theta,\qquad \dot{y}=v\sin\theta,\qquad \dot{\theta}=\omega,
+\qquad
+\dot{\phi}_{R,L}=\frac{v\pm b\omega/2}{r},
+\]
+where $r$ is wheel radius, $b$ is wheel separation, and the plus sign applies to the right wheel. We will approximate the robot footprint by a conservative enclosing circle and inflate obstacles by its radius plus a clearance margin. This connects collision checking to configuration-space obstacles. Repeated observation, planning, and execution also provides a practical example of feedback control.
+
+\newpage
+\question{6}{What are the expected outcomes/results you are going to show in the final presentation/report?}
+We will deliver a reproducible Webots world, two Python planners, a scenario runner, logged trial data, and analysis plots. The report will document assumptions, parameters, and failure cases so that the comparison can be repeated.
+
+We will report the following measurements:
+\begin{itemize}
+\item \textbf{Success and failure rates:} reaching within $0.25$\,m of the goal without a collision before a common $120$\,s timeout; collisions and timeouts will be reported separately.
+\item \textbf{Travel time and path length:} paired comparisons on cases where both planners succeed, alongside the overall success rates to avoid hiding failures.
+\item \textbf{Clearance:} minimum boundary-to-boundary distance and the fraction of runs entering a predefined $0.20$\,m pedestrian clearance margin. This is an experimental threshold, not a certified safety distance.
+\item \textbf{Waiting:} total time below $0.01$\,m/s before termination, including stops and near-stationary behavior.
+\end{itemize}
+The distances and timeout above are initial protocol choices. We will check their suitability during development and fix them before held-out evaluation. Results will be summarized by scenario using paired plots and median differences, with collision and timeout counts visible.
+
+Our hypothesis is that prediction will reduce waiting in predictable crossing encounters, while its benefit will decrease when pedestrians suddenly change motion. We will consider an efficiency improvement meaningful only together with the observed collision and clearance results. An unchanged or worse result is also informative if the failure mechanism is explained. Conclusions will be limited to the tested simulation conditions and will not establish real-world safety.
+
+\question{7}{What would you include in the video demo in the final presentation?}
+We plan a two- to three-minute video containing:
+\begin{enumerate}
+\item A brief view of the simulated walkway, robot, goal, and pedestrian routes.
+\item Synchronized side-by-side runs of the two planners in the same crossing scenario, with robot trails, predicted pedestrian paths, and a simulation clock.
+\item An oncoming encounter showing whether each robot passes, slows down, or waits.
+\item A sudden-stop or turning case illustrating prediction error, including a failure or lack of improvement if observed.
+\item A final results slide showing aggregate success, collision, clearance, and travel-time measurements across all held-out trials.
+\end{enumerate}
+We will identify the example trial seeds and show both variants at the same playback speed. The video will distinguish illustrative examples from aggregate experimental evidence.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\bibitem{yandex} Yandex. \textit{Delivery robots will navigate urban traffic faster}. Company announcement, 18 May 2026 (in Russian).
+\href{https://yandex.ru/company/news/18-05-2026-01}{yandex.ru/company/news/18-05-2026-01}.
+\bibitem{webots} Cyberbotics. \textit{Webots robot simulator and Supervisor reference}.
+\href{https://cyberbotics.com/}{cyberbotics.com};
+\href{https://cyberbotics.com/doc/reference/supervisor}{Supervisor documentation}.
+\bibitem{dwa} D. Fox, W. Burgard, and S. Thrun. ``The Dynamic Window Approach to Collision Avoidance.'' \textit{IEEE Robotics \& Automation Magazine}, 4(1), 23--33, 1997.
+\href{https://doi.org/10.1109/100.580977}{doi:10.1109/100.580977}.
+\end{thebibliography}
+\endgroup
+\end{document}

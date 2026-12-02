@@ -1,0 +1,12 @@
+{
+  "engine_version": "29.2.1",
+  "main_container_name": "pednav-hunav-main",
+  "image_tag": "pednav-hunavsim:v2-webots-runtime",
+  "image_id": "sha256:74288ca0f145c4e4e3dd7fdb849abf9108aa6f92d714492d1b481fea883e5d0e",
+  "network_mode": "none",
+  "observed_container_state": "running",
+  "base": "Ubuntu 22.04 + ROS 2 Humble",
+  "webots": "R2025a",
+  "hunavsim_commit": "35c2d81fc0e8166a3d124558fd718dd03e8a914c",
+  "wrapper_commit": "706907da4d4c47a3ec310425e38c8c50574a3406"
+}

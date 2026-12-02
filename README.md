@@ -169,3 +169,9 @@ clearly separates live planning from recorded trajectory playback.
 The opt-in [V9 recovery controller](docs/RECOVERY_CONTROLLER.md) passed [54 development runs](experiments/webots_recovery_v9_development/RESULTS.md) on seeds30-32 with one/two/five people, plus empty/static controls. Failed versions remain archived in the [iteration record](deliverables/recovery/ITERATIONS.md). The original120-run comparison is unchanged. A separate reserved-seed validation follows the [declared plan](docs/RECOVERY_EVALUATION_PLAN.md); consult its protocol/results for completion.
 
 Completed V9 validation: [30/30 reserved-seed trials](experiments/webots_recovery_v9_evaluation/RESULTS.md), no collisions/timeouts/margin violations. [New report and five-person video](deliverables/recovery/README.md).
+
+## HuNavSim occlusion study
+
+The publication package contains the English paper, 128 matched Webots trials with HuNavSim pedestrians, an interactive replay, video, GIF, presentation material, and the reproducibility archives.
+
+[Open the research package](publication/README.md)

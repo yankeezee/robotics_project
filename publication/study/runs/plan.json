@@ -1,0 +1,4994 @@
+[
+  {
+    "case_id": "crossing-00-early-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 0,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3795760708793,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.5045581382482816,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-00-late-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 0,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3795760708793,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.5045581382482816,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-00-early-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 0,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3795760708793,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.5045581382482816,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-00-early-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 0,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3795760708793,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.5045581382482816,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-00-early-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 0,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3795760708793,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.5045581382482816,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-00-late-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 0,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3795760708793,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.5045581382482816,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-00-late-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 0,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3795760708793,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.5045581382482816,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-00-late-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 0,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3795760708793,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.5045581382482816,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-01-early-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 1,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3707125986835975,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.578707188799789,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-01-late-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 1,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3707125986835975,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.578707188799789,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-01-early-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 1,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3707125986835975,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.578707188799789,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-01-late-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 1,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3707125986835975,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.578707188799789,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-01-late-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 1,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3707125986835975,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.578707188799789,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-01-early-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 1,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3707125986835975,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.578707188799789,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-01-late-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 1,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3707125986835975,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.578707188799789,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-01-early-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 1,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3707125986835975,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.578707188799789,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-02-early-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 2,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3361772948975847,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.64176480105364,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-02-early-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 2,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3361772948975847,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.64176480105364,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-02-late-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 2,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3361772948975847,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.64176480105364,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-02-early-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 2,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3361772948975847,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.64176480105364,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-02-late-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 2,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3361772948975847,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.64176480105364,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-02-late-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 2,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3361772948975847,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.64176480105364,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-02-late-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 2,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3361772948975847,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.64176480105364,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-02-early-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 2,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3361772948975847,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.64176480105364,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-03-early-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 3,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3618557490031127,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.705205124064126,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": true
+  },
+  {
+    "case_id": "crossing-03-late-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 3,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3618557490031127,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.705205124064126,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": true
+  },
+  {
+    "case_id": "crossing-03-early-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 3,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3618557490031127,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.705205124064126,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": true
+  },
+  {
+    "case_id": "crossing-03-early-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 3,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3618557490031127,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.705205124064126,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": true
+  },
+  {
+    "case_id": "crossing-03-early-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 3,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3618557490031127,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.705205124064126,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": true
+  },
+  {
+    "case_id": "crossing-03-late-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 3,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3618557490031127,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.705205124064126,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": true
+  },
+  {
+    "case_id": "crossing-03-late-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 3,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3618557490031127,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.705205124064126,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": true
+  },
+  {
+    "case_id": "crossing-03-late-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 3,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3618557490031127,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.705205124064126,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": true
+  },
+  {
+    "case_id": "crossing-04-late-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 4,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3800166680156285,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.796714537915402,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-04-early-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 4,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3800166680156285,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.796714537915402,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-04-early-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 4,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3800166680156285,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.796714537915402,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-04-early-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 4,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.3800166680156285,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.796714537915402,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-04-late-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 4,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3800166680156285,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.796714537915402,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-04-late-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 4,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.3800166680156285,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.796714537915402,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-04-late-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 4,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.3800166680156285,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.796714537915402,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-04-early-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 4,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.3800166680156285,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.796714537915402,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-05-late-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 5,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.331909176821041,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.867138519090352,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-05-early-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 5,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.331909176821041,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.867138519090352,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-05-late-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 5,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.331909176821041,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.867138519090352,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-05-late-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 5,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.331909176821041,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.867138519090352,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-05-early-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 5,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.331909176821041,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.867138519090352,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-05-late-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 5,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.331909176821041,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.867138519090352,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-05-early-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 5,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.331909176821041,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.867138519090352,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-05-early-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 5,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.331909176821041,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.867138519090352,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-06-early-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 6,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.315297160976844,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.918183389521351,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-06-late-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 6,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.315297160976844,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.918183389521351,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-06-early-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 6,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.315297160976844,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.918183389521351,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-06-early-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 6,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.315297160976844,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.918183389521351,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-06-early-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 6,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.315297160976844,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.918183389521351,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-06-late-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 6,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.315297160976844,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.918183389521351,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-06-late-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 6,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.315297160976844,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.918183389521351,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-06-late-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 6,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.315297160976844,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 6.918183389521351,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-07-early-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 7,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.367270417887254,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 7.016204984490604,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-07-early-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 7,
+    "visibility": "early",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.367270417887254,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 7.016204984490604,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-07-late-f1s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 7,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": false,
+    "start": [
+      -2.367270417887254,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 7.016204984490604,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-07-late-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 7,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.367270417887254,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 7.016204984490604,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-07-early-f0s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 7,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": true,
+    "start": [
+      -2.367270417887254,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 7.016204984490604,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-07-late-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 7,
+    "visibility": "late",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.367270417887254,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 7.016204984490604,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-07-early-f0s0",
+    "phase": "main",
+    "family": "crossing",
+    "block": 7,
+    "visibility": "early",
+    "forecast": false,
+    "slowing": false,
+    "start": [
+      -2.367270417887254,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 7.016204984490604,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        0.3
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        0.3
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  },
+  {
+    "case_id": "crossing-07-late-f1s1",
+    "phase": "main",
+    "family": "crossing",
+    "block": 7,
+    "visibility": "late",
+    "forecast": true,
+    "slowing": true,
+    "start": [
+      -2.367270417887254,
+      0,
+      0
+    ],
+    "goal": [
+      1.6,
+      0
+    ],
+    "robot_radius": 0.4,
+    "half_width": 1.6,
+    "pedestrian_speed": 0.7,
+    "starts_at": 7.016204984490604,
+    "actors": [
+      {
+        "id": 2,
+        "group": -1,
+        "start": [
+          0,
+          -1.3
+        ],
+        "goal": [
+          0,
+          1.35
+        ],
+        "heading": 1.5707963267948966,
+        "radius": 0.25
+      }
+    ],
+    "obstacles": [
+      [
+        -1.52,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -1.22,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.92,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.62,
+        -0.72,
+        0.18,
+        1.2
+      ],
+      [
+        -0.32,
+        -0.72,
+        0.18,
+        1.2
+      ]
+    ],
+    "slow_zone": [
+      -1.22,
+      0.2
+    ],
+    "slow_cap": 0.16,
+    "timeout": 35.0,
+    "horizon_s": 2.0,
+    "capture": false
+  }
+]

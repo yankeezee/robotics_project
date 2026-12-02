@@ -1,0 +1,12 @@
+{
+  "lightsfm_sha": "b30327cca189af2fb90443a5d0040cceb46d7195",
+  "people_sha": "0ae47f6e0208cedd84d19d066743fdc1d05fcafa",
+  "platform_packages": [
+    "python3-pil:amd64\t9.0.1-1ubuntu0.7",
+    "ros-humble-behaviortree-cpp\t4.11.1-1jammy.20261116.182701",
+    "ros-humble-nav2-behavior-tree\t1.1.20-1jammy.20261110.104528",
+    "ros-humble-rclpy\t3.3.22-1jammy.20261105.222008",
+    "ros-humble-webots-ros2-driver\t2025.0.0-2jammy.20261110.110232",
+    "webots\t2025a"
+  ]
+}

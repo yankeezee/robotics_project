@@ -1,0 +1,21 @@
+# Visibility-aware pedestrian navigation
+
+This study asks when a short-horizon pedestrian forecast helps a delivery robot near a blind opening, and whether starting to slow before the opening provides a useful clearance buffer. The robot runs in Webots with simulated 2D LiDAR and wheel odometry. HuNavSim supplies the responsive pedestrian behavior for the main experiments.
+
+The main series consists of 128 trials in 16 matched blocks, with two visibility conditions and four strategies per block. In the side-opening scene, approach slowing increased mean minimum clearance by 16.6 cm with early visibility and 17.0 cm with late visibility. Median travel time increased by 6.53 s and 5.86 s, respectively. Forecasting increased the corresponding mean clearances by 5.0 mm and 2.1 mm.
+
+All 64 oncoming-group runs reached geometric pedestrian-envelope overlap. At overlap the rover had been traveling at no more than 0.01 m/s for at least 2.69 s, and the overlapping pedestrian still had a supported LiDAR track. The tested speed cap and brake response can provide a clearance buffer in a side opening. The group result motivates a separate policy for choosing where to yield when the passage is occupied.
+
+## Read and present
+
+- [Research article (PDF)](paper/main.pdf) and [LaTeX source](paper/main.tex)
+- [Interactive replay](site/index.html), [GIF](site/assets/experiment-replay.gif) and [MP4](site/assets/experiment-replay.mp4)
+- [Presentation guide](paper/presentation-guide.md) and [photography captions](site/photos/captions.md)
+
+## Verify and reproduce
+
+- [Main HuNavSim experiment](study/) with frozen plans, code, auditable traces, and the executed sources.
+- [Scripted control and earlier reference cohorts](study_reference/) with run-level tables, analysis and matched logs.
+- [Container build](study_reference/container/) with the Dockerfiles and exact package revisions used for the experiments.
+
+The site runs directly from `index.html` in a browser. Its publishable assets also live at the root of the `codex/hunavsim-pages` branch. In GitHub Pages, select that branch and `/(root)` as the publishing source.

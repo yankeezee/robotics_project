@@ -1,0 +1,506 @@
+{
+  "scheduled_trials": 48,
+  "valid_trials": 48,
+  "complete_six_cell_blocks": 8,
+  "aligned_frames": 22031,
+  "suppressed_returns": 15278,
+  "pre_release_near_actor_track_frames": 0,
+  "by_condition": {
+    "natural": {
+      "complete_pairs": 8,
+      "paired_results_by_seed": {
+        "44100": {
+          "gap_gain_m": 0.042320982115219064,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 0.2560000000000002
+        },
+        "44101": {
+          "gap_gain_m": 0.040536229714268734,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 0.2560000000000002
+        },
+        "44102": {
+          "gap_gain_m": 0.04421761564907323,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 2.112000000000002
+        },
+        "44103": {
+          "gap_gain_m": 0.03791299275451199,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 0.3200000000000003
+        },
+        "44104": {
+          "gap_gain_m": 0.03894596258725769,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": -0.1280000000000001
+        },
+        "44105": {
+          "gap_gain_m": 0.0401075852864925,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 0.5120000000000005
+        },
+        "44106": {
+          "gap_gain_m": 0.044879682603057636,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": -1.6000000000000014
+        },
+        "44107": {
+          "gap_gain_m": 0.03975057910794044,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 0.38400000000000034
+        }
+      },
+      "clearance_gain_m": {
+        "count": 8,
+        "mean": 0.04108395372722766,
+        "median": 0.040321907500380616,
+        "min": 0.03791299275451199,
+        "max": 0.044879682603057636
+      },
+      "clearance_gain_sign_counts": [
+        8,
+        0,
+        0
+      ],
+      "clearance_gain_leave_one_pair_out_m": [
+        0.04054170674496623,
+        0.04153694815190133
+      ],
+      "goal_gain": {
+        "count": 8,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "margin_gain": {
+        "count": 8,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "travel_time_change_s_both_reach_goal": {
+        "count": 8,
+        "mean": 0.26400000000000023,
+        "median": 0.28800000000000026,
+        "min": -1.6000000000000014,
+        "max": 2.112000000000002
+      },
+      "by_planner": {
+        "reactive": {
+          "valid": 8,
+          "goals": 8,
+          "collisions": 0,
+          "timeouts": 0,
+          "margin_pass": 0,
+          "lead_to_center_s": {
+            "count": 8,
+            "mean": 1.717722816285066,
+            "median": 1.722188881557317,
+            "min": 1.6719792871616797,
+            "max": 1.753054936749729
+          },
+          "lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 2.176,
+            "median": 2.176,
+            "min": 2.112,
+            "max": 2.24
+          },
+          "forecast_lead_to_closest_gap_s": null,
+          "minimum_gap_m": {
+            "count": 8,
+            "mean": 0.1245633766569555,
+            "median": 0.12375166177597713,
+            "min": 0.10200630492576468,
+            "max": 0.14431659127680563
+          }
+        },
+        "predictive": {
+          "valid": 8,
+          "goals": 8,
+          "collisions": 0,
+          "timeouts": 0,
+          "margin_pass": 0,
+          "lead_to_center_s": {
+            "count": 8,
+            "mean": 1.717722816285066,
+            "median": 1.722188881557317,
+            "min": 1.6719792871616797,
+            "max": 1.753054936749729
+          },
+          "lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 2.16,
+            "median": 2.176,
+            "min": 2.112,
+            "max": 2.176
+          },
+          "forecast_lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 2.096,
+            "median": 2.112,
+            "min": 2.048,
+            "max": 2.112
+          },
+          "minimum_gap_m": {
+            "count": 8,
+            "mean": 0.16564733038418317,
+            "median": 0.16327843750237497,
+            "min": 0.14432728578329723,
+            "max": 0.18222959007212558
+          }
+        }
+      }
+    },
+    "mid": {
+      "complete_pairs": 8,
+      "paired_results_by_seed": {
+        "44100": {
+          "gap_gain_m": -0.00015683114942455223,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 1.024000000000001
+        },
+        "44101": {
+          "gap_gain_m": -0.00015470679462847858,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 1.216000000000001
+        },
+        "44102": {
+          "gap_gain_m": -0.00015237336775031363,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 1.3440000000000012
+        },
+        "44103": {
+          "gap_gain_m": 0.0002244162056291854,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": -1.2800000000000011
+        },
+        "44104": {
+          "gap_gain_m": 0.001170502522340744,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 0.19200000000000017
+        },
+        "44105": {
+          "gap_gain_m": 0.00144358202923911,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 1.6640000000000015
+        },
+        "44106": {
+          "gap_gain_m": 0.002217103191977876,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 1.8560000000000016
+        },
+        "44107": {
+          "gap_gain_m": 0.001270886073790889,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": 0.1280000000000001
+        }
+      },
+      "clearance_gain_m": {
+        "count": 8,
+        "mean": 0.0007328223388968075,
+        "median": 0.0006974593639849647,
+        "min": -0.00015683114942455223,
+        "max": 0.002217103191977876
+      },
+      "clearance_gain_sign_counts": [
+        5,
+        0,
+        3
+      ],
+      "clearance_gain_leave_one_pair_out_m": [
+        0.0005207822170280833,
+        0.0008599156943712874
+      ],
+      "goal_gain": {
+        "count": 8,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "margin_gain": {
+        "count": 8,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "travel_time_change_s_both_reach_goal": {
+        "count": 8,
+        "mean": 0.7680000000000007,
+        "median": 1.120000000000001,
+        "min": -1.2800000000000011,
+        "max": 1.8560000000000016
+      },
+      "by_planner": {
+        "reactive": {
+          "valid": 8,
+          "goals": 8,
+          "collisions": 0,
+          "timeouts": 0,
+          "margin_pass": 0,
+          "lead_to_center_s": {
+            "count": 8,
+            "mean": 1.3097228162850656,
+            "median": 1.3041771110175935,
+            "min": 1.2879792871616793,
+            "max": 1.3456443863581526
+          },
+          "lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 1.7919999999999998,
+            "median": 1.7919999999999998,
+            "min": 1.7919999999999998,
+            "max": 1.7919999999999998
+          },
+          "forecast_lead_to_closest_gap_s": null,
+          "minimum_gap_m": {
+            "count": 8,
+            "mean": 0.04414243109783887,
+            "median": 0.04831246061982952,
+            "min": 0.01191417337346079,
+            "max": 0.06829813919445105
+          }
+        },
+        "predictive": {
+          "valid": 8,
+          "goals": 8,
+          "collisions": 0,
+          "timeouts": 0,
+          "margin_pass": 0,
+          "lead_to_center_s": {
+            "count": 8,
+            "mean": 1.3097228162850656,
+            "median": 1.3041771110175935,
+            "min": 1.2879792871616793,
+            "max": 1.3456443863581526
+          },
+          "lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 1.7839999999999998,
+            "median": 1.7919999999999998,
+            "min": 1.7279999999999998,
+            "max": 1.7919999999999998
+          },
+          "forecast_lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 1.7199999999999998,
+            "median": 1.7279999999999998,
+            "min": 1.6639999999999997,
+            "max": 1.7279999999999998
+          },
+          "minimum_gap_m": {
+            "count": 8,
+            "mean": 0.04487525343673568,
+            "median": 0.04961950289561945,
+            "min": 0.011759466578832312,
+            "max": 0.06852258739094741
+          }
+        }
+      },
+      "change_in_forecast_gain_vs_natural_m": {
+        "count": 8,
+        "mean": -0.04035113138833085,
+        "median": -0.0396774698830753,
+        "min": -0.04436998901682354,
+        "max": -0.0376885765488828
+      },
+      "change_in_forecast_gain_by_seed_m": {
+        "44100": -0.042477813264643616,
+        "44101": -0.04069093650889721,
+        "44102": -0.04436998901682354,
+        "44103": -0.0376885765488828,
+        "44104": -0.037775460064916944,
+        "44105": -0.03866400325725339,
+        "44106": -0.04266257941107976,
+        "44107": -0.038479693034149554
+      }
+    },
+    "late": {
+      "complete_pairs": 8,
+      "paired_results_by_seed": {
+        "44100": {
+          "gap_gain_m": 0.0,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": null
+        },
+        "44101": {
+          "gap_gain_m": 0.0,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": null
+        },
+        "44102": {
+          "gap_gain_m": 0.0,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": null
+        },
+        "44103": {
+          "gap_gain_m": 0.0,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": null
+        },
+        "44104": {
+          "gap_gain_m": 0.0,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": null
+        },
+        "44105": {
+          "gap_gain_m": 0.0,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": null
+        },
+        "44106": {
+          "gap_gain_m": 0.0,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": null
+        },
+        "44107": {
+          "gap_gain_m": 0.0,
+          "goal_gain": 0,
+          "margin_gain": 0,
+          "travel_time_change_s": null
+        }
+      },
+      "clearance_gain_m": {
+        "count": 8,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "clearance_gain_sign_counts": [
+        0,
+        8,
+        0
+      ],
+      "clearance_gain_leave_one_pair_out_m": [
+        0.0,
+        0.0
+      ],
+      "goal_gain": {
+        "count": 8,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "margin_gain": {
+        "count": 8,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "travel_time_change_s_both_reach_goal": null,
+      "by_planner": {
+        "reactive": {
+          "valid": 8,
+          "goals": 0,
+          "collisions": 8,
+          "timeouts": 0,
+          "margin_pass": 0,
+          "lead_to_center_s": {
+            "count": 8,
+            "mean": 0.269722816285066,
+            "median": 0.269198290018819,
+            "min": 0.24273337675648143,
+            "max": 0.2946746779313898
+          },
+          "lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 0.24799999999999978,
+            "median": 0.2560000000000002,
+            "min": 0.19200000000000017,
+            "max": 0.2560000000000002
+          },
+          "forecast_lead_to_closest_gap_s": null,
+          "minimum_gap_m": {
+            "count": 8,
+            "mean": -0.01217176483772403,
+            "median": -0.011237132300651376,
+            "min": -0.02870597251789464,
+            "max": -0.00046949012445218763
+          }
+        },
+        "predictive": {
+          "valid": 8,
+          "goals": 0,
+          "collisions": 8,
+          "timeouts": 0,
+          "margin_pass": 0,
+          "lead_to_center_s": {
+            "count": 8,
+            "mean": 0.269722816285066,
+            "median": 0.269198290018819,
+            "min": 0.24273337675648143,
+            "max": 0.2946746779313898
+          },
+          "lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 0.24799999999999978,
+            "median": 0.2560000000000002,
+            "min": 0.19200000000000017,
+            "max": 0.2560000000000002
+          },
+          "forecast_lead_to_closest_gap_s": {
+            "count": 8,
+            "mean": 0.18400000000000016,
+            "median": 0.19200000000000017,
+            "min": 0.1280000000000001,
+            "max": 0.19200000000000017
+          },
+          "minimum_gap_m": {
+            "count": 8,
+            "mean": -0.01217176483772403,
+            "median": -0.011237132300651376,
+            "min": -0.02870597251789464,
+            "max": -0.00046949012445218763
+          }
+        }
+      },
+      "change_in_forecast_gain_vs_natural_m": {
+        "count": 8,
+        "mean": -0.04108395372722766,
+        "median": -0.040321907500380616,
+        "min": -0.044879682603057636,
+        "max": -0.03791299275451199
+      },
+      "change_in_forecast_gain_by_seed_m": {
+        "44100": -0.042320982115219064,
+        "44101": -0.040536229714268734,
+        "44102": -0.04421761564907323,
+        "44103": -0.03791299275451199,
+        "44104": -0.03894596258725769,
+        "44105": -0.0401075852864925,
+        "44106": -0.044879682603057636,
+        "44107": -0.03975057910794044
+      }
+    }
+  }
+}

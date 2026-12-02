@@ -1,0 +1,901 @@
+{
+  "runs": 64,
+  "frames": 15409,
+  "valid_frames": 15409,
+  "valid_frames_with_no_finite_return": 0,
+  "hunav_calls": 11369,
+  "cells": [
+    {
+      "family": "oncoming",
+      "visibility": "early",
+      "forecast": false,
+      "slowing": false,
+      "runs": 8,
+      "outcomes": {
+        "pedestrian_collision": 8
+      },
+      "successful_with_margin": 0,
+      "median_clearance_m": -0.0009203701165982903,
+      "median_moving_track_lead_s": 10.112,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 10.112
+    },
+    {
+      "family": "oncoming",
+      "visibility": "early",
+      "forecast": false,
+      "slowing": true,
+      "runs": 8,
+      "outcomes": {
+        "pedestrian_collision": 8
+      },
+      "successful_with_margin": 0,
+      "median_clearance_m": -0.003661739714757306,
+      "median_moving_track_lead_s": 11.968,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 11.968
+    },
+    {
+      "family": "oncoming",
+      "visibility": "early",
+      "forecast": true,
+      "slowing": false,
+      "runs": 8,
+      "outcomes": {
+        "pedestrian_collision": 8
+      },
+      "successful_with_margin": 0,
+      "median_clearance_m": -0.0015989854881236498,
+      "median_moving_track_lead_s": 10.976,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 10.976
+    },
+    {
+      "family": "oncoming",
+      "visibility": "early",
+      "forecast": true,
+      "slowing": true,
+      "runs": 8,
+      "outcomes": {
+        "pedestrian_collision": 8
+      },
+      "successful_with_margin": 0,
+      "median_clearance_m": -0.004855937538930544,
+      "median_moving_track_lead_s": 12.32,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 12.32
+    },
+    {
+      "family": "oncoming",
+      "visibility": "late",
+      "forecast": false,
+      "slowing": false,
+      "runs": 8,
+      "outcomes": {
+        "pedestrian_collision": 8
+      },
+      "successful_with_margin": 0,
+      "median_clearance_m": -0.0022669111490377647,
+      "median_moving_track_lead_s": 7.4239999999999995,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 9.408000000000001
+    },
+    {
+      "family": "oncoming",
+      "visibility": "late",
+      "forecast": false,
+      "slowing": true,
+      "runs": 8,
+      "outcomes": {
+        "pedestrian_collision": 8
+      },
+      "successful_with_margin": 0,
+      "median_clearance_m": -0.003611001537058789,
+      "median_moving_track_lead_s": 8.672,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 11.168
+    },
+    {
+      "family": "oncoming",
+      "visibility": "late",
+      "forecast": true,
+      "slowing": false,
+      "runs": 8,
+      "outcomes": {
+        "pedestrian_collision": 8
+      },
+      "successful_with_margin": 0,
+      "median_clearance_m": -0.003324115531462224,
+      "median_moving_track_lead_s": 8.288,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 10.240000000000002
+    },
+    {
+      "family": "oncoming",
+      "visibility": "late",
+      "forecast": true,
+      "slowing": true,
+      "runs": 8,
+      "outcomes": {
+        "pedestrian_collision": 8
+      },
+      "successful_with_margin": 0,
+      "median_clearance_m": -0.006199840216625785,
+      "median_moving_track_lead_s": 8.992,
+      "closest_actor_tracked_runs": 8,
+      "closest_actor_median_track_lead_s": 11.52
+    }
+  ],
+  "contrasts": [
+    {
+      "family": "oncoming",
+      "visibility": "early",
+      "effect": "forecast",
+      "held_factor_on": false,
+      "blocks": 8,
+      "positive_blocks": 3,
+      "mean_m": -0.0007252562104971272,
+      "bootstrap_95_m": [
+        -0.001814013643165427,
+        0.00024951293655809737
+      ]
+    },
+    {
+      "family": "oncoming",
+      "visibility": "early",
+      "effect": "forecast",
+      "held_factor_on": true,
+      "blocks": 8,
+      "positive_blocks": 2,
+      "mean_m": -0.0012839887282851264,
+      "bootstrap_95_m": [
+        -0.0027343207470383493,
+        0.0002845849418071089
+      ]
+    },
+    {
+      "family": "oncoming",
+      "visibility": "early",
+      "effect": "slowing",
+      "held_factor_on": false,
+      "blocks": 8,
+      "positive_blocks": 2,
+      "mean_m": -0.002258254162910922,
+      "bootstrap_95_m": [
+        -0.003963110490225005,
+        -0.0002634972042512701
+      ]
+    },
+    {
+      "family": "oncoming",
+      "visibility": "early",
+      "effect": "slowing",
+      "held_factor_on": true,
+      "blocks": 8,
+      "positive_blocks": 0,
+      "mean_m": -0.0028169866806989213,
+      "bootstrap_95_m": [
+        -0.004251943254235224,
+        -0.0015704551322195588
+      ]
+    },
+    {
+      "family": "oncoming",
+      "visibility": "late",
+      "effect": "forecast",
+      "held_factor_on": false,
+      "blocks": 8,
+      "positive_blocks": 4,
+      "mean_m": -0.0008213603627490046,
+      "bootstrap_95_m": [
+        -0.002242400307360823,
+        0.000296557580944929
+      ]
+    },
+    {
+      "family": "oncoming",
+      "visibility": "late",
+      "effect": "forecast",
+      "held_factor_on": true,
+      "blocks": 8,
+      "positive_blocks": 1,
+      "mean_m": -0.00213394051767124,
+      "bootstrap_95_m": [
+        -0.003323034516064638,
+        -0.0006046397854992114
+      ]
+    },
+    {
+      "family": "oncoming",
+      "visibility": "late",
+      "effect": "slowing",
+      "held_factor_on": false,
+      "blocks": 8,
+      "positive_blocks": 3,
+      "mean_m": -0.00112914962030361,
+      "bootstrap_95_m": [
+        -0.0023655652145726375,
+        0.0001497748647810243
+      ]
+    },
+    {
+      "family": "oncoming",
+      "visibility": "late",
+      "effect": "slowing",
+      "held_factor_on": true,
+      "blocks": 8,
+      "positive_blocks": 2,
+      "mean_m": -0.0024417297752258454,
+      "bootstrap_95_m": [
+        -0.004427896424265365,
+        -0.00018099253621146235
+      ]
+    }
+  ],
+  "early_minus_late_forecast_effect": [
+    {
+      "family": "oncoming",
+      "slowing": false,
+      "blocks": 8,
+      "positive_blocks": 3,
+      "mean_m": 9.61041522518774e-05,
+      "bootstrap_95_m": [
+        -0.001675950993546638,
+        0.00206533715895868
+      ]
+    },
+    {
+      "family": "oncoming",
+      "slowing": true,
+      "blocks": 8,
+      "positive_blocks": 5,
+      "mean_m": 0.0008499517893861136,
+      "bootstrap_95_m": [
+        -6.787300223494441e-05,
+        0.002007126920809967
+      ]
+    }
+  ],
+  "pedestrian_contacts": [
+    {
+      "case_id": "oncoming-00-early-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 9.85590880896489e-11,
+      "pedestrian_speed_mps": 0.10736540931679209,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.824,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-00-late-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.0495407331426998e-10,
+      "pedestrian_speed_mps": 0.1123910259190351,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.888,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-00-early-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.587640544861231e-08,
+      "pedestrian_speed_mps": 0.1472760954643926,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.687999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-00-early-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 1.0051512291017676e-09,
+      "pedestrian_speed_mps": 0.13658138792995453,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.927999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-00-early-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.1490690212419454e-08,
+      "pedestrian_speed_mps": 0.09554447782447426,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5839999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-00-late-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 1.0051512291017676e-09,
+      "pedestrian_speed_mps": 0.13658138792995453,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.927999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-00-late-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.506321631436847e-08,
+      "pedestrian_speed_mps": 0.1474097048315895,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.687999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-00-late-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.40173506924922e-08,
+      "pedestrian_speed_mps": 0.09997323478389766,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-01-early-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.263748391466419e-08,
+      "pedestrian_speed_mps": 0.14498522449154147,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.751999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-01-late-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.173763055805409e-08,
+      "pedestrian_speed_mps": 0.09479540259754976,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-01-early-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 5.537031899651581e-09,
+      "pedestrian_speed_mps": 0.13523927567892263,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.904,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-01-late-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.6253781504110821e-10,
+      "pedestrian_speed_mps": 0.10514538749566807,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.76,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-01-late-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.383718141489634e-08,
+      "pedestrian_speed_mps": 0.14493080972929953,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.751999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-01-early-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.3844601806181346e-10,
+      "pedestrian_speed_mps": 0.10546441643711724,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.824,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-01-late-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 5.537031899651581e-09,
+      "pedestrian_speed_mps": 0.13523927567892263,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.904,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-01-early-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.228982047499326e-08,
+      "pedestrian_speed_mps": 0.09364080492314683,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-02-early-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.123636735248047e-08,
+      "pedestrian_speed_mps": 0.14469442761319562,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.751999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-02-early-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.2213157348193326e-08,
+      "pedestrian_speed_mps": 0.09365804317790054,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-02-late-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.09151080045637e-09,
+      "pedestrian_speed_mps": 0.13491718742383316,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.16,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-02-early-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.1421500909302675e-10,
+      "pedestrian_speed_mps": 0.10621676262701756,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.824,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-02-late-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.230373289060315e-08,
+      "pedestrian_speed_mps": 0.09373138349267975,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-02-late-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.1421500909302675e-10,
+      "pedestrian_speed_mps": 0.10621676262701756,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.824,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-02-late-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.204931848932029e-08,
+      "pedestrian_speed_mps": 0.1448183224747123,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.751999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-02-early-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 6.530028990484927e-10,
+      "pedestrian_speed_mps": 0.13466503307879477,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.504,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-03-early-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 2.498653782029768e-10,
+      "pedestrian_speed_mps": 0.10366935842494551,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.6320000000000014,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-03-late-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.1695426732698235e-08,
+      "pedestrian_speed_mps": 0.09263144815887504,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-03-early-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.901834747393825e-08,
+      "pedestrian_speed_mps": 0.14255314633096106,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.815999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-03-early-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 5.726562921083557e-10,
+      "pedestrian_speed_mps": 0.13409840699901343,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.632,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-03-early-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 2.0697239192993105e-08,
+      "pedestrian_speed_mps": 0.09781034762437367,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.3919999999999995,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-03-late-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 5.726562921083557e-10,
+      "pedestrian_speed_mps": 0.13409840699901343,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.632,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-03-late-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 2.0096028647340042e-10,
+      "pedestrian_speed_mps": 0.10476226386311367,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.824,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-03-late-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.861628006624749e-08,
+      "pedestrian_speed_mps": 0.14263136096479787,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.815999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-04-late-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.2409681354105196e-08,
+      "pedestrian_speed_mps": 0.1430847458974575,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.751999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-04-early-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 2.9551221031681516e-10,
+      "pedestrian_speed_mps": 0.10285204702704384,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.6960000000000015,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-04-early-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 1.0693777809742334e-09,
+      "pedestrian_speed_mps": 0.13440664431530916,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.5440000000000005,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-04-early-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 4.24135705017598e-08,
+      "pedestrian_speed_mps": 0.14308048729928782,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.751999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-04-late-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.1099585002773972e-08,
+      "pedestrian_speed_mps": 0.09130798692584398,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-04-late-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.5126340959470895e-10,
+      "pedestrian_speed_mps": 0.10280271822665633,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.952,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-04-late-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 1.0693777809742334e-09,
+      "pedestrian_speed_mps": 0.13440664431530916,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.5440000000000005,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-04-early-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.1270948578925432e-08,
+      "pedestrian_speed_mps": 0.09128138570329443,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-05-late-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 9.778700753243897e-10,
+      "pedestrian_speed_mps": 0.13428685644935986,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.288,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-05-early-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.368200048878748e-08,
+      "pedestrian_speed_mps": 0.09081133932404191,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.4559999999999995,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-05-late-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.3132893073023843e-08,
+      "pedestrian_speed_mps": 0.09130892582263338,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.5199999999999996,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-05-late-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.2017373999869856e-10,
+      "pedestrian_speed_mps": 0.10261207637619357,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.888,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-05-early-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 3.4615395822750074e-10,
+      "pedestrian_speed_mps": 0.10151495823114308,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.6320000000000014,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-05-late-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.491621255326437e-08,
+      "pedestrian_speed_mps": 0.141544765689611,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.879999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-05-early-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 9.778700753243897e-10,
+      "pedestrian_speed_mps": 0.13428685644935986,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.288,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-05-early-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.491923877092444e-08,
+      "pedestrian_speed_mps": 0.14154631966841807,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.879999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-06-early-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.0496381805428108e-08,
+      "pedestrian_speed_mps": 0.09131316757600418,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.4559999999999995,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-06-late-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.2343047265043819e-08,
+      "pedestrian_speed_mps": 0.0912967133196518,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.4559999999999995,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-06-early-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.983527500640678e-10,
+      "pedestrian_speed_mps": 0.10336895410931468,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.760000000000002,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-06-early-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 5.496764407509786e-09,
+      "pedestrian_speed_mps": 0.13706172913506193,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.7119999999999997,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-06-early-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.925822099611008e-08,
+      "pedestrian_speed_mps": 0.14575185114413924,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.815999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-06-late-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.8783314662708876e-10,
+      "pedestrian_speed_mps": 0.10365169519100971,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.888,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-06-late-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.16361010952267e-08,
+      "pedestrian_speed_mps": 0.14356159775260238,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.815999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-06-late-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 5.496764407509786e-09,
+      "pedestrian_speed_mps": 0.13706172913506193,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.7119999999999997,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-07-early-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.72733434973345e-10,
+      "pedestrian_speed_mps": 0.1364601103121255,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.992000000000001,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-07-early-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 2.573622334536919e-10,
+      "pedestrian_speed_mps": 0.10191574877807837,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.6320000000000014,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-07-late-f1s0",
+      "actor_id": 3,
+      "robot_speed_mps": 2.286845934471699e-10,
+      "pedestrian_speed_mps": 0.1020443080528927,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 5.6960000000000015,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-07-late-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.9470506584278335e-08,
+      "pedestrian_speed_mps": 0.1448655995236886,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.815999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-07-early-f0s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.9167816144790235e-08,
+      "pedestrian_speed_mps": 0.14484768622153762,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 2.815999999999999,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-07-late-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 1.698429001717602e-08,
+      "pedestrian_speed_mps": 0.09066868792185491,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.3919999999999995,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-07-early-f0s0",
+      "actor_id": 3,
+      "robot_speed_mps": 2.038146063552834e-08,
+      "pedestrian_speed_mps": 0.09374992564021943,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 3.3919999999999995,
+      "last_matched_track_age_s": 0.0
+    },
+    {
+      "case_id": "oncoming-07-late-f1s1",
+      "actor_id": 3,
+      "robot_speed_mps": 3.72733434973345e-10,
+      "pedestrian_speed_mps": 0.1364601103121255,
+      "preceding_v_mps": 0.0,
+      "preceding_planner_mode": "braking",
+      "stationary_duration_s": 4.992000000000001,
+      "last_matched_track_age_s": 0.0
+    }
+  ]
+}

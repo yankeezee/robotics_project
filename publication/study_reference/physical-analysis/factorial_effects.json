@@ -1,0 +1,748 @@
+{
+  "overall": {
+    "blocks": 12,
+    "complete": 12,
+    "cells": {
+      "open/reactive": {
+        "scheduled": 12,
+        "eligible": 12,
+        "goals": 12,
+        "collisions": 0,
+        "timeouts": 0,
+        "assistance_required": 0,
+        "margin_success": 12,
+        "minimum_pedestrian_clearance_m": {
+          "n": 12,
+          "mean": 0.2566847691290691,
+          "median": 0.2633775901624024,
+          "min": 0.21199509000256378,
+          "max": 0.2930825232240273
+        }
+      },
+      "open/predictive": {
+        "scheduled": 12,
+        "eligible": 12,
+        "goals": 12,
+        "collisions": 0,
+        "timeouts": 0,
+        "assistance_required": 0,
+        "margin_success": 12,
+        "minimum_pedestrian_clearance_m": {
+          "n": 12,
+          "mean": 0.3519006537725202,
+          "median": 0.35315069593688464,
+          "min": 0.3285854703600398,
+          "max": 0.38986411735264415
+        }
+      },
+      "occluded/reactive": {
+        "scheduled": 12,
+        "eligible": 12,
+        "goals": 12,
+        "collisions": 0,
+        "timeouts": 0,
+        "assistance_required": 0,
+        "margin_success": 6,
+        "minimum_pedestrian_clearance_m": {
+          "n": 12,
+          "mean": 0.17548836628834064,
+          "median": 0.18509686687382998,
+          "min": 0.10903064984922217,
+          "max": 0.22636636713660585
+        }
+      },
+      "occluded/predictive": {
+        "scheduled": 12,
+        "eligible": 12,
+        "goals": 12,
+        "collisions": 0,
+        "timeouts": 0,
+        "assistance_required": 0,
+        "margin_success": 7,
+        "minimum_pedestrian_clearance_m": {
+          "n": 12,
+          "mean": 0.23767349185810188,
+          "median": 0.24820563632897247,
+          "min": 0.14432727632550868,
+          "max": 0.3115988082904826
+        }
+      }
+    },
+    "contrasts": {
+      "open_prediction_effect": {
+        "endpoint_complete_blocks": {
+          "n": 12,
+          "mean": 0,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "endpoint_block_values": {
+          "43100": 0,
+          "43101": 0,
+          "43102": 0,
+          "43103": 0,
+          "43104": 0,
+          "43105": 0,
+          "43200": 0,
+          "43201": 0,
+          "43202": 0,
+          "43203": 0,
+          "43204": 0,
+          "43205": 0
+        },
+        "endpoint_positive_ties_negative_blocks": [
+          0,
+          12,
+          0
+        ],
+        "endpoint_leave_one_block_out": [
+          0,
+          0
+        ],
+        "endpoint_sharp_bounds_over_scheduled_blocks": [
+          0.0,
+          0.0
+        ],
+        "clearance_complete_blocks_m": {
+          "n": 12,
+          "mean": 0.09521588464345106,
+          "median": 0.09842157396794843,
+          "min": 0.07014763098517718,
+          "max": 0.11659038035747604
+        },
+        "clearance_block_values_m": {
+          "43100": 0.07014763098517718,
+          "43101": 0.09678159412861687,
+          "43102": 0.0887598345135896,
+          "43103": 0.0718755579415099,
+          "43104": 0.07948465774168445,
+          "43105": 0.07311560801131234,
+          "43200": 0.11240884556558983,
+          "43201": 0.10355256835968041,
+          "43202": 0.11382589065236359,
+          "43203": 0.11598649365713243,
+          "43204": 0.10006155380727999,
+          "43205": 0.11659038035747604
+        }
+      },
+      "occluded_prediction_effect": {
+        "endpoint_complete_blocks": {
+          "n": 12,
+          "mean": 0.08333333333333333,
+          "median": 0.0,
+          "min": 0,
+          "max": 1
+        },
+        "endpoint_block_values": {
+          "43100": 0,
+          "43101": 0,
+          "43102": 0,
+          "43103": 0,
+          "43104": 0,
+          "43105": 0,
+          "43200": 0,
+          "43201": 0,
+          "43202": 0,
+          "43203": 0,
+          "43204": 1,
+          "43205": 0
+        },
+        "endpoint_positive_ties_negative_blocks": [
+          1,
+          11,
+          0
+        ],
+        "endpoint_leave_one_block_out": [
+          0,
+          0.09090909090909091
+        ],
+        "endpoint_sharp_bounds_over_scheduled_blocks": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "clearance_complete_blocks_m": {
+          "n": 12,
+          "mean": 0.062185125569761246,
+          "median": 0.06127334462010636,
+          "min": 0.03529662647628651,
+          "max": 0.08710497774901205
+        },
+        "clearance_block_values_m": {
+          "43100": 0.08710497774901205,
+          "43101": 0.07287205643586003,
+          "43102": 0.08523244115387674,
+          "43103": 0.08441501172032706,
+          "43104": 0.08326765738697128,
+          "43105": 0.08204252424176783,
+          "43200": 0.04244496052600166,
+          "43201": 0.04206821876536182,
+          "43202": 0.03885251805400358,
+          "43203": 0.04967463280435269,
+          "43204": 0.04294988152331369,
+          "43205": 0.03529662647628651
+        }
+      },
+      "visibility_by_prediction_interaction": {
+        "endpoint_complete_blocks": {
+          "n": 12,
+          "mean": 0.08333333333333333,
+          "median": 0.0,
+          "min": 0,
+          "max": 1
+        },
+        "endpoint_block_values": {
+          "43100": 0,
+          "43101": 0,
+          "43102": 0,
+          "43103": 0,
+          "43104": 0,
+          "43105": 0,
+          "43200": 0,
+          "43201": 0,
+          "43202": 0,
+          "43203": 0,
+          "43204": 1,
+          "43205": 0
+        },
+        "endpoint_positive_ties_negative_blocks": [
+          1,
+          11,
+          0
+        ],
+        "endpoint_leave_one_block_out": [
+          0,
+          0.09090909090909091
+        ],
+        "endpoint_sharp_bounds_over_scheduled_blocks": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "clearance_complete_blocks_m": {
+          "n": 12,
+          "mean": -0.033030759073689804,
+          "median": -0.040510604988361565,
+          "min": -0.08129375388118953,
+          "max": 0.01695734676383487
+        },
+        "clearance_block_values_m": {
+          "43100": 0.01695734676383487,
+          "43101": -0.023909537692756833,
+          "43102": -0.0035273933597128604,
+          "43103": 0.012539453778817156,
+          "43104": 0.003782999645286833,
+          "43105": 0.008926916230455495,
+          "43200": -0.06996388503958817,
+          "43201": -0.06148434959431859,
+          "43202": -0.07497337259836001,
+          "43203": -0.06631186085277974,
+          "43204": -0.0571116722839663,
+          "43205": -0.08129375388118953
+        }
+      }
+    },
+    "descriptive_margin_sensitivity": [
+      {
+        "margin_m": 0.15,
+        "complete_blocks": 12,
+        "prediction_effects": {
+          "open_prediction_effect": 0,
+          "occluded_prediction_effect": 0.3333333333333333,
+          "visibility_by_prediction_interaction": 0.3333333333333333
+        }
+      },
+      {
+        "margin_m": 0.2,
+        "complete_blocks": 12,
+        "prediction_effects": {
+          "open_prediction_effect": 0,
+          "occluded_prediction_effect": 0.08333333333333333,
+          "visibility_by_prediction_interaction": 0.08333333333333333
+        }
+      },
+      {
+        "margin_m": 0.25,
+        "complete_blocks": 12,
+        "prediction_effects": {
+          "open_prediction_effect": 0.5,
+          "occluded_prediction_effect": 0.5,
+          "visibility_by_prediction_interaction": 0
+        }
+      }
+    ]
+  },
+  "assigned_subgroups": {
+    "longer_nominal_lead": {
+      "blocks": 6,
+      "complete": 6,
+      "cells": {
+        "open/reactive": {
+          "scheduled": 6,
+          "eligible": 6,
+          "goals": 6,
+          "collisions": 0,
+          "timeouts": 0,
+          "assistance_required": 0,
+          "margin_success": 6,
+          "minimum_pedestrian_clearance_m": {
+            "n": 6,
+            "mean": 0.2871334838539558,
+            "median": 0.2875059776238134,
+            "min": 0.27803477037532454,
+            "max": 0.2930825232240273
+          }
+        },
+        "open/predictive": {
+          "scheduled": 6,
+          "eligible": 6,
+          "goals": 6,
+          "collisions": 0,
+          "timeouts": 0,
+          "assistance_required": 0,
+          "margin_success": 6,
+          "minimum_pedestrian_clearance_m": {
+            "n": 6,
+            "mean": 0.3671609644076042,
+            "median": 0.35915477347494695,
+            "min": 0.357519428117009,
+            "max": 0.38986411735264415
+          }
+        },
+        "occluded/reactive": {
+          "scheduled": 6,
+          "eligible": 6,
+          "goals": 6,
+          "collisions": 0,
+          "timeouts": 0,
+          "assistance_required": 0,
+          "margin_success": 6,
+          "minimum_pedestrian_clearance_m": {
+            "n": 6,
+            "mean": 0.22010385916099592,
+            "median": 0.2226329086913394,
+            "min": 0.2119628716153612,
+            "max": 0.22636636713660585
+          }
+        },
+        "occluded/predictive": {
+          "scheduled": 6,
+          "eligible": 6,
+          "goals": 6,
+          "collisions": 0,
+          "timeouts": 0,
+          "assistance_required": 0,
+          "margin_success": 6,
+          "minimum_pedestrian_clearance_m": {
+            "n": 6,
+            "mean": 0.30259297060896506,
+            "median": 0.3018603686292255,
+            "min": 0.2952305290023325,
+            "max": 0.3115988082904826
+          }
+        }
+      },
+      "contrasts": {
+        "open_prediction_effect": {
+          "endpoint_complete_blocks": {
+            "n": 6,
+            "mean": 0,
+            "median": 0.0,
+            "min": 0,
+            "max": 0
+          },
+          "endpoint_block_values": {
+            "43100": 0,
+            "43101": 0,
+            "43102": 0,
+            "43103": 0,
+            "43104": 0,
+            "43105": 0
+          },
+          "endpoint_positive_ties_negative_blocks": [
+            0,
+            6,
+            0
+          ],
+          "endpoint_leave_one_block_out": [
+            0,
+            0
+          ],
+          "endpoint_sharp_bounds_over_scheduled_blocks": [
+            0.0,
+            0.0
+          ],
+          "clearance_complete_blocks_m": {
+            "n": 6,
+            "mean": 0.08002748055364839,
+            "median": 0.0763001328764984,
+            "min": 0.07014763098517718,
+            "max": 0.09678159412861687
+          },
+          "clearance_block_values_m": {
+            "43100": 0.07014763098517718,
+            "43101": 0.09678159412861687,
+            "43102": 0.0887598345135896,
+            "43103": 0.0718755579415099,
+            "43104": 0.07948465774168445,
+            "43105": 0.07311560801131234
+          }
+        },
+        "occluded_prediction_effect": {
+          "endpoint_complete_blocks": {
+            "n": 6,
+            "mean": 0,
+            "median": 0.0,
+            "min": 0,
+            "max": 0
+          },
+          "endpoint_block_values": {
+            "43100": 0,
+            "43101": 0,
+            "43102": 0,
+            "43103": 0,
+            "43104": 0,
+            "43105": 0
+          },
+          "endpoint_positive_ties_negative_blocks": [
+            0,
+            6,
+            0
+          ],
+          "endpoint_leave_one_block_out": [
+            0,
+            0
+          ],
+          "endpoint_sharp_bounds_over_scheduled_blocks": [
+            0.0,
+            0.0
+          ],
+          "clearance_complete_blocks_m": {
+            "n": 6,
+            "mean": 0.08248911144796917,
+            "median": 0.08384133455364917,
+            "min": 0.07287205643586003,
+            "max": 0.08710497774901205
+          },
+          "clearance_block_values_m": {
+            "43100": 0.08710497774901205,
+            "43101": 0.07287205643586003,
+            "43102": 0.08523244115387674,
+            "43103": 0.08441501172032706,
+            "43104": 0.08326765738697128,
+            "43105": 0.08204252424176783
+          }
+        },
+        "visibility_by_prediction_interaction": {
+          "endpoint_complete_blocks": {
+            "n": 6,
+            "mean": 0,
+            "median": 0.0,
+            "min": 0,
+            "max": 0
+          },
+          "endpoint_block_values": {
+            "43100": 0,
+            "43101": 0,
+            "43102": 0,
+            "43103": 0,
+            "43104": 0,
+            "43105": 0
+          },
+          "endpoint_positive_ties_negative_blocks": [
+            0,
+            6,
+            0
+          ],
+          "endpoint_leave_one_block_out": [
+            0,
+            0
+          ],
+          "endpoint_sharp_bounds_over_scheduled_blocks": [
+            0.0,
+            0.0
+          ],
+          "clearance_complete_blocks_m": {
+            "n": 6,
+            "mean": 0.0024616308943207765,
+            "median": 0.006354957937871164,
+            "min": -0.023909537692756833,
+            "max": 0.01695734676383487
+          },
+          "clearance_block_values_m": {
+            "43100": 0.01695734676383487,
+            "43101": -0.023909537692756833,
+            "43102": -0.0035273933597128604,
+            "43103": 0.012539453778817156,
+            "43104": 0.003782999645286833,
+            "43105": 0.008926916230455495
+          }
+        }
+      },
+      "descriptive_margin_sensitivity": [
+        {
+          "margin_m": 0.15,
+          "complete_blocks": 6,
+          "prediction_effects": {
+            "open_prediction_effect": 0,
+            "occluded_prediction_effect": 0,
+            "visibility_by_prediction_interaction": 0
+          }
+        },
+        {
+          "margin_m": 0.2,
+          "complete_blocks": 6,
+          "prediction_effects": {
+            "open_prediction_effect": 0,
+            "occluded_prediction_effect": 0,
+            "visibility_by_prediction_interaction": 0
+          }
+        },
+        {
+          "margin_m": 0.25,
+          "complete_blocks": 6,
+          "prediction_effects": {
+            "open_prediction_effect": 0,
+            "occluded_prediction_effect": 1,
+            "visibility_by_prediction_interaction": 1
+          }
+        }
+      ]
+    },
+    "shorter_nominal_lead": {
+      "blocks": 6,
+      "complete": 6,
+      "cells": {
+        "open/reactive": {
+          "scheduled": 6,
+          "eligible": 6,
+          "goals": 6,
+          "collisions": 0,
+          "timeouts": 0,
+          "assistance_required": 0,
+          "margin_success": 6,
+          "minimum_pedestrian_clearance_m": {
+            "n": 6,
+            "mean": 0.22623605440418246,
+            "median": 0.22250575947316803,
+            "min": 0.21199509000256378,
+            "max": 0.2487204099494803
+          }
+        },
+        "open/predictive": {
+          "scheduled": 6,
+          "eligible": 6,
+          "goals": 6,
+          "collisions": 0,
+          "timeouts": 0,
+          "assistance_required": 0,
+          "margin_success": 6,
+          "minimum_pedestrian_clearance_m": {
+            "n": 6,
+            "mean": 0.3366403431374362,
+            "median": 0.33741195162791604,
+            "min": 0.3285854703600398,
+            "max": 0.3487819637567603
+          }
+        },
+        "occluded/reactive": {
+          "scheduled": 6,
+          "eligible": 6,
+          "goals": 6,
+          "collisions": 0,
+          "timeouts": 0,
+          "assistance_required": 0,
+          "margin_success": 0,
+          "minimum_pedestrian_clearance_m": {
+            "n": 6,
+            "mean": 0.13087287341568535,
+            "median": 0.12849043946091182,
+            "min": 0.10903064984922217,
+            "max": 0.15823086213229876
+          }
+        },
+        "occluded/predictive": {
+          "scheduled": 6,
+          "eligible": 6,
+          "goals": 6,
+          "collisions": 0,
+          "timeouts": 0,
+          "assistance_required": 0,
+          "margin_success": 1,
+          "minimum_pedestrian_clearance_m": {
+            "n": 6,
+            "mean": 0.17275401310723867,
+            "median": 0.17275401444106547,
+            "min": 0.14432727632550868,
+            "max": 0.20118074365561245
+          }
+        }
+      },
+      "contrasts": {
+        "open_prediction_effect": {
+          "endpoint_complete_blocks": {
+            "n": 6,
+            "mean": 0,
+            "median": 0.0,
+            "min": 0,
+            "max": 0
+          },
+          "endpoint_block_values": {
+            "43200": 0,
+            "43201": 0,
+            "43202": 0,
+            "43203": 0,
+            "43204": 0,
+            "43205": 0
+          },
+          "endpoint_positive_ties_negative_blocks": [
+            0,
+            6,
+            0
+          ],
+          "endpoint_leave_one_block_out": [
+            0,
+            0
+          ],
+          "endpoint_sharp_bounds_over_scheduled_blocks": [
+            0.0,
+            0.0
+          ],
+          "clearance_complete_blocks_m": {
+            "n": 6,
+            "mean": 0.11040428873325371,
+            "median": 0.11311736810897671,
+            "min": 0.10006155380727999,
+            "max": 0.11659038035747604
+          },
+          "clearance_block_values_m": {
+            "43200": 0.11240884556558983,
+            "43201": 0.10355256835968041,
+            "43202": 0.11382589065236359,
+            "43203": 0.11598649365713243,
+            "43204": 0.10006155380727999,
+            "43205": 0.11659038035747604
+          }
+        },
+        "occluded_prediction_effect": {
+          "endpoint_complete_blocks": {
+            "n": 6,
+            "mean": 0.16666666666666666,
+            "median": 0.0,
+            "min": 0,
+            "max": 1
+          },
+          "endpoint_block_values": {
+            "43200": 0,
+            "43201": 0,
+            "43202": 0,
+            "43203": 0,
+            "43204": 1,
+            "43205": 0
+          },
+          "endpoint_positive_ties_negative_blocks": [
+            1,
+            5,
+            0
+          ],
+          "endpoint_leave_one_block_out": [
+            0,
+            0.2
+          ],
+          "endpoint_sharp_bounds_over_scheduled_blocks": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "clearance_complete_blocks_m": {
+            "n": 6,
+            "mean": 0.041881139691553326,
+            "median": 0.04225658964568174,
+            "min": 0.03529662647628651,
+            "max": 0.04967463280435269
+          },
+          "clearance_block_values_m": {
+            "43200": 0.04244496052600166,
+            "43201": 0.04206821876536182,
+            "43202": 0.03885251805400358,
+            "43203": 0.04967463280435269,
+            "43204": 0.04294988152331369,
+            "43205": 0.03529662647628651
+          }
+        },
+        "visibility_by_prediction_interaction": {
+          "endpoint_complete_blocks": {
+            "n": 6,
+            "mean": 0.16666666666666666,
+            "median": 0.0,
+            "min": 0,
+            "max": 1
+          },
+          "endpoint_block_values": {
+            "43200": 0,
+            "43201": 0,
+            "43202": 0,
+            "43203": 0,
+            "43204": 1,
+            "43205": 0
+          },
+          "endpoint_positive_ties_negative_blocks": [
+            1,
+            5,
+            0
+          ],
+          "endpoint_leave_one_block_out": [
+            0,
+            0.2
+          ],
+          "endpoint_sharp_bounds_over_scheduled_blocks": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "clearance_complete_blocks_m": {
+            "n": 6,
+            "mean": -0.06852314904170038,
+            "median": -0.06813787294618395,
+            "min": -0.08129375388118953,
+            "max": -0.0571116722839663
+          },
+          "clearance_block_values_m": {
+            "43200": -0.06996388503958817,
+            "43201": -0.06148434959431859,
+            "43202": -0.07497337259836001,
+            "43203": -0.06631186085277974,
+            "43204": -0.0571116722839663,
+            "43205": -0.08129375388118953
+          }
+        }
+      },
+      "descriptive_margin_sensitivity": [
+        {
+          "margin_m": 0.15,
+          "complete_blocks": 6,
+          "prediction_effects": {
+            "open_prediction_effect": 0,
+            "occluded_prediction_effect": 0.6666666666666666,
+            "visibility_by_prediction_interaction": 0.6666666666666666
+          }
+        },
+        {
+          "margin_m": 0.2,
+          "complete_blocks": 6,
+          "prediction_effects": {
+            "open_prediction_effect": 0,
+            "occluded_prediction_effect": 0.16666666666666666,
+            "visibility_by_prediction_interaction": 0.16666666666666666
+          }
+        },
+        {
+          "margin_m": 0.25,
+          "complete_blocks": 6,
+          "prediction_effects": {
+            "open_prediction_effect": 1,
+            "occluded_prediction_effect": 0,
+            "visibility_by_prediction_interaction": -1
+          }
+        }
+      ]
+    }
+  }
+}

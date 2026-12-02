@@ -1,0 +1,16 @@
+\subsection{HuNavSim with native LiDAR}
+\label{sec:hunavresults}
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{hunavsim-forecast-gain.pdf}
+  \caption{Primary HuNavSim experiment. Each line connects the same block across assigned screen heights. Diamonds mark means. Each forecast contrast averages the with- and without-slowing differences, and each slowing contrast averages the with- and without-forecast differences. All outcomes enter minimum-gap comparisons. The endpoint nearly reaches zero in every oncoming run because episodes terminate at first geometric overlap.}
+  \label{fig:hunavgains}
+\end{figure}
+
+\input{interactive_crossing.tex}
+
+\paragraph{Oncoming pair.}
+The tall screen delayed the first supported track of the initially leading pedestrian at or after movement onset by a median 3.04\,s. The delay for the first supported track of either member was 0.77\,s. These are medians over 32 matched screen comparisons, drawn from eight blocks. All 64 episodes ended in geometric pedestrian overlap, eight of eight in each screen and controller cell. There were no timeouts or static obstacle collisions. Differences in signed gap at termination were small and do not indicate a successful change in outcome.
+
+The initially trailing actor was the first overlapping pedestrian in every episode. Its first supported post-onset track appeared 9.152--12.352\,s before overlap, and current LiDAR returns supported its track at the terminal frame in every episode. The rover had remained at or below 0.01\,m/s for 2.688--5.952\,s before overlap, with a median of 3.648\,s. The preceding control step was in braking mode with zero commanded forward speed in every episode. The actor was still moving at 0.091--0.147\,m/s at the terminal sample. The outcome audit therefore distinguishes this occupied-stop failure from the late-observation failure in the supporting fixed-speed experiment.

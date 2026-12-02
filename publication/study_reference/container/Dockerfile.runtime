@@ -1,0 +1,2 @@
+FROM pednav-hunavsim:v2-webots
+RUN apt-get update -qq && apt-get install -y --no-install-recommends python3-pil && rm -rf /var/lib/apt/lists/*

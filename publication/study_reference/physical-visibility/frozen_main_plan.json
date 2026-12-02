@@ -1,0 +1,505 @@
+{
+  "cohort": "main",
+  "workers": 2,
+  "note": "Calibration seeds excluded from main. Do not select blocks on realized detection lead or outcome.",
+  "source_hashes": {
+    "experiment_tools/run_visibility_pilot.py": "8534fb3f3dfbcbf957befb0817b300def4a3ead52872735126abb3e1102311a1",
+    "pedestrian_navigation/config/development.json": "4f22c2842ffe3139e00c841c9b4dfae790025ebd864ea610abd46d293a17a6c3",
+    "pedestrian_navigation/config/lidar_perception.json": "e19011f764d0ce616ef52d6456c311d3c5201b7780ec2d9118ff56afe2eff88e",
+    "pedestrian_navigation/config/lidar_perception_urban.json": "68a6681aa7eca83b54a89203b0bf02baf1e8c9c2e0c063251e948109235e48ff",
+    "pedestrian_navigation/config/recovery_v1.json": "d8c937b65e55e5304d18955e1e761583fdb79d2c988a3715952b76faff03e7ca",
+    "pedestrian_navigation/config/recovery_v2.json": "555dc33ab8a327d9ef6e44d2512562a5757bd313dee0ec3832c0dd08ca27fa45",
+    "pedestrian_navigation/config/recovery_v3.json": "b7540eaa4b58caad1eb47e00cb235c9cfdeefc619d90e0ac4c0afd179e183b84",
+    "pedestrian_navigation/config/recovery_v4.json": "3c600b5e913fcffb486a7da2f0faae3c885ea6ff001e93f16741910acb6b5a01",
+    "pedestrian_navigation/config/recovery_v5.json": "94f5a47eeda48c6d0885e7ec5df309c2b11226c73d603c7254fe0c8f40f8b7bc",
+    "pedestrian_navigation/config/recovery_v6.json": "1c59237ce831781b716f95fce45f258525be6c7cee9f2900300a6151312e6a2a",
+    "pedestrian_navigation/config/recovery_v7.json": "fff8879954f147bdc6b1facd07ab68ecb3c0d2e56eb79a4e23f5b6f4648adb97",
+    "pedestrian_navigation/config/recovery_v8.json": "3be53840b06fa39652270d49675e3f8b30ebbe633691642ba623465cf28f31d0",
+    "pedestrian_navigation/config/recovery_v9.json": "ed51030bdc4c5726cacfcfb3ef48d015d3e3ceaa4eeaa14fe095fc5cfb5be432",
+    "pedestrian_navigation/config/urban_behavior.json": "b2be8a7abc998e127c2f33cfd956d6a78780eb554ba6e139130d3d2d2cd1bf72",
+    "pedestrian_navigation/config/visibility_pilot.json": "90ab8421c8cbb4bffd576539e1f7d77189699d87bbe6cf5ac902e9613e3c5a5e",
+    "pedestrian_navigation/config/yandex_interactive.json": "728cc48c233fc44b50127c50e33cb04c7ae32cb601d9a5d6c08b9f5c93c1befb",
+    "pedestrian_navigation/config/yandex_interactive_v2.json": "8137666263aad4b759c40e11b6c4cc9264210d30d0d033921aa08abe6bd4b1b8",
+    "pedestrian_navigation/config/yandex_interactive_v3.json": "cb9fd04a978083183663d53b75d6f17ab6e8c3142349a03f810a56395fb49fa9",
+    "pedestrian_navigation/config/yandex_near_field_guard.json": "c3bbe855d7d589100f0b7e94545faac76a77e0abc3e127e74f84e606a06a5c07",
+    "pedestrian_navigation/config/yandex_realistic.json": "563d806727b37808b0356c9a16d48737724848e476ff52bd6216a633914f3714",
+    "pedestrian_navigation/config/yandex_realistic_verified.json": "7b796701dbf95dd742f56fe764530df89925c1ebf9acd8750b748dc1dd7dcb82",
+    "pedestrian_navigation/controllers/navigation_supervisor/navigation_supervisor.py": "c16e3b77e664551c900e48eb2ad5e878c7fe2c79c6013f0bc5337d36564069ba",
+    "pedestrian_navigation/development.py": "2374413f1098e6c0e4897418a5052a23e6c3202fca8106968d252739d3ae1429",
+    "pedestrian_navigation/navigation/__init__.py": "56b68ce0f03cb9679bd83aad90b8a941c368a316f5449b4b6640e11d5031d036",
+    "pedestrian_navigation/navigation/core.py": "9ff3314eae23940d57ccc8a6bc57818743b2de00b5e6a0c0e424639465539e3f",
+    "pedestrian_navigation/navigation/guidance.py": "1141e0597aa0eb2f3887e1666fc34e66cd12106f360f4d6d52e5a441fb39ec4f",
+    "pedestrian_navigation/navigation/interactive_pedestrians.py": "92efbaf128fbb650dd5628ec0ce399a7840fd9613864951fa8794820f9ec2a9b",
+    "pedestrian_navigation/navigation/interactive_scenarios.py": "383b7f30afde6ae0868ba7de99ac6a443401e4bed292ac1284a62686d3a8b045",
+    "pedestrian_navigation/navigation/lidar_perception.py": "6057bb8fa6aab5947fdb9a6934c19a0058852cb106f8db8e387fb69596ce78a4",
+    "pedestrian_navigation/navigation/maneuvers.py": "b82ddbf3bc41b139aa5843d57433f3a1d68e3d98465835b6b98e895728e7d707",
+    "pedestrian_navigation/navigation/margin_recovery.py": "096b2e9865be338668b7771a59f3d5a4f1965fe5ec65f4cd72156992c6db6895",
+    "pedestrian_navigation/navigation/near_field.py": "404d9f8a3fca5ec5fa90619be18576dd05b5b8e44dd9277587375beee4d358bd",
+    "pedestrian_navigation/navigation/operational.py": "8997249492003b3cd570fb9eb78e0ce5ab693fab3778b75c937896f6622bc321",
+    "pedestrian_navigation/navigation/pedestrian_behaviors.py": "8cece9aae7d318c4f1adfb475c71d659c3a362cfdba206b593114af37e547c0c",
+    "pedestrian_navigation/navigation/planning.py": "9b19fe92b92398501da27b3004e94a04fea974380abb8521359f1d43e20ece2d",
+    "pedestrian_navigation/navigation/predictive.py": "71f8e36bfee2a890017e6fbb76a65a0b6b01a3639c068cadfe13000147de63d6",
+    "pedestrian_navigation/navigation/reactive.py": "d68035c0fe4f1a3de060e33b06d5c8824564b11b0c509abef32b426c095bd162",
+    "pedestrian_navigation/navigation/realistic_scenarios.py": "de619afd562f0c5effa0a08543b32a12dd71bfbeb3f7b3159b6a967e456ed0e8",
+    "pedestrian_navigation/navigation/recovery_guidance.py": "14bbcc0d9dc5d184c5d0921acfba4c4051535e6e80e8260be541793070648201",
+    "pedestrian_navigation/navigation/recovery_guidance_v2.py": "4808061616b06d3f5d2de2e492d09907f42a22c032c9cec84024bf79faaa2e2c",
+    "pedestrian_navigation/navigation/recovery_planning.py": "11965f2992b1c5a6d27211b9b1417e7b52e9b6e2c5f1bd7354895fcf8e5c45bf",
+    "pedestrian_navigation/navigation/routing.py": "cb4a91ff5344817667bd8dac987844213b27f172bea2eb632bcd5572dc776b29",
+    "pedestrian_navigation/navigation/rover_behavior.py": "61ef28b0d6df094bc0cb9178fdc37ba2e1e5ab0981090955dc9c15b26f8b94b6",
+    "pedestrian_navigation/navigation/scan_decomposition.py": "be9548b4267a487babfe9cc80cc2f74236e81cbb9abf581c1fe13b5a0d0a19f8",
+    "pedestrian_navigation/navigation/scenarios.py": "a0e47a5408e2e3b937964b736b41e2cc0833b6786ca32e6dd5cbe6aaba624aa2",
+    "pedestrian_navigation/protos/assets/model_provenance.json": "c4889db1d5b0536c7fa34c794f2929f36db8c4c0023173ae0b41a3dea582fe95",
+    "pedestrian_navigation/protos/assets/yandex_rover.obj": "ae37655cd09db1d1822e0181eb8466d4da8e41f3fdea8ea0dc2bc15bd9c7c639",
+    "pedestrian_navigation/protos/YandexRover.proto": "9f7b675bde149143f5454f095cf25decb79b814e134a34445984319f29dffda1",
+    "pedestrian_navigation/protos/YandexSensorRover.proto": "59061da590e0304e75ebf7810ff0b988a9ea8f9774b885d4216c9e60d4537604",
+    "pedestrian_navigation/run.py": "cb1256fa46e221af1ee938cb684f35c005fe615c7a369ab9214293865012be4f",
+    "pedestrian_navigation/tests/test_navigation.py": "9f988d9c8188011f9334214c0f89f48700649148c8702fbf613da5ce3a26299e",
+    "pedestrian_navigation/tools/__init__.py": "e2b630a0154a1e1d0454efc86ca0c9fab56968115295aa567d023a0a34771815",
+    "pedestrian_navigation/tools/analyze_experiment.py": "b2733977efea9d3a92312c07fccc4dcd08ff5df4079b410aa204eebe4180ebf1",
+    "pedestrian_navigation/tools/experiment_integrity.py": "75e284780040285070fa0e91350eb3f7cb9e422d8446344d39c1832d0f5f8583",
+    "pedestrian_navigation/tools/export_paired_summary.py": "9ba3a9aa43d95a9e7645fdfd70de07af954137afaa03cd46c574429bf708fc22",
+    "pedestrian_navigation/tools/plot_development.py": "9cb2a9e05ef25bba7760fd245f8c3e5b60e1cd00dcdcf4d69210648572f27a71",
+    "pedestrian_navigation/tools/run_experiment.py": "765a2ca53da8110d8fd4fa1d0deda63000895204df53e71da936811e419b1be7",
+    "pedestrian_navigation/tools/run_multi_development.py": "d4209566d43568752d81649b85c9fd9d125b61691d18dc79029445f32bd82dbc",
+    "pedestrian_navigation/tools/run_pairs.py": "1ba19736e7e23d8af544bb528dcf1b9291e23e8671143c499985048376cd8b79",
+    "pedestrian_navigation/worlds/walkway.wbt": "88379c67ebe880cb09a64b51dc814b5d68c61e5f80bc4ea46c3f8feabb037a2c",
+    "pedestrian_navigation/worlds/yandex_sensor_walkway.wbt": "e5125a65190e9d1751ea57e95715e2e82d60fe176e8bf6d717f17283d6dcde1f",
+    "pedestrian_navigation/worlds/yandex_walkway.wbt": "c7db32fe7483ab0422f9b2aba32033f8a12062266c9067de214fc60fb1fd7508",
+    "pednav/__init__.py": "e96da17c8a5476e4feb40f5ccd6437b04e5583a2485bc407da8b33053db96bb9",
+    "pednav/analysis.py": "ffdd154a13b01ea86090a8b77018bc57b871a9e03b17f10cd0ae63a24a03de58",
+    "pednav/core.py": "58cd8551bd292f9213b3637f2d4a065bc7a961447ccef89625c103240cd98450",
+    "pednav/runner.py": "bed694e48b0a487ec51ba854bc6deffe3be50ba858f8df019fc21b0d462da901",
+    "pednav/scenarios.py": "6c681f0c7a00a620feaded9b08f8b28e133fcb18659552c3f09c20893e26ecb1",
+    "pednav/sophia/__init__.py": "70db8c6d01349c47e4b4e60e4b25a2238373c7c0ca34003833eb53b016b9f596",
+    "pednav/sophia/analysis.py": "3929698aa828eff60d93f9fc30a4b713e16d78c34ef04e00e1f770e88b3650a9",
+    "pednav/sophia/controller.py": "e928465e1b801a74f2ff24a2ca2125628734803c0d556d07f2ca0e396eb8fb25",
+    "pednav/sophia/estimation.py": "45f7c779c3f801ab003f1dd689dfea7f69eeb61d599b9051601536f576cad981",
+    "pednav/sophia/interface.py": "c6b7c0ba377d77cfd5409a39b4428c386d7f7905fa1dd1c829b01c73bb8cda2e",
+    "pytest.ini": "e51f3f19ab881e681f4e1070535ae69c5906ea62025f7f145848b46a26c3a56e",
+    "requirements.txt": "2e159777a523238e9b5fd3f97eb1d4ebc871605dbeb0433233eda10c426ba4ab",
+    "scripts/sophia_analyze.py": "8cdab0a1c96de8375603c5a5735cdc867382448db3c096f36d597bd36e1675d1",
+    "scripts/sophia_smoke.py": "63391cfafb9789af0bf61f005f0961dda8b46f22b40cf824d8461878473a1080",
+    "tests/fixtures/interactive_pedestrians_legacy.py": "17d53f64d7949ec385ca9402a312214407d6c7a0066fe9b8ba06c9c249a58096",
+    "tests/fixtures/lidar_replay_clusters.json": "43b3c22ead8781e3e4383409088ce64631085e620745f758ddf03dc8ff1c9c68",
+    "tests/test_dynamic_escape.py": "c21c5bec51c507c9b5508343204526b73c1407c5fb76bd85b06d276381ed5a9a",
+    "tests/test_experiment_integrity.py": "69b0652fbb63dd530ade23169d3584c4d61dafe21d1e424f8dc7c946b152e9bd",
+    "tests/test_experiment_tables.py": "5dfd0478b86a35d92c8994a2d1e34924a610ac2e4499c0bfdd57e126d180bbda",
+    "tests/test_goal_corridor.py": "60981d8177180ceae7ea0a69bce262477ade4e204562a3246f64052eb5ff5dad",
+    "tests/test_interactive_pedestrians.py": "909d80fdaae4bec49c94913e64998ea83da9421d66955c3cee668df003a3af35",
+    "tests/test_interactive_scenarios.py": "3c7f48204765fb7ade371e8df51b4112a12d392e8e1284acd454c74e8add1954",
+    "tests/test_lidar_perception.py": "c9baabd7023cefec75b1325af3f37f55c39658167ebc26554642cd2dc50591ce",
+    "tests/test_margin_recovery.py": "4341075c417007f6e470a6297124aada42a72e36d973421fd0810839d0db365b",
+    "tests/test_multipedestrians.py": "69b8dd165dd262f0f687ca15ae5f82378778dad070095f845201ba95ca618975",
+    "tests/test_near_field.py": "864e4a1cf6ca6c082fcd969c0c7418e8464d7648a760dd5d0ca2e1d5e4b56c29",
+    "tests/test_operational.py": "661e26b3ede396498526359099df0895dc5c9ce989badd4d8a5940a3d50411cc",
+    "tests/test_pedestrian_repair.py": "f401776b44f614f219a08db0e1f82f7de2d3f5998d14a77b6c662b15728b8441",
+    "tests/test_primitive_cruise.py": "5315659fecd931b5972a295abc67a18f6cf6a5a08072a5d42d358d983489fb0b",
+    "tests/test_realistic_pedestrians.py": "bf0ac5618ebe1b23ab8a0e765fb4ffce0d145083e75453fafe2023021e79a71c",
+    "tests/test_realistic_terminal_goals.py": "11df258f2fadbeaf68f9c2ac473633fced5a37707e397dcdd685af8e70932258",
+    "tests/test_recovery_guidance.py": "8521cd8f54babd9a1bd752d3229e9398832395853fd6d5e0c06341081701bcc8",
+    "tests/test_recovery_guidance_v2.py": "6d1d45c5894a595879674e62208b492dccb77d36f004ba4382e85103d7790583",
+    "tests/test_recovery_planning.py": "8d3313695f7157a94f6d0eb092eab8f8938000e0a20671c1ea2f05373ebb479d",
+    "tests/test_recovery_reserve.py": "185c60f4268cd836afa4182c1cba184de59c16de50a6e33519e0a773d757a9fb",
+    "tests/test_recovery_v3.py": "3c39ff10d3355b459920fcd1eecc686040ceccd8ec0f3b34b9655b1a42784e28",
+    "tests/test_rover_behavior.py": "9b4834a4d35a1006a7891ee5f1dafd5838bb67f42d897a703dc86f3a314820d1",
+    "tests/test_scan_decomposition.py": "f7ed75bc8b7bf07fb9fb4a7a61e423a172536dd43ddc2cb2b3e6dae10e7b5bb5",
+    "tests/test_sophia.py": "1707dd4cd04145e0402126808005875d51a1890447c34c3ec9ff7ebe685e1f74",
+    "tests/test_sophia_analysis.py": "3f76068de8b9ce85d52705077573481792678eba5cd4ea8129c4ffa7e6520ec2",
+    "tests/test_webots_cache.py": "a8e0a3801ee4ace764271e87942e1029168147734608b1792feec8fa2c446d4e",
+    "tests/test_webots_export.py": "ed62bd99a79391af822e757a2712f39dc569b3d20ba0b75c0e1c5b7f6518c790",
+    "tests/test_webots_integration.py": "6b7a83cefd50b9cd5ccbef0d797112786f96f42dcee7dbc966288d17f047c97e"
+  },
+  "cases": [
+    {
+      "seed": 43100,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.104633556949391,
+      "actor_speed_m_s": 0.482869432182789,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43100,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.104633556949391,
+      "actor_speed_m_s": 0.482869432182789,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43100,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.104633556949391,
+      "actor_speed_m_s": 0.482869432182789,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43100,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.104633556949391,
+      "actor_speed_m_s": 0.482869432182789,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43101,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 8.942893377962617,
+      "actor_speed_m_s": 0.5310765425083057,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43101,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 8.942893377962617,
+      "actor_speed_m_s": 0.5310765425083057,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43101,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 8.942893377962617,
+      "actor_speed_m_s": 0.5310765425083057,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43101,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 8.942893377962617,
+      "actor_speed_m_s": 0.5310765425083057,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43102,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.02984372299383,
+      "actor_speed_m_s": 0.5017184948230224,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43102,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.02984372299383,
+      "actor_speed_m_s": 0.5017184948230224,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43102,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.02984372299383,
+      "actor_speed_m_s": 0.5017184948230224,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43102,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.02984372299383,
+      "actor_speed_m_s": 0.5017184948230224,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43103,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.10539032465936,
+      "actor_speed_m_s": 0.4790550262465797,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43103,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.10539032465936,
+      "actor_speed_m_s": 0.4790550262465797,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43103,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.10539032465936,
+      "actor_speed_m_s": 0.4790550262465797,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43103,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.10539032465936,
+      "actor_speed_m_s": 0.4790550262465797,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43104,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.054304806919635,
+      "actor_speed_m_s": 0.5232819182116308,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43104,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.054304806919635,
+      "actor_speed_m_s": 0.5232819182116308,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43104,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.054304806919635,
+      "actor_speed_m_s": 0.5232819182116308,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43104,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.054304806919635,
+      "actor_speed_m_s": 0.5232819182116308,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43105,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.119076327504702,
+      "actor_speed_m_s": 0.4831277661375316,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43105,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.119076327504702,
+      "actor_speed_m_s": 0.4831277661375316,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43105,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.119076327504702,
+      "actor_speed_m_s": 0.4831277661375316,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43105,
+      "exposure_tier": "longer_nominal_lead",
+      "center_time_s": 9.119076327504702,
+      "actor_speed_m_s": 0.4831277661375316,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43200,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.082214909828814,
+      "actor_speed_m_s": 0.7088313824054298,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43200,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.082214909828814,
+      "actor_speed_m_s": 0.7088313824054298,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43200,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.082214909828814,
+      "actor_speed_m_s": 0.7088313824054298,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43200,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.082214909828814,
+      "actor_speed_m_s": 0.7088313824054298,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43201,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.034816852417917,
+      "actor_speed_m_s": 0.6706366144235785,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43201,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.034816852417917,
+      "actor_speed_m_s": 0.6706366144235785,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43201,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.034816852417917,
+      "actor_speed_m_s": 0.6706366144235785,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43201,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.034816852417917,
+      "actor_speed_m_s": 0.6706366144235785,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43202,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.064699335702173,
+      "actor_speed_m_s": 0.6977097046328586,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43202,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.064699335702173,
+      "actor_speed_m_s": 0.6977097046328586,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43202,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.064699335702173,
+      "actor_speed_m_s": 0.6977097046328586,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43202,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.064699335702173,
+      "actor_speed_m_s": 0.6977097046328586,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43203,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.076854902913862,
+      "actor_speed_m_s": 0.6901199534864855,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43203,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.076854902913862,
+      "actor_speed_m_s": 0.6901199534864855,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43203,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.076854902913862,
+      "actor_speed_m_s": 0.6901199534864855,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43203,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.076854902913862,
+      "actor_speed_m_s": 0.6901199534864855,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43204,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 8.95608664583142,
+      "actor_speed_m_s": 0.6712301731887803,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43204,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 8.95608664583142,
+      "actor_speed_m_s": 0.6712301731887803,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43204,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 8.95608664583142,
+      "actor_speed_m_s": 0.6712301731887803,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43204,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 8.95608664583142,
+      "actor_speed_m_s": 0.6712301731887803,
+      "visibility": "occluded",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43205,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.087582262179545,
+      "actor_speed_m_s": 0.7263512002810067,
+      "visibility": "open",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43205,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.087582262179545,
+      "actor_speed_m_s": 0.7263512002810067,
+      "visibility": "occluded",
+      "planner": "reactive"
+    },
+    {
+      "seed": 43205,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.087582262179545,
+      "actor_speed_m_s": 0.7263512002810067,
+      "visibility": "open",
+      "planner": "predictive"
+    },
+    {
+      "seed": 43205,
+      "exposure_tier": "shorter_nominal_lead",
+      "center_time_s": 9.087582262179545,
+      "actor_speed_m_s": 0.7263512002810067,
+      "visibility": "occluded",
+      "planner": "predictive"
+    }
+  ],
+  "technical_gate": "Launcher exits 0, summary exists, zero invalid_lidar_frames. One retry per failing condition.",
+  "conditions": {
+    "open_visual_height_m": 0.3,
+    "occluded_visual_height_m": 1.2,
+    "common_collision_height_m": 0.3,
+    "lidar_height_m": 0.75
+  }
+}
