@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A paired Webots study of when lidar-based pedestrian prediction improves navigation near occluded crossings.">
   <title>When does prediction help? | Webots pedestrian navigation study</title>
-  <link rel="stylesheet" href="assets/site.css?v=4">
-  <script defer src="assets/study-data.js?v=4"></script>
-  <script defer src="assets/replay.js?v=4"></script>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <script defer src="assets/study-data.js?v=5"></script>
+  <script defer src="assets/replay.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#replay">Skip to replay</a>
@@ -100,6 +100,17 @@
           <h3 id="yielding-title">Adaptive passing</h3>
           <p id="yielding-result"></p>
           <a id="open-yielding" href="#replay">Replay the passing comparison</a>
+        </div>
+        <div id="behavior-evidence" hidden>
+          <h3>How pedestrian behavior changes the result</h3>
+          <div class="table-wrap">
+            <table class="results-table wide">
+              <caption class="sr-only">Outcomes by pedestrian behavior</caption>
+              <thead><tr><th scope="col">Pedestrian behavior</th><th scope="col">Pairs</th><th scope="col">Rover–pedestrian overlaps<br>baseline / adaptive</th><th scope="col">Goals<br>baseline / adaptive</th><th scope="col">Median clearance change</th><th scope="col">Runs with pedestrian–pedestrian overlap</th></tr></thead>
+              <tbody id="behavior-rows"></tbody>
+            </table>
+          </div>
+          <a id="open-behavior" href="#replay">Replay the behavior tests</a>
         </div>
         <div id="hunav-evidence" hidden>
           <h3>Reactive pedestrians in HuNavSim</h3>

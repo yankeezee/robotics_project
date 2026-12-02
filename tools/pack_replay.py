@@ -244,6 +244,52 @@ def yielding_cohort(results, baselines, comparison):
     }
 
 
+BEHAVIOR_LABELS = {
+    "independent": "Independent walkers",
+    "hesitation": "Pause near rover",
+    "lane-change": "Lane change",
+    "approach": "Approach rover",
+}
+
+
+def behavior_cohort(root, ungrouped):
+    runs = []
+    for batch, suffix, prefix in ((root, "", ""), (ungrouped, " (independent)", "ind-")):
+        if batch is None:
+            continue
+        for profile, label in BEHAVIOR_LABELS.items():
+            if prefix and profile == "independent":
+                continue
+            folder = batch / profile
+            eligible = read_hunav(folder)
+            if len(eligible) != 12:
+                raise ValueError(f"{folder}: expected all twelve recorded trials")
+            for item in eligible:
+                adaptive = read(folder / item["id"] / "meta.json")["adaptive"]
+                run = replay_frames(folder, item)
+                runs.append(dict(run, id=prefix + run["id"], family=label + suffix,
+                                 intervention=adaptive, route=[] if adaptive else run["route"]))
+    return {
+        "id": "behavior",
+        "label": "Pedestrian behavior tests",
+        "comparison": ["Baseline", "Adaptive passing"],
+        "runs": runs,
+        "trial_count": len(runs),
+        "default_block": "3",
+        "description": "Behavior tests cover paired cases and two visibility settings. Both controllers use prediction and the original 35 s limit.",
+    }
+
+
+def behavior_summary(grouped, ungrouped):
+    files = ((grouped, ""), (ungrouped, " (independent)"))
+    profiles = [
+        dict(row, label=BEHAVIOR_LABELS[row["profile"]] + suffix)
+        for path, suffix in files if path
+        for row in read(path)["profiles"]
+    ]
+    return {"profiles": profiles} if profiles else None
+
+
 def newest_assets(site):
     photo_details = {
         "docker-desktop.jpg": ("Docker Desktop", "Docker Desktop shows the Linux images used for the HuNavSim and Webots runs."),
@@ -337,6 +383,10 @@ def main():
     parser.add_argument("--passing-trials", action="append", type=Path, default=[],
                         help="Directory holding the recorded adaptive-passing trials.")
     parser.add_argument("--passing-summary", type=Path, help="Audited outcomes for adaptive passing.")
+    parser.add_argument("--behavior-stress", type=Path, help="Root of the four behavior trial series.")
+    parser.add_argument("--behavior-summary", type=Path, help="Audited results by pedestrian behavior.")
+    parser.add_argument("--behavior-ungrouped", type=Path, help="Independent-actor repeats of three behaviors.")
+    parser.add_argument("--behavior-ungrouped-summary", type=Path, help="Audited independent-actor results.")
     parser.add_argument("--analysis", type=Path, help="Frozen pair-level summary of eligible HuNavSim trials.")
     parser.add_argument("--output", type=Path, default=SITE / "assets" / "study-data.js")
     args = parser.parse_args()
@@ -412,6 +462,8 @@ def main():
                     "passing", "Adaptive passing",
                     "The rover selects a side using the map and current LiDAR tracks. Both modes use prediction and the original 35 s deadline. Case 03 was used for development.",
                 )))
+    if args.behavior_stress:
+        cohorts.insert(2 if args.passing_trials else 1, behavior_cohort(args.behavior_stress, args.behavior_ungrouped))
     for cohort in cohorts:
         if not cohort.get("preview") and cohort["trial_count"] != len(cohort["runs"]):
             raise ValueError(f"{cohort['label']}: replay catalog does not cover every eligible trial")
@@ -421,6 +473,7 @@ def main():
         "analysis": analysis,
         "yielding": read(args.yield_summary) if args.yield_summary else None,
         "passing": read(args.passing_summary) if args.passing_summary else None,
+        "behavior": behavior_summary(args.behavior_summary, args.behavior_ungrouped_summary),
         "assets": newest_assets(site),
     }
     encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))

@@ -54,7 +54,7 @@
     if (!replayRequests.has(replay)) {
       const request = new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = `${replay}?v=4`;
+        script.src = `${replay}?v=5`;
         script.onload = () => {
           script.remove();
           const frames = window.STUDY_REPLAYS[id];
@@ -360,6 +360,20 @@
 
   function evidence() {
     $("#legacy-rows").replaceChildren(...data.legacy_rows.map(r => row([r.label, gain(r.mean_gain_m), r.pairs])));
+    if (data.behavior) {
+      $("#behavior-evidence").hidden = false;
+      $("#behavior-rows").replaceChildren(...data.behavior.profiles.map(r => row([
+        r.label, r.pairs,
+        `${r.baseline_outcomes.pedestrian_collision || 0} / ${r.adaptive_outcomes.pedestrian_collision || 0}`,
+        `${r.baseline_outcomes.success || 0} / ${r.adaptive_outcomes.success || 0}`,
+        gain(r.median_clearance_delta_m),
+        r.runs_with_pedestrian_pair_overlap,
+      ])));
+      $("#open-behavior").addEventListener("click", () => {
+        controls.cohort.value = "behavior";
+        configure("cohort");
+      });
+    }
     if (data.passing) {
       const result = data.passing;
       const [clearanceLow, clearanceHigh] = result.adaptive_clearance_range_m;
