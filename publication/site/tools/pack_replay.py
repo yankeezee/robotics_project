@@ -8,6 +8,7 @@ import json
 import re
 import statistics
 from pathlib import Path
+from itertools import groupby
 
 
 SITE = Path(__file__).resolve().parents[1]
@@ -30,7 +31,7 @@ def point(value):
 
 
 def legacy_runs(html):
-    """Extract the prespecified central block from the archived all-case replay."""
+    """Extract the fixed-speed blocks from the archived all-case replay."""
     data = re.search(
         r'<script id="replay-data" type="application/json">(.*?)</script>',
         html.read_text(encoding="utf-8"),
@@ -42,13 +43,16 @@ def legacy_runs(html):
         s for s in json.loads(data.group(1))
         if s["delayed"] and any(b["id"] == "44103" for b in s["blocks"])
     )
-    block = next(b for b in series["blocks"] if b["id"] == "44103")
+    return [trial for block in series["blocks"] for trial in legacy_block(block)]
+
+
+def legacy_block(block):
     trials = []
     for arm, run in block["conditions"].items():
         replay = json.loads(gzip.decompress(base64.b64decode(run["blob"])))
         scene = run["scene"]
         frames = []
-        for index, row in enumerate(replay["frames"]):
+        for row in replay["frames"]:
             time, robot, _, people, tracks, gap, speed, yaw_rate, waypoint, _, valid, _, _ = row
             frames.append({
                 "t": time,
@@ -63,11 +67,11 @@ def legacy_runs(html):
                 "waypoint": point(waypoint),
             })
         trials.append({
-            "id": f"44103-{arm}",
+            "id": f"{block['id']}-{arm}",
             "family": "Scripted crossing",
             "visibility": run["treatment"],
             "visibility_label": LEGACY_CONDITIONS[run["treatment"]],
-            "block": "44103",
+            "block": block["id"],
             "forecast": run["planner"] == "predictive",
             "slowing": False,
             "obstacles": [[o["x"], o["y"], o["radius"], run["height"]] for o in scene["obstacles"]],
@@ -177,22 +181,39 @@ def read_hunav(study):
     return runs
 
 
-def select_hunav(folder, all_runs, block="3"):
+def replay_frames(folder, run):
     keep = ("t", "robot", "pedestrians", "tracks", "velocities", "scan_valid",
             "pedestrian_returns", "gap", "waypoint", "cap_active", "command", "speed")
-    selected = []
-    for family in sorted({run["family"] for run in all_runs}, key=lambda name: (name != "Side opening", name)):
-        runs = [r for r in all_runs if r["family"] == family]
-        for run in runs:
-            if run["block"] != block:
-                continue
-            with (folder / run["id"] / "trace.jsonl").open(encoding="utf-8-sig") as stream:
-                frames = [{k: row[k] for k in keep if k in row}
-                          for row in (json.loads(line) for line in stream if line.strip())]
-            if len(frames) < 2:
-                raise ValueError(f"{run['id']}: replay needs at least two recorded frames")
-            selected.append(dict(run, frames=frames))
-    return selected
+    with (folder / run["id"] / "trace.jsonl").open(encoding="utf-8-sig") as stream:
+        frames = [{k: row[k] for k in keep if k in row}
+                  for row in (json.loads(line) for line in stream if line.strip())]
+    if len(frames) != run["frames_logged"] or len(frames) < 2:
+        raise ValueError(f"{run['id']}: trace length does not match the recorded run")
+    return dict(run, frames=frames)
+
+
+def write_replay_pairs(cohort, site):
+    """Keep the catalog small and make each matched pair loadable over file://."""
+    def pair_key(run):
+        return (run["family"] != "Side opening", run["family"], int(run["block"]),
+                run["visibility"], run["slowing"])
+
+    directory = site / "assets" / "replays"
+    directory.mkdir(parents=True, exist_ok=True)
+    for _, pair in groupby(sorted(cohort["runs"], key=pair_key), key=pair_key):
+        reactive, predictive = sorted(pair, key=lambda run: run["forecast"])
+        if reactive["forecast"] or not predictive["forecast"]:
+            raise ValueError(f"{reactive['id']}: expected one reactive and one predictive arm")
+        key = reactive["id"]
+        if not re.fullmatch(r"[a-z0-9_-]+", key):
+            raise ValueError(f"Unexpected replay ID {key}")
+        file = directory / f"{key}.js"
+        frames = {run["id"]: run.pop("frames") for run in (reactive, predictive)}
+        payload = json.dumps(frames, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        file.write_text(f"window.STUDY_REPLAYS[{json.dumps(key)}] = {payload};\n",
+                        encoding="utf-8", newline="\n")
+        for run in (reactive, predictive):
+            run["replay"] = file.relative_to(site).as_posix()
 
 
 def newest_assets(site):
@@ -301,6 +322,7 @@ def main():
         "label": "Fixed-speed timing",
         "runs": legacy_runs(args.legacy_replay),
         "trial_count": legacy["valid_trials"],
+        "default_block": "44103",
         "description": "Scripted pedestrian at 0.70 m/s. In the delayed arms, a controlled mask held back pedestrian returns before the tracker.",
     }]
     rows = []
@@ -329,7 +351,8 @@ def main():
         all_runs = [run for _, runs in per_root for run in runs]
         if all_runs:
             example_block = args.preview_block or "3"
-            chosen = [run for root, runs in per_root for run in select_hunav(root, runs, example_block)]
+            chosen = [replay_frames(root, run) for root, runs in per_root for run in runs
+                      if args.preview_block is None or run["block"] == example_block]
             if not chosen:
                 raise ValueError(f"No complete HuNavSim replay for example block {example_block}")
             cohorts.insert(0, {
@@ -337,6 +360,7 @@ def main():
                 "label": "Reactive HuNavSim pedestrians",
                 "runs": chosen,
                 "trial_count": len(all_runs),
+                "default_block": example_block,
                 "description": "Pedestrians follow HuNavSim responses. The robot uses its simulated 2D lidar, and obstacle height changes visibility.",
                 "preview": args.preview_block is not None,
             })
@@ -344,6 +368,10 @@ def main():
             audit = contact_audit(args.oncoming_audit, all_runs)
             analysis = matched_analysis(args.analysis, all_runs)
             results_csv(site, all_runs)
+    for cohort in cohorts:
+        if not cohort.get("preview") and cohort["trial_count"] != len(cohort["runs"]):
+            raise ValueError(f"{cohort['label']}: replay catalog does not cover every eligible trial")
+        write_replay_pairs(cohort, site)
     payload = {
         "cohorts": cohorts, "legacy_rows": rows, "hunav_rows": hunav_rows, "oncoming_audit": audit,
         "analysis": analysis,

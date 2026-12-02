@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A paired Webots study of when lidar-based pedestrian prediction improves navigation near occluded crossings.">
   <title>When does prediction help? | Webots pedestrian navigation study</title>
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/study-data.js"></script>
-  <script defer src="assets/replay.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script defer src="assets/study-data.js?v=2"></script>
+  <script defer src="assets/replay.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#replay">Skip to replay</a>
@@ -43,16 +43,18 @@
           <p class="label">Recorded trajectories</p>
           <h2>Replay a matched pair</h2>
         </div>
-        <p>Move through the same simulation time in both runs. The two panels share a scale and start from the same assigned case.</p>
+        <p>Choose a case to explore different starting conditions. The two planners share the same case, visibility setting, approach speed policy, and playback clock.</p>
       </div>
       <div class="replay">
         <div class="filters">
           <label>Study cohort <select id="cohort"></select></label>
           <label>Scene <select id="family"></select></label>
+          <label>Case <select id="block"></select></label>
           <label>Visibility <select id="visibility"></select></label>
           <label id="slowing-wrap">Approach speed policy <select id="slowing"></select></label>
         </div>
         <p class="replay-note" id="cohort-note"></p>
+        <p class="replay-note" id="replay-status" role="status" hidden></p>
         <div class="runs" id="runs">
           <article class="run" data-mode="reactive">
             <header><h3>Reactive</h3><span data-outcome></span></header>

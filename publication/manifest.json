@@ -197,18 +197,458 @@
     },
     {
       "path": "site/assets/replay.js",
-      "bytes": 18007,
-      "sha256": "3804a62f9f3adda4eac099be78d17aca112647ce5a59c9a107875d3b923dd9af"
+      "bytes": 20050,
+      "sha256": "e438c4e9be4cf35cbad3a3b71c0b65f27d2ddaa37b2267059a5d4d3c64b5ca27"
+    },
+    {
+      "path": "site/assets/replays/44100-late-reactive.js",
+      "bytes": 53275,
+      "sha256": "2813fb0511563e986effe2e0a91db5b54126bdeb0dd8742dc585096b4e194d8c"
+    },
+    {
+      "path": "site/assets/replays/44100-mid-reactive.js",
+      "bytes": 271577,
+      "sha256": "0aa296d899b819958b50936bcc368829e35225aa908af8425e50b55020e83d08"
+    },
+    {
+      "path": "site/assets/replays/44100-natural-reactive.js",
+      "bytes": 266030,
+      "sha256": "d79ff63d9864e4ae245d209e5bb850e0a08cc18c7ba4fe78578cf13778dd5f62"
+    },
+    {
+      "path": "site/assets/replays/44101-late-reactive.js",
+      "bytes": 53257,
+      "sha256": "6769358fae6a9a1dd8e00dc71603551ffe1dceb702c7f10eaa7978ea39e268ab"
+    },
+    {
+      "path": "site/assets/replays/44101-mid-reactive.js",
+      "bytes": 263089,
+      "sha256": "a102c1cd5e4fcd2f6779c074a1671fc471130b83e349a5413d637234898d3aef"
+    },
+    {
+      "path": "site/assets/replays/44101-natural-reactive.js",
+      "bytes": 256553,
+      "sha256": "8a7ebc06560e4af567c88421d9c3caa2fc8859306be14b633f7b5063bbbf26c0"
+    },
+    {
+      "path": "site/assets/replays/44102-late-reactive.js",
+      "bytes": 52893,
+      "sha256": "de1fe5287b2f58447645c87b3dd9e0b67d2b2380c5de0267d06f24b4524fa133"
+    },
+    {
+      "path": "site/assets/replays/44102-mid-reactive.js",
+      "bytes": 263521,
+      "sha256": "46c0c58a1e4742d811fde384332f16ab66df2e8d0d946590ac88a046e3a01a80"
+    },
+    {
+      "path": "site/assets/replays/44102-natural-reactive.js",
+      "bytes": 263598,
+      "sha256": "4c912ce5948c67217eaf91714d509f44c9f22bc0209097e6674e64b215e42873"
+    },
+    {
+      "path": "site/assets/replays/44103-late-reactive.js",
+      "bytes": 52151,
+      "sha256": "72b832761b21455db6fb11b035ad3a3d1dc7798a07d8a5c50d4d7878b33e94a1"
+    },
+    {
+      "path": "site/assets/replays/44103-mid-reactive.js",
+      "bytes": 263617,
+      "sha256": "1254c4e358bb36236eb861b9935db7d195942839463be6bf03402aa36be2cd84"
+    },
+    {
+      "path": "site/assets/replays/44103-natural-reactive.js",
+      "bytes": 263366,
+      "sha256": "b1629db37ceaf8eacb41dc1d980f130c51d1c7154e3be7df955e3205202591d3"
+    },
+    {
+      "path": "site/assets/replays/44104-late-reactive.js",
+      "bytes": 52523,
+      "sha256": "ec07ba1a1c8288774c8f39694eee94cbcb3516fd0568adc5066757e8c30532a2"
+    },
+    {
+      "path": "site/assets/replays/44104-mid-reactive.js",
+      "bytes": 265663,
+      "sha256": "bf69cc757e9717c3ea21859128cb7d19cabacdf2cf5e57ce7979ab4c630afe00"
+    },
+    {
+      "path": "site/assets/replays/44104-natural-reactive.js",
+      "bytes": 265795,
+      "sha256": "bc3b74fff38b372f513d51a68b5f299abbd9b36b2d9ca62c21618172f46a8cf2"
+    },
+    {
+      "path": "site/assets/replays/44105-late-reactive.js",
+      "bytes": 52425,
+      "sha256": "b06c3a4dd72fd40e9d398e59d64b88f748786e85b507efd305ee58a61f00f28b"
+    },
+    {
+      "path": "site/assets/replays/44105-mid-reactive.js",
+      "bytes": 270207,
+      "sha256": "7789ca978d320fe14cd5964231eff7a49d7970e766dbf4e187103f10e6eacfb3"
+    },
+    {
+      "path": "site/assets/replays/44105-natural-reactive.js",
+      "bytes": 267942,
+      "sha256": "db5271335a53aa1d8025a4d3b6c30387fedf26435e861d0e3431d6836a6bda95"
+    },
+    {
+      "path": "site/assets/replays/44106-late-reactive.js",
+      "bytes": 52514,
+      "sha256": "8cc986ab790974af92624ac164175d084c5f3da73305cd478058016fa9fa4a22"
+    },
+    {
+      "path": "site/assets/replays/44106-mid-reactive.js",
+      "bytes": 259903,
+      "sha256": "30a7743a8a411c710d2868846277715c3a29fce73289761b632aa4ce28991238"
+    },
+    {
+      "path": "site/assets/replays/44106-natural-reactive.js",
+      "bytes": 259116,
+      "sha256": "e101fb647d9165b544d73e356dc4bb7955c7cd4ba10b23ff58e841eeb8bddc4c"
+    },
+    {
+      "path": "site/assets/replays/44107-late-reactive.js",
+      "bytes": 52159,
+      "sha256": "9ab09313f1db7b2b7c2f6a6d6770929953a0a312e4e14ea25b0ebb50b2775c2f"
+    },
+    {
+      "path": "site/assets/replays/44107-mid-reactive.js",
+      "bytes": 266745,
+      "sha256": "b0472620c0ece74a539dab7205b4f6837c5fef1a9c2323d328ebead50d9091f1"
+    },
+    {
+      "path": "site/assets/replays/44107-natural-reactive.js",
+      "bytes": 266775,
+      "sha256": "b8356b26ee9d8ca76e62c94be9560b262f01714332a84aee7c5c5d97b912db1a"
+    },
+    {
+      "path": "site/assets/replays/crossing-00-early-f0s0.js",
+      "bytes": 386880,
+      "sha256": "c25e7d64351d8d94b4244ba534368a9e0210a7154f015e00c16437bf7e92313c"
+    },
+    {
+      "path": "site/assets/replays/crossing-00-early-f0s1.js",
+      "bytes": 479050,
+      "sha256": "56ce7d00396d15e0edf3ef447ab67433d5f66bf6c9d4d0d56f32e9acd54f583b"
+    },
+    {
+      "path": "site/assets/replays/crossing-00-late-f0s0.js",
+      "bytes": 393129,
+      "sha256": "1d5c1c8d8a0b6f92305768ec392df1baaebc6847366254d39883fa5138387440"
+    },
+    {
+      "path": "site/assets/replays/crossing-00-late-f0s1.js",
+      "bytes": 460097,
+      "sha256": "3f890bbba5e0c8e3cc728c09c494b059fcffb49d907f2d5b5c64bf14f5e42f21"
+    },
+    {
+      "path": "site/assets/replays/crossing-01-early-f0s0.js",
+      "bytes": 384525,
+      "sha256": "7f97181aeea3044064c77e50fb9f736b5cf91f015e7820fc524c218b1cf38e4a"
+    },
+    {
+      "path": "site/assets/replays/crossing-01-early-f0s1.js",
+      "bytes": 476368,
+      "sha256": "67310f0bd1ea7837f0f133e1f40d7da299a3848ba6870619e6b24b5ef5e4cda4"
+    },
+    {
+      "path": "site/assets/replays/crossing-01-late-f0s0.js",
+      "bytes": 383509,
+      "sha256": "6b3df69d176619b59cc6d7611e152796739d1b56c7b0ad5ab827f1c29b79214a"
+    },
+    {
+      "path": "site/assets/replays/crossing-01-late-f0s1.js",
+      "bytes": 439833,
+      "sha256": "c26b90f0f1dd32015bead1ed7a9394f2a7480cf9ab9831f81d0c42a92149ed01"
+    },
+    {
+      "path": "site/assets/replays/crossing-02-early-f0s0.js",
+      "bytes": 379350,
+      "sha256": "f8e38584f5093a700226705eec04082158c18ddb285ce1909d1816812250d82f"
+    },
+    {
+      "path": "site/assets/replays/crossing-02-early-f0s1.js",
+      "bytes": 452423,
+      "sha256": "481264eef8b8d73a9c702d1594d3cb262c18b5671123f4cc69ad37276c7ddf6c"
+    },
+    {
+      "path": "site/assets/replays/crossing-02-late-f0s0.js",
+      "bytes": 370406,
+      "sha256": "ab829d53ce6facd2401121f527d4382599cb6df7b94e18bd3a48f3beb6824249"
+    },
+    {
+      "path": "site/assets/replays/crossing-02-late-f0s1.js",
+      "bytes": 469245,
+      "sha256": "907ddadd0495d493dd39c91be2138eeba1721a32e097d872af6245898205f653"
+    },
+    {
+      "path": "site/assets/replays/crossing-03-early-f0s0.js",
+      "bytes": 390078,
+      "sha256": "e418c6fbab767f52c0ba4baeea591c9b9a2f3ead441b3301f5d56213a1a60c5d"
+    },
+    {
+      "path": "site/assets/replays/crossing-03-early-f0s1.js",
+      "bytes": 486054,
+      "sha256": "275afab60e4104ab561f9bdd14c2acdaa580b2bb50080b8052b612500fa2dc44"
+    },
+    {
+      "path": "site/assets/replays/crossing-03-late-f0s0.js",
+      "bytes": 378442,
+      "sha256": "0bedf3a6dc11d1fc79be9073cfce04927bcc8c77c1f103555f4cb0c1f6205a3c"
+    },
+    {
+      "path": "site/assets/replays/crossing-03-late-f0s1.js",
+      "bytes": 459825,
+      "sha256": "96adc399f491b3e7db2df7602f386bc0b07b0a29f47493d82e1adebebef21070"
+    },
+    {
+      "path": "site/assets/replays/crossing-04-early-f0s0.js",
+      "bytes": 388501,
+      "sha256": "b49e7d98d0b4fb39ae7870bc8cb355bc790be198c6fcd95ccc58aa87d79b20c0"
+    },
+    {
+      "path": "site/assets/replays/crossing-04-early-f0s1.js",
+      "bytes": 489724,
+      "sha256": "fc27fd4111f7ee4d51f99e669e074f8908d8a91289b83b95c92599123c5600a0"
+    },
+    {
+      "path": "site/assets/replays/crossing-04-late-f0s0.js",
+      "bytes": 353405,
+      "sha256": "224b5cab7cb4f0404c8247c61a97b7fe91cee40365a165e4ea7c3794837677a3"
+    },
+    {
+      "path": "site/assets/replays/crossing-04-late-f0s1.js",
+      "bytes": 460187,
+      "sha256": "2b7d3ef376342b875eb8be74fe2e73cd6c3a4f7de482e4d0f0d76c73ee10e951"
+    },
+    {
+      "path": "site/assets/replays/crossing-05-early-f0s0.js",
+      "bytes": 376203,
+      "sha256": "9ce4f8e5f66c9944e7fdde895df2c41bd444a645f8b9592a42cf0c23a6ec6b67"
+    },
+    {
+      "path": "site/assets/replays/crossing-05-early-f0s1.js",
+      "bytes": 492968,
+      "sha256": "2551fa532a45b9f8e6454819bec8a185c2e081bc4d05caa8544f925b0eb03310"
+    },
+    {
+      "path": "site/assets/replays/crossing-05-late-f0s0.js",
+      "bytes": 350091,
+      "sha256": "6ca2ab3ff8e6cd70d6e76464a4f033026b90b5351b245d14254dac6d475ca7c6"
+    },
+    {
+      "path": "site/assets/replays/crossing-05-late-f0s1.js",
+      "bytes": 398803,
+      "sha256": "8bf8b0db24a0ad6d798d7f8501398a1b6041aa251cf03a075c15bd90eba65ccd"
+    },
+    {
+      "path": "site/assets/replays/crossing-06-early-f0s0.js",
+      "bytes": 384416,
+      "sha256": "209071b6252b9e8dc8eee579bfeb3d90a15855c3aaabe8171ec8de11165056f3"
+    },
+    {
+      "path": "site/assets/replays/crossing-06-early-f0s1.js",
+      "bytes": 479222,
+      "sha256": "3be517861023fb77e3eac69ce10307568991decebe1bc465500b22046cb5413f"
+    },
+    {
+      "path": "site/assets/replays/crossing-06-late-f0s0.js",
+      "bytes": 351375,
+      "sha256": "9144cf048d18ff8cc9f106a881bfb54ae2a3233282a999c7818bc9a6eeeb3824"
+    },
+    {
+      "path": "site/assets/replays/crossing-06-late-f0s1.js",
+      "bytes": 457550,
+      "sha256": "f20f195dac79183aea831fdd5425ec6be898c69dfb6e4fefc1d1b0dd73ca8bcd"
+    },
+    {
+      "path": "site/assets/replays/crossing-07-early-f0s0.js",
+      "bytes": 376358,
+      "sha256": "5b4fbe9293f846b74084328dec7fa1ac2485a7fd9d15ab83f3bd885535dcd7b0"
+    },
+    {
+      "path": "site/assets/replays/crossing-07-early-f0s1.js",
+      "bytes": 477783,
+      "sha256": "df3b6fb18b8e3b92c4a61ca0fd3311300dedaecf1d74851d187ae632130ab0d3"
+    },
+    {
+      "path": "site/assets/replays/crossing-07-late-f0s0.js",
+      "bytes": 367202,
+      "sha256": "9e38ea20892a2f4bcafb0feec5eb75f6a4614ed93e1bf9bf0ceaf704b602f82b"
+    },
+    {
+      "path": "site/assets/replays/crossing-07-late-f0s1.js",
+      "bytes": 464356,
+      "sha256": "17fba94e3a1385a6f4f453e19a2cb4499b1652e610ae34fb19b9404df14746af"
+    },
+    {
+      "path": "site/assets/replays/oncoming-00-early-f0s0.js",
+      "bytes": 266500,
+      "sha256": "9b614e54167aa7bb5f2bb92241637a061f6eda2d43d0597b34803b50af093d35"
+    },
+    {
+      "path": "site/assets/replays/oncoming-00-early-f0s1.js",
+      "bytes": 299395,
+      "sha256": "010bb2a4713f3a28268c450eeb6021ec17bded81bc5bd3344ac2591765f8577f"
+    },
+    {
+      "path": "site/assets/replays/oncoming-00-late-f0s0.js",
+      "bytes": 229022,
+      "sha256": "98e54a1ec876c31b828080fa31ec67ee1c1d642f2891d92c9f695c30eb78d531"
+    },
+    {
+      "path": "site/assets/replays/oncoming-00-late-f0s1.js",
+      "bytes": 263814,
+      "sha256": "608fde6f4962a9bbd46b6080e56f5b55ad8675193408317f2a47c5c6f653a3f4"
+    },
+    {
+      "path": "site/assets/replays/oncoming-01-early-f0s0.js",
+      "bytes": 267264,
+      "sha256": "9b5c937a2ff0566e6f55cfa85ca3aed58b2580fd7b8f12db66aad0833c018601"
+    },
+    {
+      "path": "site/assets/replays/oncoming-01-early-f0s1.js",
+      "bytes": 298244,
+      "sha256": "7ba4060aa5e431b55393c499c4e22cbe993b95a3f4b7d28d5f79f73415e02853"
+    },
+    {
+      "path": "site/assets/replays/oncoming-01-late-f0s0.js",
+      "bytes": 228998,
+      "sha256": "691313ba232e568e8105d93b69d41187db88763dfcdc46aa6e2c133d0e7a089f"
+    },
+    {
+      "path": "site/assets/replays/oncoming-01-late-f0s1.js",
+      "bytes": 265290,
+      "sha256": "402e1428e8145ad1c8d04498dee5c551a22b504af2c3586860a7688019265c4b"
+    },
+    {
+      "path": "site/assets/replays/oncoming-02-early-f0s0.js",
+      "bytes": 268044,
+      "sha256": "c010ee94c773d96f47d4de0c0515485218852b406cc3a13a8598bb592aab596f"
+    },
+    {
+      "path": "site/assets/replays/oncoming-02-early-f0s1.js",
+      "bytes": 296965,
+      "sha256": "dd33e0eb6dd1b60d2271c37de94c9de07fe86c2e6fc7e0e2acce7add759bd05b"
+    },
+    {
+      "path": "site/assets/replays/oncoming-02-late-f0s0.js",
+      "bytes": 230436,
+      "sha256": "cefbb807c3c641e165bf76014d6f57d35036f573fe1079df02eb2e1a2a3b8168"
+    },
+    {
+      "path": "site/assets/replays/oncoming-02-late-f0s1.js",
+      "bytes": 265395,
+      "sha256": "5cffd02c3c0056202b50e30f137f7b3f89e8ad918c428c8af88eedb8099a6484"
+    },
+    {
+      "path": "site/assets/replays/oncoming-03-early-f0s0.js",
+      "bytes": 267656,
+      "sha256": "ab362c955265b0a7a2346591b35ce0ae7a325d94ddff5ec2769d043e70935046"
+    },
+    {
+      "path": "site/assets/replays/oncoming-03-early-f0s1.js",
+      "bytes": 299031,
+      "sha256": "470e2faf4ed6234681292e770701d79136e5cb0f278eb8d407ff919696e2d4bc"
+    },
+    {
+      "path": "site/assets/replays/oncoming-03-late-f0s0.js",
+      "bytes": 231444,
+      "sha256": "2d4fd5211e7bbf0b39f0e6325797d2bbf286e5ffde884210bd7174ffb09c7570"
+    },
+    {
+      "path": "site/assets/replays/oncoming-03-late-f0s1.js",
+      "bytes": 260201,
+      "sha256": "c334ee6d623b7893ebfcbd73eb76b55dd4eca046830f9fdf84e1a278d208b054"
+    },
+    {
+      "path": "site/assets/replays/oncoming-04-early-f0s0.js",
+      "bytes": 270741,
+      "sha256": "0ecd9da88e21e8be3460c9eacb26489e65c03007a4cef733ff339084aa270c1c"
+    },
+    {
+      "path": "site/assets/replays/oncoming-04-early-f0s1.js",
+      "bytes": 299683,
+      "sha256": "f6ec548bd0a84fcd862efb4911a22fa8ba343b687dc4e7b395b18e9420097f67"
+    },
+    {
+      "path": "site/assets/replays/oncoming-04-late-f0s0.js",
+      "bytes": 233958,
+      "sha256": "f0b371fc603ff9eed39f1b3d2c0c3e10828d2248cc910662556907d3d3735478"
+    },
+    {
+      "path": "site/assets/replays/oncoming-04-late-f0s1.js",
+      "bytes": 261001,
+      "sha256": "e8747201cc8494f81d0a7f37ed205eead15df55bdc155728f4ced4748fbd3b67"
+    },
+    {
+      "path": "site/assets/replays/oncoming-05-early-f0s0.js",
+      "bytes": 269091,
+      "sha256": "1a1d3d6c4c72da55e50918906b542b6f4d1973540b7772c3147e94581e757ffd"
+    },
+    {
+      "path": "site/assets/replays/oncoming-05-early-f0s1.js",
+      "bytes": 306470,
+      "sha256": "2f8db83d2da586b8ab02b01e591fa886618b31e20f072c16671d6115c08625f7"
+    },
+    {
+      "path": "site/assets/replays/oncoming-05-late-f0s0.js",
+      "bytes": 232324,
+      "sha256": "bd53534c734968f22f838ab82b0d7b2c27a23d2c2b6381dd90e4579a1818ecc5"
+    },
+    {
+      "path": "site/assets/replays/oncoming-05-late-f0s1.js",
+      "bytes": 269555,
+      "sha256": "fbfa268e101e3458103cbde31cfb3d500a8a880acb6d00c6a8e0ae9c562c8ba2"
+    },
+    {
+      "path": "site/assets/replays/oncoming-06-early-f0s0.js",
+      "bytes": 272757,
+      "sha256": "784c1f1796a0cfd51fa393d7766021c904085a80af6c7c7602a07e37568dc277"
+    },
+    {
+      "path": "site/assets/replays/oncoming-06-early-f0s1.js",
+      "bytes": 301145,
+      "sha256": "93cebb74231ec67298ec9cb9a368d6e2de0da089f33777cda131f9ae388c1533"
+    },
+    {
+      "path": "site/assets/replays/oncoming-06-late-f0s0.js",
+      "bytes": 235505,
+      "sha256": "46cb9bbe058bfe3d782e13285a4d8e18b072194a3ea3f706b6611a539a3af185"
+    },
+    {
+      "path": "site/assets/replays/oncoming-06-late-f0s1.js",
+      "bytes": 262841,
+      "sha256": "03838ce4af0349d62da109c51f6361aa6d8d4a852eb2801c1079f6ea89def0ca"
+    },
+    {
+      "path": "site/assets/replays/oncoming-07-early-f0s0.js",
+      "bytes": 270625,
+      "sha256": "407663ed3e9816202a3f3532a66b89d1dd5f055a9d7e1dec9324e015f676a4ef"
+    },
+    {
+      "path": "site/assets/replays/oncoming-07-early-f0s1.js",
+      "bytes": 299920,
+      "sha256": "fff8fadcce4a8b09e131cf7acae84817410e36e620918a1e496b8a21228c97ed"
+    },
+    {
+      "path": "site/assets/replays/oncoming-07-late-f0s0.js",
+      "bytes": 234612,
+      "sha256": "c811c7385d549584ee8303e7f898d24db7c6f207b84fcd534353976224d61cb6"
+    },
+    {
+      "path": "site/assets/replays/oncoming-07-late-f0s1.js",
+      "bytes": 261150,
+      "sha256": "3b8928a969f8bf739f96ea0b833b27f6883668e21de05d268ca348551018dd87"
     },
     {
       "path": "site/assets/site.css",
-      "bytes": 9780,
-      "sha256": "f8f85887b52623f3df797d3fc88d0b24fcd5ee2dcc24a9cad2e8387afcc1c5f3"
+      "bytes": 9788,
+      "sha256": "23ffd09ca5ce07102a1c5b52d6120dce0a4b062790c4ecd881bdb638854ad689"
     },
     {
       "path": "site/assets/study-data.js",
-      "bytes": 3374799,
-      "sha256": "00c555141563520cc8daa03b1652a604df09f0559de478babdb2e855cd476580"
+      "bytes": 134325,
+      "sha256": "3e5f878b2306eff008d424a6f3b9a4aa0c25b8dc71ac6dd5c33868ce76c2297e"
     },
     {
       "path": "site/assets/timing-results.png",
@@ -227,8 +667,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 11817,
-      "sha256": "df2ae389d038ec2576f7f2d709a62b5cb6c245f62db9207ec08f2fbe4adf9bed"
+      "bytes": 12001,
+      "sha256": "93c014ade13063da8f42897eafe2b6c887a8be1651f180b670fda42b13b6ffd4"
     },
     {
       "path": "site/photos/camera-scripted-late.jpg",
@@ -292,18 +732,18 @@
     },
     {
       "path": "site/README.md",
-      "bytes": 2968,
-      "sha256": "eafaa62746a6cccb221a7c4340de28d3fc1c517cbe640a05f0209ba6be73c27f"
+      "bytes": 2903,
+      "sha256": "82ab688d5bae184ec588f7610bf8c1a944ff37a225c38aefa78523f8a5f5d0a2"
     },
     {
       "path": "site/tools/pack_replay.py",
-      "bytes": 18647,
-      "sha256": "719b443cf1a26b7bb85cb355c0ea4336734cc6ce8638da6585cb92e2b2e699ae"
+      "bytes": 20075,
+      "sha256": "16afaabd6914eddc05b5cd759ea637d353a88fc4ca238d430883e4e2484d300f"
     },
     {
       "path": "site/tools/render_media.py",
-      "bytes": 16791,
-      "sha256": "cc69e6af42cce18ff439a72e66f2f38a3234b0e0d3ee78caca631b49d73c7663"
+      "bytes": 17168,
+      "sha256": "df2307fed0bc11c7f8e1d69e1254b3dd696181664b43df9680210b9224006d05"
     },
     {
       "path": "site/tools/webots_media/render_poses.py",
