@@ -1,0 +1,19 @@
+{
+  "validation_pairs": 14,
+  "validation_case_blocks": 7,
+  "development_pairs": 2,
+  "baseline_pedestrian_overlaps": 14,
+  "yielding_pedestrian_overlaps": 0,
+  "yielding_goals": 14,
+  "yielding_clearance_range_m": [
+    0.5239034512347926,
+    0.5267834186713058
+  ],
+  "yielding_elapsed_range_s": [
+    38.272,
+    39.552
+  ],
+  "yielding_median_elapsed_s": 38.592,
+  "yielding_within_original_deadline": 0,
+  "yielding_invalid_scans": 0
+}

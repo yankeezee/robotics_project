@@ -157,8 +157,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2127,
-      "sha256": "ff42fc1bd4c426ba83eeb15e16e443d13dbd1f640534f23142b79c4a00f9bc0e"
+      "bytes": 2459,
+      "sha256": "5108a542e6ac98df4683466aaf85c14d0973775035e1d1f33a9e6eac0ed6f492"
     },
     {
       "path": "site/.nojekyll",
@@ -197,8 +197,8 @@
     },
     {
       "path": "site/assets/replay.js",
-      "bytes": 20050,
-      "sha256": "e438c4e9be4cf35cbad3a3b71c0b65f27d2ddaa37b2267059a5d4d3c64b5ca27"
+      "bytes": 21390,
+      "sha256": "f981c409b9bf836ac180ee5c3ea41c86bfe4fc2398392afdb38fcad658d81c64"
     },
     {
       "path": "site/assets/replays/44100-late-reactive.js",
@@ -641,14 +641,94 @@
       "sha256": "3b8928a969f8bf739f96ea0b833b27f6883668e21de05d268ca348551018dd87"
     },
     {
+      "path": "site/assets/replays/yield-base-oncoming-00-early-f1s0.js",
+      "bytes": 497096,
+      "sha256": "a61452e02df024e02fbb3950555e95b113d9f774960166961022aff77a922d2f"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-00-late-f1s0.js",
+      "bytes": 462682,
+      "sha256": "34f80694e1470330433d521d0f1cf37f844e9fb2d921d5209007eaf277e5d266"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-01-early-f1s0.js",
+      "bytes": 499794,
+      "sha256": "1aa099ed770fdadfb9228f67a95c83df0f7136c00f2a4ecd8d79c3f6f873305c"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-01-late-f1s0.js",
+      "bytes": 465096,
+      "sha256": "e7d1d50d87db25355fe9628f0c08760dff16ab3783400745bd2d1186f2d0b5d1"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-02-early-f1s0.js",
+      "bytes": 509438,
+      "sha256": "c13b1b736c16ca122ff36a852ca959f4912512ea37b371b781ab82fb74d4e1ff"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-02-late-f1s0.js",
+      "bytes": 474962,
+      "sha256": "47a8761639ca14c50a343166ca1b11071f748050515f1dfdd93d9b84b20b4212"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-03-early-f1s0.js",
+      "bytes": 501887,
+      "sha256": "5f957ed839be002775332dffe6c4b07a682027d339defa6ae2d53734fb62fcd1"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-03-late-f1s0.js",
+      "bytes": 469117,
+      "sha256": "181f549d4faee9b1325f49423198cde6ed9de9151ad631a811b3f355fba6462d"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-04-early-f1s0.js",
+      "bytes": 502492,
+      "sha256": "04014eef0ca3d1af9dd0dfd65c65b1917c124792a5c8b06fccb9e6a7714361f7"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-04-late-f1s0.js",
+      "bytes": 468095,
+      "sha256": "d88f71717c52986e65dec751c412add9c291fce0e5449985bec42f731e4a76a3"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-05-early-f1s0.js",
+      "bytes": 500338,
+      "sha256": "2984602d74d2b928a326c896f5564b91ab9bf0117735d6ba74f366222a9fecb1"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-05-late-f1s0.js",
+      "bytes": 467081,
+      "sha256": "30ca8e7e2719c117ef43c8741b768e7ca07bbe5a3e077cb66654e6cdc8b7202d"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-06-early-f1s0.js",
+      "bytes": 507073,
+      "sha256": "46ed0915b2bc2036a4d6ffd8c8548a718b27507450fd7361660202fb0a901349"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-06-late-f1s0.js",
+      "bytes": 471065,
+      "sha256": "9b1505057599867f83c1d7e18ac931aad655fc6316a7a2b7f742d508c4a88b79"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-07-early-f1s0.js",
+      "bytes": 505916,
+      "sha256": "94b296349578e00cf1d86bbb9cf68b75f215a1d5453a6c334a7e994e5b3c81a5"
+    },
+    {
+      "path": "site/assets/replays/yield-base-oncoming-07-late-f1s0.js",
+      "bytes": 469892,
+      "sha256": "15ee46e758d21a3c7c40b8022d4f89a39a88e8ae8a91c593115907895da6d95d"
+    },
+    {
       "path": "site/assets/site.css",
       "bytes": 9788,
       "sha256": "23ffd09ca5ce07102a1c5b52d6120dce0a4b062790c4ecd881bdb638854ad689"
     },
     {
       "path": "site/assets/study-data.js",
-      "bytes": 134325,
-      "sha256": "3e5f878b2306eff008d424a6f3b9a4aa0c25b8dc71ac6dd5c33868ce76c2297e"
+      "bytes": 161922,
+      "sha256": "b99077277a665d068c8c32a9c86e45d6f67151441252dc338f57cdedf36638bc"
     },
     {
       "path": "site/assets/timing-results.png",
@@ -667,8 +747,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 12001,
-      "sha256": "93c014ade13063da8f42897eafe2b6c887a8be1651f180b670fda42b13b6ffd4"
+      "bytes": 12232,
+      "sha256": "4644bb099a30be33ef27e5a0494ec90998125b845ca665cb6251427de87d775d"
     },
     {
       "path": "site/photos/camera-scripted-late.jpg",
@@ -732,13 +812,13 @@
     },
     {
       "path": "site/README.md",
-      "bytes": 2903,
-      "sha256": "82ab688d5bae184ec588f7610bf8c1a944ff37a225c38aefa78523f8a5f5d0a2"
+      "bytes": 3271,
+      "sha256": "5d241263d115d21c3a29b3ac80c086466683e35df6dbcfad4ac75b7dd060eb61"
     },
     {
       "path": "site/tools/pack_replay.py",
-      "bytes": 20075,
-      "sha256": "16afaabd6914eddc05b5cd759ea637d353a88fc4ca238d430883e4e2484d300f"
+      "bytes": 21904,
+      "sha256": "97e90896dafd63a09964589bd833f21e76ac655bbba1e2abb15eeb3014155c3e"
     },
     {
       "path": "site/tools/render_media.py",
@@ -1099,6 +1179,41 @@
       "path": "study_reference/verify_hunav_runs.py",
       "bytes": 11357,
       "sha256": "8f9e4f93ddce0e3d490e92e0bdc60dd12dfd6a9f812b1e572593c9860843b7e6"
+    },
+    {
+      "path": "yielding/analyze.py",
+      "bytes": 3732,
+      "sha256": "305ab284a8912faa4d66ee3e780f55f2a9d9d11538e60db35e2ef919368c23de"
+    },
+    {
+      "path": "yielding/prepare.py",
+      "bytes": 3385,
+      "sha256": "7bc61317171bf512a293497e032c25d744e3a9456c0c769f7d8f171f5236bbce"
+    },
+    {
+      "path": "yielding/README.md",
+      "bytes": 3674,
+      "sha256": "8a8aa3262967d178545f98427a4af9349d3ba5d5b2c66a06562013928441cf98"
+    },
+    {
+      "path": "yielding/refuge_yield.py",
+      "bytes": 3507,
+      "sha256": "cfdc2949780c69fb091e63d95174a9f8d55aed3c920a327e01161e5deda0cb9b"
+    },
+    {
+      "path": "yielding/results/pairs.csv",
+      "bytes": 2467,
+      "sha256": "ac6b75b7cb9cd9bd7fb89469bb01d674cd998f644cae1609768a0ae04902d110"
+    },
+    {
+      "path": "yielding/results/summary.json",
+      "bytes": 443,
+      "sha256": "0102df3a15d231984e008b9a28f462b931705942cffeea18fb4ddc8f961fe346"
+    },
+    {
+      "path": "yielding/traces.zip",
+      "bytes": 8777872,
+      "sha256": "9961c75ed970f728662bacf8dc217f94c0a791d671154b7389e0983869de58d4"
     }
   ]
 }

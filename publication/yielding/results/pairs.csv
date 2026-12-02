@@ -1,0 +1,17 @@
+case_id,phase,visibility,baseline_outcome,yielding_outcome,baseline_clearance_m,yielding_clearance_m,yielding_obstacle_clearance_m,yielding_elapsed_s,yielding_scan_frames,yielding_invalid_scans
+oncoming-03-early-f1s0,development,early,pedestrian_collision,success,-0.0013756585855257408,0.5254776997181843,0.17653877192271528,38.656,605,0
+oncoming-03-late-f1s0,development,late,pedestrian_collision,success,-0.0026614411529976567,0.5254776997181843,0.17653877192271528,38.656,605,0
+oncoming-00-early-f1s0,validation,early,pedestrian_collision,success,-0.0005644412174282132,0.5241878814012144,0.17651616932672398,38.272,599,0
+oncoming-00-late-f1s0,validation,late,pedestrian_collision,success,-0.006218869923484471,0.5241878814012144,0.17651616932672398,38.272,599,0
+oncoming-01-late-f1s0,validation,late,pedestrian_collision,success,-0.0014564251111763293,0.5267834186713058,0.1757363565536093,38.528,603,0
+oncoming-01-early-f1s0,validation,early,pedestrian_collision,success,-0.004053692322083358,0.5267834186713058,0.1757363565536093,38.528,603,0
+oncoming-02-early-f1s0,validation,early,pedestrian_collision,success,-0.0016806213113848556,0.5246049873201815,0.17659734878958677,39.552,619,0
+oncoming-02-late-f1s0,validation,late,pedestrian_collision,success,-0.0016806213113848556,0.5246049873201815,0.17659734878958677,39.552,619,0
+oncoming-04-early-f1s0,validation,early,pedestrian_collision,success,-0.0014939988999787546,0.5239034512347926,0.17689345256668754,38.592,604,0
+oncoming-04-late-f1s0,validation,late,pedestrian_collision,success,-0.004696815550829625,0.5239034512347926,0.17689345256668754,38.592,604,0
+oncoming-05-late-f1s0,validation,late,pedestrian_collision,success,-0.003986789909926791,0.5260099225419936,0.176887789816086,38.592,604,0
+oncoming-05-early-f1s0,validation,early,pedestrian_collision,success,-0.001517349664862444,0.5260099225419936,0.176887789816086,38.592,604,0
+oncoming-06-early-f1s0,validation,early,pedestrian_collision,success,-0.005350979996382066,0.5245777540217103,0.17811186520824818,38.72,606,0
+oncoming-06-late-f1s0,validation,late,pedestrian_collision,success,-0.004091973593310427,0.5245777540217103,0.17811186520824818,38.72,606,0
+oncoming-07-early-f1s0,validation,early,pedestrian_collision,success,-0.00265712625439124,0.5250676759191704,0.17786431359244592,38.848,608,0
+oncoming-07-late-f1s0,validation,late,pedestrian_collision,success,-0.0007117771600065326,0.5250676759191704,0.17786431359244592,38.848,608,0

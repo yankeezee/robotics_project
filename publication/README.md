@@ -6,6 +6,8 @@ The main series consists of 128 trials in 16 matched blocks, with two visibility
 
 All 64 oncoming-group runs reached geometric pedestrian-envelope overlap. At overlap the rover had been traveling at no more than 0.01 m/s for at least 2.69 s, and the overlapping pedestrian still had a supported LiDAR track. The tested speed cap and brake response can provide a clearance buffer in a side opening. The group result motivates a separate policy for choosing where to yield when the passage is occupied.
 
+The [refuge-yielding follow-up](yielding/) tests that policy on the same oncoming layout. Geometric overlaps fell from 14/14 to 0/14 in the held-out comparison. All 14 yielding runs reached the goal by the 48 s follow-up deadline and took longer than the original 35 s limit. The site includes matched baseline and refuge replays.
+
 ## Read and present
 
 - [Research article (PDF)](paper/main.pdf) and [LaTeX source](paper/main.tex)
