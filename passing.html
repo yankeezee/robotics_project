@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four matched controllers in a Webots and HuNavSim pedestrian passing experiment.">
+  <title>Passing experiment | Pedestrian navigation</title>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/passing.css">
+  <script defer src="assets/passing/catalog.js"></script>
+  <script defer src="assets/passing.js"></script>
+</head>
+<body>
+  <a class="skip" href="#compare">Skip to comparison</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-name" href="index.html"><span class="logo" aria-hidden="true"></span>Occlusion study</a>
+      <nav aria-label="Page sections"><a href="#compare">Compare</a><a href="#findings">Findings</a><a href="#clips">Clips</a></nav>
+    </div>
+  </header>
+  <main class="wrap passing">
+    <header class="passing-title">
+      <p class="label">Matched Webots and HuNavSim experiments</p>
+      <h1>When should the rover move aside?</h1>
+      <p>Compare when the rover chooses a side and what it checks before continuing toward the goal.</p>
+      <a href="downloads/paper.pdf">Read the paper</a>
+    </header>
+    <section id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Replay four controllers together</h2>
+      <div class="passing-controls">
+        <label>Pedestrian behavior <select id="profile"></select></label>
+        <label>Case <select id="block"></select></label>
+        <label>Screen <select id="visibility"><option value="early">Low</option><option value="late">Tall</option></select></label>
+        <button class="button primary" id="play" type="button">Play</button>
+        <label class="timeline">Simulation time <input id="time" type="range" min="0" max="35.1" step="0.064" value="0">
+          <output id="clock" for="time">0.00 s</output>
+        </label>
+      </div>
+      <p id="replay-status" role="status"></p>
+      <p class="passing-legend"><span>Rover and traveled path</span><span>Pedestrian and traveled path</span><span>Lidar track and forecast</span><span>Route to goal</span></p>
+      <div id="passing-panels" class="passing-grid"></div>
+    </section>
+    <section id="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What changed the outcome?</h2>
+      <div id="passing-findings"></div>
+      <figure><img src="assets/passing/passing-outcomes.png" alt="Outcome and lateral maneuver counts for four policies in the oncoming trials and moving-away controls." loading="lazy">
+        <figcaption>Each policy sees the same settings. The chart counts goals, timeouts, overlaps and initiated side maneuvers separately.</figcaption>
+      </figure>
+      <figure><img src="assets/passing/passing-example.png" alt="Matched paths and clearance histories for whole-path and local departure checks in independent-walker case 0." loading="lazy">
+        <figcaption>Same side maneuver, different release condition. The shaded intervals mark holding and rejoining.</figcaption>
+      </figure>
+      <div class="passing-pair">
+        <figure><img src="assets/passing/passing-decision.png" alt="Decision flow from lidar tracks to continue, brake, yield and rejoin." loading="lazy">
+          <figcaption>The forecast compares robot and pedestrian positions at the same future time. The shared velocity planner still checks motion before execution.</figcaption>
+        </figure>
+        <figure><img src="assets/timing-results.png" alt="Paired forecast clearance gains shrink when the first lidar track is delayed at fixed pedestrian speed." loading="lazy">
+          <figcaption>The scripted crossing changes the time of first tracking at a fixed 0.70 m/s. The interactive passing experiment changes the decision rule after tracking. Together they show two ways to lose time to act.</figcaption>
+        </figure>
+      </div>
+      <p><a href="downloads/passing-trials.csv">Download trial-level CSV</a> · <a href="downloads/passing-summary.json">Download audited JSON</a></p>
+    </section>
+    <section id="clips" aria-labelledby="clips-title">
+      <h2 id="clips-title">Clips and stills for slides</h2>
+      <p>Each clip synchronizes the four policies on recorded coordinates. Simulation time plays at 2.5×.</p>
+      <div id="passing-clips" class="passing-grid"></div>
+      <h3>Native Webots frames</h3>
+      <div class="passing-pair">
+        <figure><img src="photos/passing/independent-00-early-broad-full-final.png" alt="Webots pose render of the rover stopped to the side at the whole-path release deadline." loading="lazy">
+          <figcaption>Whole-path release. The rover remained at the lateral waiting point through the deadline.</figcaption>
+        </figure>
+        <figure><img src="photos/passing/independent-00-early-broad-local-final.png" alt="Webots pose render of the rover after reaching its goal with local release." loading="lazy">
+          <figcaption>Local release. The matched rover reached the goal at 32.32 s.</figcaption>
+        </figure>
+      </div>
+      <p><a href="downloads/passing-webots-stills.zip" download>Download 18 native Webots frames</a></p>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="index.html">Back to the main study</a><a href="downloads/paper.pdf">Paper PDF</a></footer>
+</body>
+</html>
