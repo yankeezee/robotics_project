@@ -183,7 +183,7 @@ def read_hunav(study):
 
 def replay_frames(folder, run):
     keep = ("t", "robot", "pedestrians", "tracks", "velocities", "scan_valid",
-            "pedestrian_returns", "gap", "waypoint", "cap_active", "command", "speed")
+            "pedestrian_returns", "gap", "waypoint", "cap_active", "command", "speed", "yield_state")
     with (folder / run["id"] / "trace.jsonl").open(encoding="utf-8-sig") as stream:
         frames = [{k: row[k] for k in keep if k in row}
                   for row in (json.loads(line) for line in stream if line.strip())]
@@ -198,22 +198,48 @@ def write_replay_pairs(cohort, site):
         return (run["family"] != "Side opening", run["family"], int(run["block"]),
                 run["visibility"], run["slowing"])
 
+    def treatment(run):
+        return run.get("refuge_yielding", run["forecast"])
+
     directory = site / "assets" / "replays"
     directory.mkdir(parents=True, exist_ok=True)
     for _, pair in groupby(sorted(cohort["runs"], key=pair_key), key=pair_key):
-        reactive, predictive = sorted(pair, key=lambda run: run["forecast"])
-        if reactive["forecast"] or not predictive["forecast"]:
-            raise ValueError(f"{reactive['id']}: expected one reactive and one predictive arm")
-        key = reactive["id"]
+        baseline, active = sorted(pair, key=treatment)
+        if treatment(baseline) or not treatment(active):
+            raise ValueError(f"{baseline['id']}: expected one baseline and one treatment arm")
+        key = baseline["id"]
         if not re.fullmatch(r"[a-z0-9_-]+", key):
             raise ValueError(f"Unexpected replay ID {key}")
         file = directory / f"{key}.js"
-        frames = {run["id"]: run.pop("frames") for run in (reactive, predictive)}
+        frames = {run["id"]: run.pop("frames") for run in (baseline, active)}
         payload = json.dumps(frames, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         file.write_text(f"window.STUDY_REPLAYS[{json.dumps(key)}] = {payload};\n",
                         encoding="utf-8", newline="\n")
-        for run in (reactive, predictive):
+        for run in (baseline, active):
             run["replay"] = file.relative_to(site).as_posix()
+
+
+def yielding_cohort(results, baselines):
+    baseline_by_id = {run["id"]: (root, run) for root, runs in baselines for run in runs
+                      if run["family"] == "Oncoming group" and run["forecast"] and not run["slowing"]}
+    trials = [(folder, run) for folder in results for run in read_hunav(folder)]
+    if len(trials) != len(baseline_by_id) or {run["id"] for _, run in trials} != set(baseline_by_id):
+        raise ValueError("Yielding results must cover the matched oncoming cases")
+    runs = []
+    for folder, trial in trials:
+        old_folder, old = baseline_by_id[trial["id"]]
+        before = replay_frames(old_folder, old)
+        after = replay_frames(folder, trial)
+        runs.append(dict(before, id=f"yield-base-{old['id']}", refuge_yielding=False))
+        runs.append(dict(after, id=f"yield-refuge-{trial['id']}", refuge_yielding=True, route=[]))
+    return {
+        "id": "yield",
+        "label": "Refuge yielding",
+        "runs": runs,
+        "trial_count": len(runs),
+        "default_block": "3",
+        "description": "Both modes use prediction. Refuge yielding moves the rover outside the constriction and waits for the exit path to clear. Case 03 was used for development. Both visibility settings are available for the other seven cases.",
+    }
 
 
 def newest_assets(site):
@@ -303,6 +329,9 @@ def main():
     parser.add_argument("--refresh-assets", action="store_true", help="Refresh metadata for screenshots, figures and paper without reprocessing traces.")
     parser.add_argument("--preview-block", help="Select an alternate recorded case for a preliminary local preview, limiting statistics to completed eight-cell blocks.")
     parser.add_argument("--oncoming-audit", type=Path, help="Independent frame-level audit for the completed oncoming cohort.")
+    parser.add_argument("--yield-trials", action="append", type=Path, default=[],
+                        help="Directory holding the oncoming trials with refuge yielding enabled.")
+    parser.add_argument("--yield-summary", type=Path, help="Audited outcomes for refuge yielding.")
     parser.add_argument("--analysis", type=Path, help="Frozen pair-level summary of eligible HuNavSim trials.")
     parser.add_argument("--output", type=Path, default=SITE / "assets" / "study-data.js")
     args = parser.parse_args()
@@ -368,6 +397,8 @@ def main():
             audit = contact_audit(args.oncoming_audit, all_runs)
             analysis = matched_analysis(args.analysis, all_runs)
             results_csv(site, all_runs)
+            if args.yield_trials:
+                cohorts.insert(1, yielding_cohort(args.yield_trials, per_root))
     for cohort in cohorts:
         if not cohort.get("preview") and cohort["trial_count"] != len(cohort["runs"]):
             raise ValueError(f"{cohort['label']}: replay catalog does not cover every eligible trial")
@@ -375,6 +406,7 @@ def main():
     payload = {
         "cohorts": cohorts, "legacy_rows": rows, "hunav_rows": hunav_rows, "oncoming_audit": audit,
         "analysis": analysis,
+        "yielding": read(args.yield_summary) if args.yield_summary else None,
         "assets": newest_assets(site),
     }
     encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))

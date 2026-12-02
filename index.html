@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A paired Webots study of when lidar-based pedestrian prediction improves navigation near occluded crossings.">
   <title>When does prediction help? | Webots pedestrian navigation study</title>
-  <link rel="stylesheet" href="assets/site.css?v=2">
-  <script defer src="assets/study-data.js?v=2"></script>
-  <script defer src="assets/replay.js?v=2"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script defer src="assets/study-data.js?v=3"></script>
+  <script defer src="assets/replay.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#replay">Skip to replay</a>
@@ -95,6 +95,11 @@
             <h2>The observation window matters</h2>
           </div>
           <p>We calculate each clearance difference within a matched case, then summarize across cases. Positive values mean more room with prediction.</p>
+        </div>
+        <div id="yielding-evidence" hidden>
+          <h3>Yielding outside the constriction</h3>
+          <p id="yielding-result"></p>
+          <a id="open-yielding" href="#replay">Replay the refuge comparison</a>
         </div>
         <div id="hunav-evidence" hidden>
           <h3>Reactive pedestrians in HuNavSim</h3>

@@ -34,6 +34,7 @@
     if (absolute > 1e-8 && absolute < 0.01) return `${sign}${(1000 * absolute).toFixed(2)} mm`;
     return `${sign}${(100 * absolute).toFixed(2)} cm`;
   };
+  const treatment = run => run.refuge_yielding ?? run.forecast;
 
   function options(select, choices, defaultValue) {
     const old = select.value;
@@ -92,9 +93,11 @@
     const visible = caseRuns.filter(run => run.visibility === controls.visibility.value);
     const policies = [...new Set(visible.map(run => Boolean(run.slowing)))].sort();
     options(controls.slowing, policies.map(on => [String(on), on ? "Map-aware slowing" : "Standard approach"]));
-    $("#slowing-wrap").hidden = cohort.id === "timing";
+    $("#slowing-wrap").hidden = cohort.id !== "hunav";
+    const labels = cohort.id === "yield" ? ["Baseline", "Refuge yielding"] : ["Reactive", "Predictive"];
+    panels.forEach((panel, index) => { panel.querySelector("h3").textContent = labels[index]; });
     const pair = visible.filter(run => String(Boolean(run.slowing)) === controls.slowing.value)
-      .sort((a, b) => Number(a.forecast) - Number(b.forecast));
+      .sort((a, b) => Number(treatment(a)) - Number(treatment(b)));
     const status = $("#replay-status");
     $("#cohort-note").textContent = `${cohort.description} ${cases.length} recorded ${cases.length === 1 ? "case" : "cases"} in this scene.`;
     controls.play.disabled = controls.restart.disabled = controls.seek.disabled = true;
@@ -265,12 +268,14 @@
     ctx.fillText("1 m", 18 + scale, h - 12);
     const tracked = (frame.tracks || []).length;
     const ended = time >= run.frames.at(-1).t - .001;
-    status.textContent = ended ? title(run.outcome) : `Final result · ${title(run.outcome)}`;
+    status.textContent = ended ? title(run.outcome)
+      : frame.yield_state ? title(frame.yield_state) : `Final result · ${title(run.outcome)}`;
     gap.textContent = fmt(frame.gap, "m", 3);
     speed.textContent = fmt(frame.speed, "m/s", 2);
     trackState.textContent = !frame.scan_valid ? "Invalid scan" : tracked ? `${tracked} tracked` : "No track";
     if (frame.cap_active) trackState.textContent += " · speed cap";
-    canvas.setAttribute("aria-label", `${run.forecast ? "Predictive" : "Reactive"} planner. At ${fmt(frame.t, "seconds")}, clearance ${gap.textContent}, ${trackState.textContent}.`);
+    const label = panel.querySelector("h3").textContent;
+    canvas.setAttribute("aria-label", `${label}. At ${fmt(frame.t, "seconds")}, clearance ${gap.textContent}, ${trackState.textContent}.`);
   }
 
   function drawChart() {
@@ -307,7 +312,8 @@
       if (finite(now.gap)) circle(ctx, [xx(now.t), yy(now.gap)], 3, paint);
     });
     segment(ctx, [[xx(time), top], [xx(time), bottom]], "#465f6c", 1.2);
-    $("#chart-note").textContent = "Dashed indigo is reactive. Solid teal is predictive. Dotted vertical lines mark the first supported track when recorded. Zero clearance marks contact.";
+    const [before, after] = panels.map(panel => panel.querySelector("h3").textContent.toLowerCase());
+    $("#chart-note").textContent = `Dashed indigo shows ${before}. Solid teal shows ${after}. Dotted vertical lines mark the first supported track when recorded. Zero clearance marks contact.`;
   }
 
   let cachedBounds = null;
@@ -354,6 +360,17 @@
 
   function evidence() {
     $("#legacy-rows").replaceChildren(...data.legacy_rows.map(r => row([r.label, gain(r.mean_gain_m), r.pairs])));
+    if (data.yielding) {
+      const result = data.yielding;
+      const [clearanceLow, clearanceHigh] = result.yielding_clearance_range_m;
+      const [timeLow, timeHigh] = result.yielding_elapsed_range_s;
+      $("#yielding-evidence").hidden = false;
+      $("#yielding-result").textContent = `In ${result.validation_pairs} validation pairs, pedestrian-envelope overlap fell from ${result.baseline_pedestrian_overlaps} to ${result.yielding_pedestrian_overlaps}. All ${result.yielding_goals} yielding trials reached the goal by the 48 s deadline. Minimum clearance was ${clearanceLow.toFixed(3)}–${clearanceHigh.toFixed(3)} m and travel time was ${timeLow.toFixed(2)}–${timeHigh.toFixed(2)} s. None finished within the original 35 s deadline.`;
+      $("#open-yielding").addEventListener("click", () => {
+        controls.cohort.value = "yield";
+        configure("cohort");
+      });
+    }
     const hunav = data.cohorts.find(c => c.id === "hunav");
     if (!hunav || !data.hunav_rows.length) return;
     $("#hunav-evidence").hidden = false;
