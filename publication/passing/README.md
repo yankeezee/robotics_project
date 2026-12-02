@@ -1,5 +1,7 @@
 # Adaptive passing with LiDAR tracks
 
+The [pedestrian-behavior stress test](behavior_stress/) extends this study and documents the departure rule's failure to resume in 24 independent-actor cases.
+
 The original predictive rover braked inside the constriction and remained in the path of a tracked pedestrian. An earlier fixed holding-point controller avoided that overlap with a manually annotated location, but all 14 validation runs exceeded the original 35 s deadline. The adaptive controller chooses its own side location from the observed scene.
 
 The controller looks for tracked traffic ahead near a mapped constriction. It samples lateral approach targets on both sides, rejects segments that cannot fit the rover and its static clearance, and scores the feasible targets using forward progress and short extrapolations of the LiDAR tracks. After moving aside it turns back toward the passage and checks the projected track positions against the departure path. The original velocity sampler remains responsible for moving to the selected target and rejoining. With no tracked traffic in the same corridor, it follows the original route. This approach draws on proactive lateral positioning for frontal hallway encounters and map-dependent social costs around blind passages. [Shiba et al., HRI 2025](https://arxiv.org/abs/2605.26710) · [A General Social Cost Layer for Robotic Navigation Planning, 2026](https://doi.org/10.1007/s12369-026-01384-0)

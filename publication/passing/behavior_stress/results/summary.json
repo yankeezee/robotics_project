@@ -1,0 +1,86 @@
+{
+  "trials": 48,
+  "pairs": 24,
+  "profiles": [
+    {
+      "profile": "independent",
+      "pairs": 6,
+      "median_clearance_delta_m": 0.2506976467302169,
+      "baseline_outcomes": {
+        "pedestrian_collision": 6
+      },
+      "adaptive_outcomes": {
+        "timeout": 6
+      },
+      "adaptive_goals_with_margin": 0,
+      "adaptive_passes_started": 6,
+      "adaptive_timeout_states": {
+        "checking_passage": 6
+      },
+      "completed_response_timers": 0,
+      "runs_with_pedestrian_static_overlap": 0,
+      "runs_with_pedestrian_pair_overlap": 0
+    },
+    {
+      "profile": "hesitation",
+      "pairs": 6,
+      "median_clearance_delta_m": 0.2296164480309646,
+      "baseline_outcomes": {
+        "pedestrian_collision": 6
+      },
+      "adaptive_outcomes": {
+        "timeout": 4,
+        "success": 2
+      },
+      "adaptive_goals_with_margin": 1,
+      "adaptive_passes_started": 6,
+      "adaptive_timeout_states": {
+        "rejoining": 4
+      },
+      "completed_response_timers": 12,
+      "runs_with_pedestrian_static_overlap": 0,
+      "runs_with_pedestrian_pair_overlap": 6
+    },
+    {
+      "profile": "lane-change",
+      "pairs": 6,
+      "median_clearance_delta_m": 0.22660627767324582,
+      "baseline_outcomes": {
+        "pedestrian_collision": 6
+      },
+      "adaptive_outcomes": {
+        "timeout": 4,
+        "success": 2
+      },
+      "adaptive_goals_with_margin": 1,
+      "adaptive_passes_started": 6,
+      "adaptive_timeout_states": {
+        "rejoining": 4
+      },
+      "completed_response_timers": 0,
+      "runs_with_pedestrian_static_overlap": 0,
+      "runs_with_pedestrian_pair_overlap": 6
+    },
+    {
+      "profile": "approach",
+      "pairs": 6,
+      "median_clearance_delta_m": 0.22962732489171972,
+      "baseline_outcomes": {
+        "pedestrian_collision": 6
+      },
+      "adaptive_outcomes": {
+        "timeout": 6
+      },
+      "adaptive_goals_with_margin": 0,
+      "adaptive_passes_started": 6,
+      "adaptive_timeout_states": {
+        "rejoining": 6
+      },
+      "completed_response_timers": 12,
+      "runs_with_pedestrian_static_overlap": 0,
+      "runs_with_pedestrian_pair_overlap": 6
+    }
+  ],
+  "frames": 18561,
+  "invalid_scan_frames": 0
+}

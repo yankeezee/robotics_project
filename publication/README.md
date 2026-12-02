@@ -10,6 +10,8 @@ The [refuge-yielding follow-up](yielding/) tests that policy on the same oncomin
 
 The [adaptive passing follow-up](passing/) selects the lateral position from the map and tracked pedestrians. Under the original deadline it avoided overlap in all 14 held-out runs, reached the goal in nine, and timed out in five. Paired replays show the adaptive maneuver and the original predictive controller.
 
+The [pedestrian-behavior stress test](passing/behavior_stress/) adds 84 runs across four HuNavSim behaviors and independent-actor repeats. Adaptive passing avoided rover–pedestrian overlap in every pair. In all 24 independent-actor pairs, the departure check remained blocked through the time limit.
+
 ## Read and present
 
 - [Research article (PDF)](paper/main.pdf) and [LaTeX source](paper/main.tex)

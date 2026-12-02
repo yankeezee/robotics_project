@@ -161,14 +161,54 @@
       "sha256": "fcafa27363e0e13cdef2fe472795bc0530f8a7cdb9ead3ba13cc1c54c91dab4e"
     },
     {
+      "path": "passing/behavior_stress/analyze.py",
+      "bytes": 6239,
+      "sha256": "c2fe8a29cac231156707450ad93cfa729b47a7d4f11f789224a3ad59b3548c1c"
+    },
+    {
+      "path": "passing/behavior_stress/prepare.py",
+      "bytes": 5061,
+      "sha256": "bd37cb50b8901961be940b48fd52d002f7987031f5551d293a4cd51577e70fca"
+    },
+    {
+      "path": "passing/behavior_stress/README.md",
+      "bytes": 5371,
+      "sha256": "05bce0d2c6481b0d0635659c5ceb3badfc844669b424e3f43888bc7635dc63e2"
+    },
+    {
+      "path": "passing/behavior_stress/results/summary.json",
+      "bytes": 2236,
+      "sha256": "a76644286d0025d56bd7354a2438e4522d09b093eecc6bbb84dd71c855483167"
+    },
+    {
+      "path": "passing/behavior_stress/results/trials.csv",
+      "bytes": 8318,
+      "sha256": "56a410f193dac84dbc636bffb1312450dc8558029aff34e1822466a1ed5bd5ea"
+    },
+    {
+      "path": "passing/behavior_stress/traces.zip",
+      "bytes": 28443084,
+      "sha256": "502492f5ef604663a877f4035758c3b718738520374a889c3f56e2ccfb424978"
+    },
+    {
+      "path": "passing/behavior_stress/ungrouped-results/summary.json",
+      "bytes": 1683,
+      "sha256": "3969e42fcf727850282fe0d23282a2dc4cfc810fd347610893cb33e55df3998f"
+    },
+    {
+      "path": "passing/behavior_stress/ungrouped-results/trials.csv",
+      "bytes": 6161,
+      "sha256": "15a09613e5f739b51324ab91259cddd28c11d57aef5c36154ac8bb06688ae3c6"
+    },
+    {
       "path": "passing/prepare.py",
       "bytes": 3598,
       "sha256": "a814233f623af1da4a65f0582b6c4f4758f41fff497ef0cd54220b9b9aaaad9d"
     },
     {
       "path": "passing/README.md",
-      "bytes": 3823,
-      "sha256": "b2464c103383256e338655c849b0497b696eff2ac4af34029a9cc74602b904cc"
+      "bytes": 3983,
+      "sha256": "6cdf0e92a8c16722c8ac476e01133eab5ce4bac91cd7e89ff4a3c15365a258f8"
     },
     {
       "path": "passing/results/summary.json",
@@ -192,8 +232,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2773,
-      "sha256": "306861b4feb366aa7c883b20cb5d03839921ffe73b895a15c82eb3c6dd4e09d8"
+      "bytes": 3076,
+      "sha256": "01c49fc1f2a6fdc4029c1aed0a6cc2fe1124b1272457a3261788571134852126"
     },
     {
       "path": "site/.nojekyll",
@@ -232,8 +272,8 @@
     },
     {
       "path": "site/assets/replay.js",
-      "bytes": 22295,
-      "sha256": "b7213a2aaa6f2eeaff750492acabd5b339af90395228e3ff6fafc5109693c4d3"
+      "bytes": 22919,
+      "sha256": "f3bfe4761ff34f90481cfa923f3dbb2e8b0919c196da56e172f018d663d3d353"
     },
     {
       "path": "site/assets/replays/44100-late-reactive.js",
@@ -354,6 +394,36 @@
       "path": "site/assets/replays/44107-natural-reactive.js",
       "bytes": 266775,
       "sha256": "b8356b26ee9d8ca76e62c94be9560b262f01714332a84aee7c5c5d97b912db1a"
+    },
+    {
+      "path": "site/assets/replays/approach-00-early-a0.js",
+      "bytes": 501101,
+      "sha256": "9c5853843f36152c3e1efc3931107716d0bfe094233b66c8fb607a703fef2339"
+    },
+    {
+      "path": "site/assets/replays/approach-00-late-a0.js",
+      "bytes": 433494,
+      "sha256": "ed7bffba65039347db7eafc64642ae313852ae99c88f473a0ae79cdff8dded8a"
+    },
+    {
+      "path": "site/assets/replays/approach-03-early-a0.js",
+      "bytes": 502793,
+      "sha256": "d11c6703ec83b7002de840e4f0918e0e799aa8643eab9f163e4b1e1532e034cb"
+    },
+    {
+      "path": "site/assets/replays/approach-03-late-a0.js",
+      "bytes": 428933,
+      "sha256": "265bedbedd5b3e6dfd817786069b3b03d45434a61166113b0cff6cf6d0aadf3a"
+    },
+    {
+      "path": "site/assets/replays/approach-07-early-a0.js",
+      "bytes": 504800,
+      "sha256": "5ebbd5d27c3d2d4a39a39e0e516bb85bc3c1eeb29fbf7e9edcd51d5d29354d73"
+    },
+    {
+      "path": "site/assets/replays/approach-07-late-a0.js",
+      "bytes": 433115,
+      "sha256": "552b059cdaf30b0e6ff75f099faefd281da344d9ccd45a261ff27e2889f593d9"
     },
     {
       "path": "site/assets/replays/crossing-00-early-f0s0.js",
@@ -514,6 +584,186 @@
       "path": "site/assets/replays/crossing-07-late-f0s1.js",
       "bytes": 464356,
       "sha256": "17fba94e3a1385a6f4f453e19a2cb4499b1652e610ae34fb19b9404df14746af"
+    },
+    {
+      "path": "site/assets/replays/hesitation-00-early-a0.js",
+      "bytes": 498291,
+      "sha256": "10dd322207ecf7d6c2aa1f7fd8a5bba65cb750f048b168e110944ddb4cc6425d"
+    },
+    {
+      "path": "site/assets/replays/hesitation-00-late-a0.js",
+      "bytes": 427645,
+      "sha256": "177db376e8aaf3080652f6dc0d385c48b4457063a4c59ee9102c7123c4fb2575"
+    },
+    {
+      "path": "site/assets/replays/hesitation-03-early-a0.js",
+      "bytes": 500860,
+      "sha256": "97d51eb08fca94bc9c9ad993a577fbc089b94676503c15620487c2546ae74a1a"
+    },
+    {
+      "path": "site/assets/replays/hesitation-03-late-a0.js",
+      "bytes": 428411,
+      "sha256": "5917af79aff0a11b7e45d91f019c24de3dc269158e3299e9d6567822e1710bab"
+    },
+    {
+      "path": "site/assets/replays/hesitation-07-early-a0.js",
+      "bytes": 501562,
+      "sha256": "b0582fe115b06bb82239afca02548375a60e80d307f92448a6cf4f77dd52fb0f"
+    },
+    {
+      "path": "site/assets/replays/hesitation-07-late-a0.js",
+      "bytes": 432996,
+      "sha256": "a2d8985af69d733c4d8e843b85699e109dc49c56fd81cf72069a8121cb8a536b"
+    },
+    {
+      "path": "site/assets/replays/ind-approach-00-early-a0.js",
+      "bytes": 479691,
+      "sha256": "2106bd8c765bfbae2079a5804baf1b15660bfed7b13b52567118ced818fe8e87"
+    },
+    {
+      "path": "site/assets/replays/ind-approach-00-late-a0.js",
+      "bytes": 405731,
+      "sha256": "1b359facd99062c453ce4abfe2e30b71c4ed67504b3cb424857f9bbd5895c575"
+    },
+    {
+      "path": "site/assets/replays/ind-approach-03-early-a0.js",
+      "bytes": 480344,
+      "sha256": "4733f69f1b9f725cbf3d22eefe6a9df4d0a4cd99b68eb1fb4c8cb8c0344fdf71"
+    },
+    {
+      "path": "site/assets/replays/ind-approach-03-late-a0.js",
+      "bytes": 402927,
+      "sha256": "05e571e76453e2940a589f68dd01fafb0a67ac1e5f6da03de58513e76c073436"
+    },
+    {
+      "path": "site/assets/replays/ind-approach-07-early-a0.js",
+      "bytes": 480078,
+      "sha256": "9cb0954c35a92f7c722c74e6f0f87892031a1905f729e6e82473ea24c302a2cc"
+    },
+    {
+      "path": "site/assets/replays/ind-approach-07-late-a0.js",
+      "bytes": 399631,
+      "sha256": "fb4e3ccb777f3b3f04865d498b5a3a094651255b14939da82431c9e8d3dd25f0"
+    },
+    {
+      "path": "site/assets/replays/ind-hesitation-00-early-a0.js",
+      "bytes": 492038,
+      "sha256": "226a2b11005a91888ca45e2c109d878e8d589f4372caf21b296fa099b96465d6"
+    },
+    {
+      "path": "site/assets/replays/ind-hesitation-00-late-a0.js",
+      "bytes": 418436,
+      "sha256": "98aab9ee33ccf8c00ff32d64d2384408e9ead9796f4f8588c7d03c1b1dd137d7"
+    },
+    {
+      "path": "site/assets/replays/ind-hesitation-03-early-a0.js",
+      "bytes": 495073,
+      "sha256": "ad55d0f88485e221bdf684dfb16a0ca3182f49695082e19fbc62d0b762b92789"
+    },
+    {
+      "path": "site/assets/replays/ind-hesitation-03-late-a0.js",
+      "bytes": 414773,
+      "sha256": "83c058fcd86de4bf952b04f1c06623eee80d575b4eb658d6b14d531bb674c2ed"
+    },
+    {
+      "path": "site/assets/replays/ind-hesitation-07-early-a0.js",
+      "bytes": 493914,
+      "sha256": "312f9016ddb9a8711db967715fa63c7df27752847587ffa04e05285bb7612b5f"
+    },
+    {
+      "path": "site/assets/replays/ind-hesitation-07-late-a0.js",
+      "bytes": 410781,
+      "sha256": "8ceb0b4066276ddf223ec77c500ac96dfbd2115c3bdc308e3dc4c0c679c6e335"
+    },
+    {
+      "path": "site/assets/replays/ind-lane-change-00-early-a0.js",
+      "bytes": 481873,
+      "sha256": "bad7e99698aba9be0630e60075f4d9fe65db514f27ff68b6185725daa7257859"
+    },
+    {
+      "path": "site/assets/replays/ind-lane-change-00-late-a0.js",
+      "bytes": 402274,
+      "sha256": "a6182f7526e001dd87dc4fb31a2415b132d9c8aca44574b89cd7a9b445369a6a"
+    },
+    {
+      "path": "site/assets/replays/ind-lane-change-03-early-a0.js",
+      "bytes": 485311,
+      "sha256": "50682ca5e51892d3b15fac3977ee16b36ae511cd59b249109a8c2764dec92b57"
+    },
+    {
+      "path": "site/assets/replays/ind-lane-change-03-late-a0.js",
+      "bytes": 399529,
+      "sha256": "e6715ebe33c9435c0f5735297b100040f0e193d06ad4dfc2f732742ef15db7b1"
+    },
+    {
+      "path": "site/assets/replays/ind-lane-change-07-early-a0.js",
+      "bytes": 477671,
+      "sha256": "bc480ae0600a644cf098c0c41f289d9966d3e400803fb1589f649a48818f3350"
+    },
+    {
+      "path": "site/assets/replays/ind-lane-change-07-late-a0.js",
+      "bytes": 401411,
+      "sha256": "0ac155dcbfcc911a2b1929bc61ad84021572bb9a303ffa3fb3988d8eff73f123"
+    },
+    {
+      "path": "site/assets/replays/independent-00-early-a0.js",
+      "bytes": 481861,
+      "sha256": "11077b7d1f9848d37a4c865814e3f03b8783f1aadf06a7254b968568f22f0cfb"
+    },
+    {
+      "path": "site/assets/replays/independent-00-late-a0.js",
+      "bytes": 402262,
+      "sha256": "bd5c1c84bbb448eaab6a1e0850cc812541bb050e9af698edcbac67cd5b1e449d"
+    },
+    {
+      "path": "site/assets/replays/independent-03-early-a0.js",
+      "bytes": 485299,
+      "sha256": "ef30efa0627c4f4e65bc33577a9c0f30e02783931d269ab2bb2ee6c775e871a0"
+    },
+    {
+      "path": "site/assets/replays/independent-03-late-a0.js",
+      "bytes": 399517,
+      "sha256": "65f9d0999e20a34d9ead613fb25a5046ddfc2968672ce99f981fe6ce0ea1b7db"
+    },
+    {
+      "path": "site/assets/replays/independent-07-early-a0.js",
+      "bytes": 477659,
+      "sha256": "9596643457dd428a752c126e70e6a7f1af8df5d22d7539cc241dae90ca8f76e0"
+    },
+    {
+      "path": "site/assets/replays/independent-07-late-a0.js",
+      "bytes": 401399,
+      "sha256": "c5d9489df9d302d4af37c9c3c64b9154d5e03e9496fdbf323ea1aeb659834e85"
+    },
+    {
+      "path": "site/assets/replays/lane-change-00-early-a0.js",
+      "bytes": 498675,
+      "sha256": "683717aaeb1977248b96f7be5ed4c7612f9adce9098de8339c5507eaa0a919bd"
+    },
+    {
+      "path": "site/assets/replays/lane-change-00-late-a0.js",
+      "bytes": 427908,
+      "sha256": "91083ec2dea49165ce64cac9ba2faef2cb21a002c93008688ec6564ebc05526d"
+    },
+    {
+      "path": "site/assets/replays/lane-change-03-early-a0.js",
+      "bytes": 499416,
+      "sha256": "3b137aa2458dd80d14b714eab77aa28923cebc3faa3ae6cae3e02f3ad9446d79"
+    },
+    {
+      "path": "site/assets/replays/lane-change-03-late-a0.js",
+      "bytes": 431655,
+      "sha256": "f24775c5866a876b6880488c1979e8b59e902bdbcb84ad6163cf0a46af56be2d"
+    },
+    {
+      "path": "site/assets/replays/lane-change-07-early-a0.js",
+      "bytes": 504736,
+      "sha256": "0e610b4ebacc6eee7d6536c6a0b4166527bac488578733b6a1287fd37d6dcc06"
+    },
+    {
+      "path": "site/assets/replays/lane-change-07-late-a0.js",
+      "bytes": 434582,
+      "sha256": "e8a00f46873a6553b914f79077e4b6ebded609ecd795baccc6dfd2bcb1d5e679"
     },
     {
       "path": "site/assets/replays/oncoming-00-early-f0s0.js",
@@ -842,8 +1092,8 @@
     },
     {
       "path": "site/assets/study-data.js",
-      "bytes": 190398,
-      "sha256": "9aa8d7655e1ae5e3c6a56c341b6470e30ca71040b9c00c12da9ac02dd888fb3f"
+      "bytes": 262183,
+      "sha256": "a5239c4f9fc6589ab9aa24617ca7676de5ed0a9384001dd443ab5b1c6fff77d8"
     },
     {
       "path": "site/assets/timing-results.png",
@@ -862,8 +1112,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 12236,
-      "sha256": "3678b46f9f26b5ee388182e8bf8f0025b041237d8a4fe6da153297d83c463d71"
+      "bytes": 13015,
+      "sha256": "480004ec4833240e2b8e612185d1d07f78f8d1530fa25cc8795de2854ad125ac"
     },
     {
       "path": "site/photos/camera-scripted-late.jpg",
@@ -927,13 +1177,13 @@
     },
     {
       "path": "site/README.md",
-      "bytes": 3395,
-      "sha256": "6384a1ef46ad5e9776a03ab1099f660db1f2b864ef3658af733baaf88e5bb7a2"
+      "bytes": 3682,
+      "sha256": "4705ef768460edc9d2fe6cbf77c301168a339018111d9ebc630206d83aff8953"
     },
     {
       "path": "site/tools/pack_replay.py",
-      "bytes": 22730,
-      "sha256": "4f0ef9602f18f41061f5ad3758ef53e9b31b7cbef8b49165838c403d9e8f8c81"
+      "bytes": 25157,
+      "sha256": "9e0497bc3beebb287ef08194262a4d37a0e10f0bd507d7ca64c3aee995ebed8f"
     },
     {
       "path": "site/tools/render_media.py",

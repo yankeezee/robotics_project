@@ -1,0 +1,65 @@
+{
+  "trials": 36,
+  "pairs": 18,
+  "profiles": [
+    {
+      "profile": "hesitation",
+      "pairs": 6,
+      "median_clearance_delta_m": 0.2514391639059643,
+      "baseline_outcomes": {
+        "pedestrian_collision": 6
+      },
+      "adaptive_outcomes": {
+        "timeout": 6
+      },
+      "adaptive_goals_with_margin": 0,
+      "adaptive_passes_started": 6,
+      "adaptive_timeout_states": {
+        "checking_passage": 6
+      },
+      "completed_response_timers": 12,
+      "runs_with_pedestrian_static_overlap": 0,
+      "runs_with_pedestrian_pair_overlap": 0
+    },
+    {
+      "profile": "lane-change",
+      "pairs": 6,
+      "median_clearance_delta_m": 0.2506976467302169,
+      "baseline_outcomes": {
+        "pedestrian_collision": 6
+      },
+      "adaptive_outcomes": {
+        "timeout": 6
+      },
+      "adaptive_goals_with_margin": 0,
+      "adaptive_passes_started": 6,
+      "adaptive_timeout_states": {
+        "checking_passage": 6
+      },
+      "completed_response_timers": 0,
+      "runs_with_pedestrian_static_overlap": 0,
+      "runs_with_pedestrian_pair_overlap": 0
+    },
+    {
+      "profile": "approach",
+      "pairs": 6,
+      "median_clearance_delta_m": 0.2516318640314411,
+      "baseline_outcomes": {
+        "pedestrian_collision": 6
+      },
+      "adaptive_outcomes": {
+        "timeout": 6
+      },
+      "adaptive_goals_with_margin": 0,
+      "adaptive_passes_started": 6,
+      "adaptive_timeout_states": {
+        "checking_passage": 6
+      },
+      "completed_response_timers": 12,
+      "runs_with_pedestrian_static_overlap": 0,
+      "runs_with_pedestrian_pair_overlap": 0
+    }
+  ],
+  "frames": 13527,
+  "invalid_scan_frames": 0
+}
