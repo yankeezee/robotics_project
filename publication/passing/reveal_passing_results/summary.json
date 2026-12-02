@@ -1,0 +1,59 @@
+{
+  "trials": 24,
+  "scan_frames": 16163,
+  "removed_returns": 7639,
+  "conditions": {
+    "natural": {
+      "runs": 8,
+      "outcomes": {
+        "timeout": 8
+      },
+      "targets_selected": 8,
+      "targets_reached": 1,
+      "median_clearance_m": 0.16327843750237664,
+      "median_track_lead_s": 1.722188881557317,
+      "lead_range_s": [
+        1.6719792871616797,
+        1.753054936749729
+      ],
+      "terminal_states": {
+        "checking_passage": 1,
+        "moving_aside": 7
+      }
+    },
+    "mid": {
+      "runs": 8,
+      "outcomes": {
+        "timeout": 8
+      },
+      "targets_selected": 8,
+      "targets_reached": 0,
+      "median_clearance_m": 0.04961950289561945,
+      "median_track_lead_s": 1.3041771110175935,
+      "lead_range_s": [
+        1.2879792871616793,
+        1.3456443863581526
+      ],
+      "terminal_states": {
+        "moving_aside": 8
+      }
+    },
+    "late": {
+      "runs": 8,
+      "outcomes": {
+        "collision": 8
+      },
+      "targets_selected": 0,
+      "targets_reached": 0,
+      "median_clearance_m": -0.011237132300651376,
+      "median_track_lead_s": 0.269198290018819,
+      "lead_range_s": [
+        0.24273337675648143,
+        0.2946746779313898
+      ],
+      "terminal_states": {
+        "following_route": 8
+      }
+    }
+  }
+}
