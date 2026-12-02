@@ -27,13 +27,14 @@
 We study how initial LiDAR occlusion affects the value of a constant-velocity pedestrian forecast for a differential-drive delivery robot.
 \input{interactive_abstract.tex}
 A supporting 48-run Webots experiment holds scripted crossing speed at 0.70\,m/s and isolates the time at which pedestrian returns reach the tracker. Delaying the first matched track by about 0.4\,s reduced the mean minimum-clearance gain from 4.11\,cm to 0.73\,mm across eight matched scenes. All 16 runs in the latest condition ended in geometric overlap, with identical robot commands between planners within each pair. These findings apply to the tested sensing, geometry, and controller.
+\input{passing_abstract.tex}
 \end{abstract}
 
 \section{Why predict, and when should the robot slow?}
 
 Consider a delivery rover approaching the blind side of a doorway. An estimate of a visible pedestrian's velocity can help the robot choose whether to continue, steer, or brake. Before the person appears in the LiDAR stream, the velocity predictor has no track for that person. The static map can still identify a blind approach where lower speed may leave more time and distance to respond. We study these two mechanisms independently: extending currently supported tracks with a short constant-velocity forecast, and reducing the robot's speed in a mapped approach zone.
 
-Our questions are how initial observation timing changes the marginal value of prediction and how much map-based slowing contributes separately. The HuNavSim experiment changes both controller options under physical screens. A supporting fixed-speed experiment intervenes on the time at which pedestrian evidence first reaches the tracker.
+We ask how initial observation timing changes the marginal value of prediction, how much map-based slowing contributes separately, and whether a forecast can also decide when to yield in a constriction. The HuNavSim experiments separate the prediction and speed-cap settings in two layouts and then vary the side maneuver's trigger and release rule in the oncoming corridor. A supporting fixed-speed experiment intervenes on the time at which pedestrian evidence first reaches the tracker.
 
 \paragraph{Change from the project proposal.}
 The original proposal asked when extrapolation improves efficiency without increasing collisions or unsafe proximity. It specified a shared differential-drive controller and 60 paired Webots scenes across crossing, oncoming, and stop-or-turn encounters. Supervisor positions let the initial study isolate planning with clean observations. Both variants reached the goal in all 60 cases. Median travel-time differences were \(+0.06\), \(+0.16\), and \(0.00\)\,s across those families. The follow-up retains the paired comparison and known static map, and measures the timing of native LiDAR observations. It uses the project rover and interactive HuNavSim actors. We compare planners within each experiment because the robot model, sensing, and scene distribution differ across them.
@@ -43,6 +44,8 @@ The original proposal asked when extrapolation improves efficiency without incre
 Francis et al.\ recommend explicit scenario definitions, reproducible comparisons, and separate treatment of safety, comfort, and efficiency~\cite{francis}. SocNavBench provides 33 curated episodes using recorded real-world pedestrian trajectories and a shared test interface~\cite{socnavbench}. HuNavSim 2.0 provides interactive pedestrian behavior using social forces and behavior trees~\cite{hunav}. In their 2026 IROS study, Trepella et al.\ use HuNavSim in Gazebo across nine scenarios in two maps with 30 repetitions per algorithm and scenario~\cite{sfmnmpc}. The RESONATE preprint compares eight controller configurations in eight scenarios with five repetitions per cell across 320 physical experiments and includes participant assessments~\cite{resonate}. These benchmarks evaluate broader scenario coverage and, in RESONATE, human responses. Our paired interventions target the time of first observation within a deliberately matched encounter.
 
 Tan et al.\ use changes in LiDAR measurements to handle unexpected people and obstacles in confined spaces~\cite{tan}. Zhu et al.\ study delay-aware control when pedestrian observations may already be stale~\cite{zhu}. Initial occlusion presents a different information condition: no pedestrian measurements are yet available to the tracker. We separate physical screening from a controlled release of pedestrian returns to estimate how much that initial gap changes the value of prediction.
+
+Shiba et al.\ found that participants preferred proactive lateral positioning to the tested stop and slow patterns in frontal hallway encounters, with no clear overall preference at a blind corner~\cite{shiba}. Chang et al.\ found that stopping does not prevent every contact with a pedestrian following a recorded trajectory, and that policy effects depend on pedestrian behavior~\cite{chang}. We use side positioning as an existing idea and isolate the trigger and release conditions in paired simulations.
 
 \section{Methods}
 \label{sec:methods}
@@ -100,6 +103,8 @@ Eight held-out scripted scenarios vary the scheduled crossing time within 8.95--
 \paragraph{Physical visibility.}
 Twelve additional cases provide 48 eligible runs, each completing both planners with open and occluded LiDAR views. Each case uses the same collision geometry in both views. The observed height of the twin cylindrical screen rises from 0.30 to 1.20\,m in the occluded view. Six cases have slower pedestrians (0.47--0.54\,m/s) and six have faster pedestrians (0.67--0.75\,m/s). We interpret the within-speed visibility contrast and keep the speed groups separate. Additional diagonal and stop-and-resume motions retain this geometry and serve as a sensitivity check.
 
+\input{passing_methods.tex}
+
 \section{Results}
 \label{sec:results}
 
@@ -139,6 +144,8 @@ All 48 runs in the separate physical-screen comparison completed the route. Pred
 
 In a 36-run sensitivity cohort, natural-release gains were 10.16 and 4.50\,cm for diagonal and stop-and-resume motion, respectively (three blocks each). Intermediate gains were \(-0.23\) and \(-0.11\)\,cm. All 12 late-release runs ended in overlap. These extensions share the original crossing layout. Trial-level tables report every held-out run.
 
+\input{passing_results.tex}
+
 \section{Interpretation and limitations}
 
 \paragraph{Operational mechanism.}
@@ -158,13 +165,14 @@ The tested zone boundaries and speeds are simulation parameters. A physical impl
 
 \input{interactive_conclusion.tex}
 The fixed-speed comparison shows that delaying initial LiDAR observations can reduce a measurable clearance advantage to a negligible mean difference in this controller. At the latest admission both modes executed the same commands. Evaluations of predictive navigation should report the time from the first supported track to a potential conflict, the available maneuvering space, and how changes in clearance relate to travel time.
+\input{passing_conclusion.tex}
 
 \section*{Reproduction materials}
 
-The repository bundles the frozen plans, eligibility and command audits, run tables, and plotting code. The figure in this paper can be regenerated from the supplied run tables. The associated public research page provides synchronized replays, labeled simulation captures, and a presentation guide. Replays use recorded positions and serve as illustrations of the quantitative cohorts. See \url{https://github.com/yankeezee/robotics_project}.
+The repository bundles the frozen plans, eligibility and command audits, run tables, and plotting code. The figures can be regenerated from the supplied run tables and trajectories. The companion research site provides synchronized replays, labeled simulation captures, and a presentation guide. See \url{https://github.com/yankeezee/robotics_project}.
 
 \small
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{francis}
 A. Francis, C. P\'erez-D'Arpino, C. Li, et al. Principles and guidelines for evaluating social robot navigation algorithms. \emph{ACM Transactions on Human-Robot Interaction}, 14(2), Article 34, 2025. \url{https://doi.org/10.1145/3700599}.
 \bibitem{socnavbench}
@@ -181,5 +189,9 @@ M. Tan, S. Wang, B. Huang, Z. Yang, R. Chen, X. Shen, and W. Zhang. Beyond visib
 N. Zhu, J. Luo, Y. Pan, Y. Geng, H. Cui, and Z. Yang. Delay-aware risk-adaptive model predictive control for delivery robot navigation in pedestrian corridors. \emph{Actuators}, 15(11), 562, 2026. \url{https://doi.org/10.3390/act15110562}.
 \bibitem{dwa}
 D. Fox, W. Burgard, and S. Thrun. The dynamic window approach to collision avoidance. \emph{IEEE Robotics \& Automation Magazine}, 4(1), 23--33, 1997. \url{https://doi.org/10.1109/100.580977}.
+\bibitem{shiba}
+A. Shiba, M. Obata, N. Kau, et al. Look further: Socially-compliant navigation system in residential buildings. In \emph{ACM/IEEE International Conference on Human-Robot Interaction}, 2025. \url{https://doi.org/10.1109/HRI61500.2025.10973828}.
+\bibitem{chang}
+Y.-J. Chang, W.-H. Cheng, and H.-H. Liu. Adding navigation layers does not monotonically improve safety: A simulation ablation with scripted and recorded pedestrians. \emph{Frontiers in Robotics and AI}, 13, Article 1973389, 2026. \url{https://doi.org/10.3389/frobt.2026.1973389}.
 \end{thebibliography}
 \end{document}

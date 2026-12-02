@@ -53,6 +53,12 @@ def run():
     scene = {"crossing": "Side opening", "oncoming": "Oncoming group"}[case["family"]]
     visibility = case["visibility"].capitalize()
     captures = (("", case["starts_at"] + .9), ("-closest", summary["closest_time_s"]))
+    if "mode" in case:
+        scene = f"{case['behavior_profile'].replace('-', ' ').title()} | {case['mode']}"
+        transition = next((frame["t"] for frame in rows if frame["yield_state"] == "rejoining"), None)
+        if transition is None:
+            transition = next((frame["t"] for frame in rows if frame["yield_state"] == "moving_aside"), 5.0)
+        captures = (("-decision", transition), ("-closest", summary["closest_time_s"]), ("-final", rows[-1]["t"]))
     for suffix, scheduled in captures:
         index, row = min(enumerate(rows), key=lambda sample: abs(sample[1]["t"] - scheduled))
         update(row)

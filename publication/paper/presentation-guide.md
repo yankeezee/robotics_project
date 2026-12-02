@@ -40,3 +40,14 @@ The 20 cm margin is a study outcome. None of the simulated cohorts establishes h
 - Trepella et al. evaluate social-force-based planning with HuNavSim over nine scenarios in two Gazebo maps, with 30 repetitions per algorithm and scenario. Their wider controller benchmark motivates reporting our narrower matched intervention precisely. [IROS 2026 accepted version](https://arxiv.org/abs/2607.10374)
 - RESONATE studies 320 physical runs and includes participant ratings. It provides context for what physical validation would add. [RESONATE preprint](https://arxiv.org/abs/2611.02937)
 - Zhu et al. study control with delayed observations already in the perception stream. Our controlled timing test examines the period before the first usable observation. [Actuators, 2026](https://doi.org/10.3390/act15110562)
+
+## Passing follow-up
+
+Open the **Passing experiment** page from the study website. It shows all four controllers in the same scene and advances their recorded trajectories together.
+
+1. Use **Independent walkers, case 00, low screen**. The two broad-trigger arms take the same early side maneuver. Scrub to 15.68 s to show local release. At 32.32 s that rover reaches the goal. The whole-path arm waits until 35 s.
+2. In the same replay, show the forecast-trigger arm at 10.43 s. It has had a valid track since the start but requests the side maneuver only when both the drive and brake predictions are unsafe. It overlaps at 12.54 s. In the controlled fixed-speed crossing, a distinct failure occurs when the first track arrives too late to change the commands.
+3. Switch to **Walking away, case 00**. The forecast trigger leaves the rover on its route. In all six control settings it skips the side maneuver and finishes a median 7.68 s sooner.
+4. Close with the outcome chart. Early side motion with local release completed 24/24 oncoming settings at the 0.20 m study margin. The 3 s forecast trigger used here produced overlap in 24/24 oncoming settings. The narrow corridor and simulated pedestrians bound the claim.
+
+Use the decision flow, the side-by-side path and clearance figure, and the outcome chart in the paper. The site provides ten synchronized GIFs, videos and final-frame stills. The original captured Webots and Docker images remain in the main site's materials gallery.

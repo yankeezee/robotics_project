@@ -1,0 +1,417 @@
+{
+  "trials": 120,
+  "matched_settings": 30,
+  "valid_scan_frames": 41778,
+  "pedestrian_pair_overlap_trials": 0,
+  "pedestrian_static_overlap_trials": 0,
+  "profiles": {
+    "independent": {
+      "cells": {
+        "broad-full": {
+          "runs": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": 0.24566101413128516,
+          "median_time_s": 35.008,
+          "timeouts_by_state": {
+            "checking_passage": 6
+          }
+        },
+        "conflict-full": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.005529543582414753,
+          "median_time_s": 12.672,
+          "timeouts_by_state": {}
+        },
+        "broad-local": {
+          "runs": 6,
+          "outcomes": {
+            "success": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 6,
+          "median_clearance_m": 0.24566101413128516,
+          "median_time_s": 32.384,
+          "timeouts_by_state": {}
+        },
+        "conflict-local": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.005529543582414753,
+          "median_time_s": 12.672,
+          "timeouts_by_state": {}
+        }
+      },
+      "local_at_broad": {
+        "pairs": 6,
+        "new_goals": 6,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "local_at_conflict": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "trigger_at_full": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": -0.25269267186542455
+      },
+      "trigger_at_local": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 6,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": -0.25269267186542455
+      }
+    },
+    "hesitation": {
+      "cells": {
+        "broad-full": {
+          "runs": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": 0.24566048512978128,
+          "median_time_s": 35.008,
+          "timeouts_by_state": {
+            "checking_passage": 6
+          }
+        },
+        "conflict-full": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.004480304313226657,
+          "median_time_s": 13.728,
+          "timeouts_by_state": {}
+        },
+        "broad-local": {
+          "runs": 6,
+          "outcomes": {
+            "success": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 6,
+          "median_clearance_m": 0.24566048512978128,
+          "median_time_s": 34.08,
+          "timeouts_by_state": {}
+        },
+        "conflict-local": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.004480304313226657,
+          "median_time_s": 13.728,
+          "timeouts_by_state": {}
+        }
+      },
+      "local_at_broad": {
+        "pairs": 6,
+        "new_goals": 6,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "local_at_conflict": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "trigger_at_full": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": -0.2512564234780098
+      },
+      "trigger_at_local": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 6,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": -0.2512564234780098
+      }
+    },
+    "lane-change": {
+      "cells": {
+        "broad-full": {
+          "runs": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": 0.24566101413128516,
+          "median_time_s": 35.008,
+          "timeouts_by_state": {
+            "checking_passage": 6
+          }
+        },
+        "conflict-full": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.005529543582414753,
+          "median_time_s": 12.672,
+          "timeouts_by_state": {}
+        },
+        "broad-local": {
+          "runs": 6,
+          "outcomes": {
+            "success": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 6,
+          "median_clearance_m": 0.24566101413128516,
+          "median_time_s": 32.384,
+          "timeouts_by_state": {}
+        },
+        "conflict-local": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.005529543582414753,
+          "median_time_s": 12.672,
+          "timeouts_by_state": {}
+        }
+      },
+      "local_at_broad": {
+        "pairs": 6,
+        "new_goals": 6,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "local_at_conflict": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "trigger_at_full": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": -0.25269267186542455
+      },
+      "trigger_at_local": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 6,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": -0.25269267186542455
+      }
+    },
+    "approach": {
+      "cells": {
+        "broad-full": {
+          "runs": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": 0.24559355502414965,
+          "median_time_s": 35.008,
+          "timeouts_by_state": {
+            "checking_passage": 6
+          }
+        },
+        "conflict-full": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.006726859685176001,
+          "median_time_s": 12.544,
+          "timeouts_by_state": {}
+        },
+        "broad-local": {
+          "runs": 6,
+          "outcomes": {
+            "success": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 6,
+          "median_clearance_m": 0.24559355502414965,
+          "median_time_s": 33.6,
+          "timeouts_by_state": {}
+        },
+        "conflict-local": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 0,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.006726859685176001,
+          "median_time_s": 12.544,
+          "timeouts_by_state": {}
+        }
+      },
+      "local_at_broad": {
+        "pairs": 6,
+        "new_goals": 6,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "local_at_conflict": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "trigger_at_full": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": -0.25232041470932565
+      },
+      "trigger_at_local": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 6,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": -0.25232041470932565
+      }
+    },
+    "moving-away": {
+      "cells": {
+        "broad-full": {
+          "runs": 6,
+          "outcomes": {
+            "success": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 6,
+          "median_clearance_m": 1.7517215501903667,
+          "median_time_s": 20.992,
+          "timeouts_by_state": {}
+        },
+        "conflict-full": {
+          "runs": 6,
+          "outcomes": {
+            "success": 6
+          },
+          "maneuvers": 0,
+          "releases": 0,
+          "goals_with_margin": 6,
+          "median_clearance_m": 1.7517212763041796,
+          "median_time_s": 13.312000000000001,
+          "timeouts_by_state": {}
+        },
+        "broad-local": {
+          "runs": 6,
+          "outcomes": {
+            "success": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 6,
+          "median_clearance_m": 1.7517215501903667,
+          "median_time_s": 20.992,
+          "timeouts_by_state": {}
+        },
+        "conflict-local": {
+          "runs": 6,
+          "outcomes": {
+            "success": 6
+          },
+          "maneuvers": 0,
+          "releases": 0,
+          "goals_with_margin": 6,
+          "median_clearance_m": 1.7517212763041796,
+          "median_time_s": 13.312000000000001,
+          "timeouts_by_state": {}
+        }
+      },
+      "local_at_broad": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "local_at_conflict": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "trigger_at_full": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 6,
+        "median_paired_clearance_change_m": -2.7388618706325474e-07
+      },
+      "trigger_at_local": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 6,
+        "median_paired_clearance_change_m": -2.7388618706325474e-07
+      }
+    }
+  }
+}

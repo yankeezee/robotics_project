@@ -1,0 +1,93 @@
+{
+  "trials": 24,
+  "matched_settings": 6,
+  "valid_scan_frames": 11048,
+  "pedestrian_pair_overlap_trials": 0,
+  "pedestrian_static_overlap_trials": 0,
+  "profiles": {
+    "moving-away": {
+      "cells": {
+        "broad-full": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.005085975857312464,
+          "median_time_s": 24.384,
+          "timeouts_by_state": {}
+        },
+        "conflict-full": {
+          "runs": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 0,
+          "median_clearance_m": 0.07672120226365581,
+          "median_time_s": 35.008,
+          "timeouts_by_state": {
+            "rejoining": 6
+          }
+        },
+        "broad-local": {
+          "runs": 6,
+          "outcomes": {
+            "pedestrian_collision": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 0,
+          "median_clearance_m": -0.005085975857312464,
+          "median_time_s": 24.384,
+          "timeouts_by_state": {}
+        },
+        "conflict-local": {
+          "runs": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "maneuvers": 6,
+          "releases": 6,
+          "goals_with_margin": 0,
+          "median_clearance_m": 0.07672120226365581,
+          "median_time_s": 35.008,
+          "timeouts_by_state": {
+            "rejoining": 6
+          }
+        }
+      },
+      "local_at_broad": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "local_at_conflict": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.0
+      },
+      "trigger_at_full": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.07862412199669311
+      },
+      "trigger_at_local": {
+        "pairs": 6,
+        "new_goals": 0,
+        "lost_goals": 0,
+        "avoided_maneuvers": 0,
+        "median_paired_clearance_change_m": 0.07862412199669311
+      }
+    }
+  }
+}

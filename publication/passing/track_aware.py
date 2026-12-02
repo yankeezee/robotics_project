@@ -18,6 +18,19 @@ class TrackAwarePassing:
         self.clear_since = None
         self.last_seen = {}
 
+    def select_target(self, obs, traffic, previous):
+        return self.choose_side(obs, traffic)
+
+    def path_blocked(self, path, people, previous):
+        p = self.parameters
+        return any(
+            segment_distance((ax - person.x - vx * t, ay - person.y - vy * t),
+                             (bx - person.x - vx * t, by - person.y - vy * t))
+            < p.robot_radius + person.radius + p.safety_margin + 0.10
+            for person, vx, vy in people for t in (0, 0.8, 1.6)
+            for (ax, ay), (bx, by) in zip(path, path[1:])
+        )
+
     def update_tracks(self, obs):
         velocities = {}
         for key, person in zip(obs.pedestrian_ids, obs.pedestrians):
@@ -75,7 +88,7 @@ class TrackAwarePassing:
                 and abs(obstacle.y) - obstacle.radius < obs.half_width - p.robot_radius
                 for obstacle in obs.obstacles
             )
-            target = self.choose_side(obs, traffic) if traffic and constriction else None
+            target = self.select_target(obs, traffic, previous) if traffic and constriction else None
             if target:
                 self.target = target
                 self.exit_route = static_route(target, obs.goal, obs.obstacles, obs.half_width, p)
@@ -102,13 +115,7 @@ class TrackAwarePassing:
                 rate = max(previous.omega - delta, min(previous.omega + delta, target_rate))
                 return Command(stopped.v, rate)
             path = [position, *self.exit_route]
-            blocked = any(
-                segment_distance((ax - person.x - vx * t, ay - person.y - vy * t),
-                                 (bx - person.x - vx * t, by - person.y - vy * t))
-                < p.robot_radius + person.radius + p.safety_margin + 0.10
-                for person, vx, vy in people for t in (0, 0.8, 1.6)
-                for (ax, ay), (bx, by) in zip(path, path[1:])
-            )
+            blocked = self.path_blocked(path, people, previous)
             if blocked:
                 self.clear_since = None
             elif self.clear_since is None:

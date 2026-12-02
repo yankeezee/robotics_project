@@ -1,0 +1,28 @@
+\subsection{How the rover decides when to yield and rejoin}
+\label{sec:passingmethod}
+
+The oncoming failures motivate two separate changes to a lateral yield controller. The first changes \emph{when} it starts a side maneuver. The second changes \emph{when} it leaves the side. The original controller starts selecting a lateral target whenever a LiDAR track lies within 4\,m ahead and a mapped constriction lies within 3\,m. Both distances are longitudinal. After reaching its lateral target, it turns to face along the corridor and waits until every remaining segment to the goal is clear of every observed track and its projections at 0, 0.8, and 1.6\,s. The check must pass for one continuous second. This rule can reject movement because a pedestrian is near a distant segment the rover cannot reach in the prediction horizon.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{passing-decision.pdf}
+  \caption{Decision sequence in the forecast-trigger and local-release arm. The forecast is conditional on valid observations and on the pedestrian track. The separate mapped slow zone in the side-opening experiment can act before a track exists.}
+  \label{fig:passingdecision}
+\end{figure}
+
+\paragraph{Forecast-triggered yield.}
+The alternative trigger retains the range and constriction gates. Within those gates, it compares two candidate centre paths over a 3\,s screening horizon with 0.10\,s increments. The drive path accelerates toward the shared speed cap along the segment to the active waypoint and holds at its endpoint. The stop path integrates the prior differential-drive command under bounded braking. For each track, the supervisor-independent predictor clips the speed estimated from observations 0.30--0.65\,s apart to 1.0\,m/s. Where no such estimate exists, it uses zero velocity. For a screening path \(\mathbf q_k\) and a pedestrian track \(j\), the boundary-gap score is
+\[
+g(\mathbf q)=\min_{j,k}
+\left(\min_{0\le u\le1}
+\left\lVert(1-u)\mathbf e_{j,k}+u\mathbf e_{j,k+1}\right\rVert
+-r_R-r_j\right),\quad
+\mathbf e_{j,k}=\mathbf q_k-\bigl(\mathbf p_j+\widehat{\mathbf v}_j\tau_k\bigr).
+\]
+The two bodies are compared at the same future time. If the planned continuation has at least 0.30\,m predicted separation, the rover follows the current route. Otherwise it brakes if the braking path meets that reserve. If both forecasts fall below the reserve, it requests a side target. These screenings approximate the intended motion. The existing dynamic-window controller still checks actual drive commands, and its own forecast remains at 2\,s. Invalid scans invoke the shared brake and reset the release timer.
+
+\paragraph{Side target and departure.}
+Both trigger variants sample nine offsets per side, ranging from 1.60\,m ahead to 0.40\,m behind the current pose. Lateral offsets are derived from corridor width, the rover radius and a static buffer. An approach segment must clear mapped obstacles. The endpoint must clear the track estimates projected at 0, 1, 2 and 3\,s. The policy maximizes forward advance plus 0.4 times the worst predicted endpoint separation, capped at 2\,m. The rover commits to the selected target and uses the shared velocity planner to reach it. If no target is feasible it falls back to the shared planner. The local-release alternative checks only the part of the departure route traversable in the next 3\,s, using the same time-aligned gap score and keeping the old 0.30\,m reserve and one-second persistence rule. Once released, the rover continues toward the original goal under the same lidar and braking checks each control step.
+
+\paragraph{Matched controller ablation.}
+We cross the two triggers and two release rules in 30 matched settings (120 runs). The main set has four HuNavSim behavior variants, three fixed scene blocks and two screen heights, giving 24 matched settings. Pedestrians walk independently toward the rover, pause and look, change their assigned lane, or briefly approach the rover. Disabling group attraction avoids the pedestrian--pedestrian envelope intersections found in an exploratory group variant. A further six matched controls start two HuNavSim agents walking away in an open parallel lane, with the upper obstacle retained so the broad rule still sees a mapped constraint. The motion profile, initial state, map, deadline, and low-level controller are held fixed within each setting. HuNavSim may change its trajectory in response to the rover. We report all goal, overlap, and time-limit outcomes, lateral initiations, releases, and gap measurements. An excluded control-layout pilot was redesigned because its lower screen deflected pedestrians back toward the rover's lane. Its inputs and results are archived separately.

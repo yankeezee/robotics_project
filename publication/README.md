@@ -12,10 +12,13 @@ The [adaptive passing follow-up](passing/) selects the lateral position from the
 
 The [pedestrian-behavior stress test](passing/behavior_stress/) adds 84 runs across four HuNavSim behaviors and independent-actor repeats. Adaptive passing avoided rover–pedestrian overlap in every pair. In all 24 independent-actor pairs, the departure check remained blocked through the time limit.
 
+The [passing ablation](passing/conflict_results/) compares a broad and a forecast trigger against two departure rules in 120 additional runs. Checking the local departure window changed early-yield goal attainment from 0/24 to 24/24 at the 0.20 m clearance margin. The tested conflict trigger skipped all six unnecessary maneuvers in walking-away controls and made the side choice too late in all 24 oncoming settings. The [four-way replay](site/passing.html) shows those decisions with synchronized trajectories.
+
 ## Read and present
 
 - [Research article (PDF)](paper/main.pdf) and [LaTeX source](paper/main.tex)
 - [Interactive replay](site/index.html), [GIF](site/assets/experiment-replay.gif) and [MP4](site/assets/experiment-replay.mp4)
+- [Passing comparison and clip gallery](site/passing.html) with 30 matched recordings, 10 GIFs, 10 MP4s and native Webots frames
 - [Presentation guide](paper/presentation-guide.md) and [photography captions](site/photos/captions.md)
 
 ## Verify and reproduce

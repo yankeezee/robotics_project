@@ -1,0 +1,26 @@
+\subsection{Local release restores progress after early yielding}
+\label{sec:passingresults}
+
+In the 24 matched oncoming settings, the broad trigger with whole-path release reproduced the hold failure: no rover--pedestrian overlaps and 24 timeouts while checking departure. Keeping the same trigger and side target while replacing only the departure check changed 24/24 outcomes to goals. All met the 0.20\,m study margin. The measured gaps were unchanged within numerical precision in these matches and ranged from 0.210 to 0.274\,m with local release. The rover began rejoining at 15.68--17.79\,s and reached the goal at 31.74--34.56\,s. Neither outcome is a statement about shorter deadlines.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{passing-example.pdf}
+  \caption{Independent-walker block 0, low screen. Both policies select the same side. The whole-path controller holds through the deadline. The local-release controller resumes at 15.68\,s and reaches the goal at 32.32\,s. Top panels show measured positions and trajectories. Bottom panels show measured boundary gap and policy states.}
+  \label{fig:passingexample}
+\end{figure}
+
+\subsection{A forecast trigger removes unnecessary maneuvers and can also act too late}
+
+The six matched walking-away settings completed in every arm. At either release rule the forecast trigger avoided all six side maneuvers, with a median paired traversal saving of 7.68\,s and nearly identical minimum clearance. These settings provide a control for the case where a person is detectable ahead but does not enter the rover's path.
+
+In the 24 oncoming settings the forecast trigger initiated a maneuver in every trial but all ended in geometric overlap before reaching the lateral target, regardless of release rule. Broad-trigger maneuvers began at 0--5.06\,s. Forecast-trigger maneuvers began at 9.60--11.14\,s. In block 0 under the low screen, the forecast trigger had a track available at \(t=0\), started the side maneuver at 10.43\,s and overlapped at 12.54\,s. The side target was still ahead and to the side. The narrow encounter therefore exposes a limit of the tested trigger even when valid tracks are available well before overlap. A short-horizon comparison between continuing and stopping does not guarantee that the lateral maneuver can be completed in the time left. Figure~\ref{fig:passingoutcomes} shows the trade-off in all arms.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{passing-outcomes.pdf}
+  \caption{Outcome counts in the matched trigger-by-release ablation. Labels at right count initiated side maneuvers. Each oncoming arm has 24 matched trials and each walking-away arm has six. All 41,778 LiDAR frames passed the scan-integrity checks. No trial contained pedestrian--pedestrian or pedestrian--static geometry overlap.}
+  \label{fig:passingoutcomes}
+\end{figure}
+
+The hesitation and approach behavior timers expired in every associated run. The lane-change condition adds an intermediate goal, which an actor may reach after the rover encounter. The repeating patterns are evidence across the tested variations of one corridor. We make no inference about the prevalence of these outcomes across real layouts or pedestrian populations.

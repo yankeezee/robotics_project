@@ -21,3 +21,7 @@
 The camera records scene appearance for interpretation. The controller uses 2D LiDAR detections for pedestrian perception.
 
 The eight Webots pose replays use the recorded poses, the project’s rover mesh, and the original room and occluder geometry. The presentation-only viewport omits the camera overlay. Lossless PNG compression preserves the exported pixels.
+
+## Passing ablation images
+
+The `passing/` images are native Webots renders from six logged trials in block 00 under the low screen. Each trial has three images. The `decision` frame shows the start of rejoining where available, the start of the side maneuver where no rejoin occurred, or the driving state near 5 s if no maneuver was needed. `closest` marks the minimum measured gap, and `final` marks the terminal logged pose. Scene, policy and actual frame time are printed in the viewport. The Webots render uses circular simulator pedestrian bodies and the project rover mesh.
