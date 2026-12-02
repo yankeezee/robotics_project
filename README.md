@@ -4,9 +4,9 @@ The site runs as static HTML, CSS and JavaScript. Open `index.html` to use it of
 
 ## What the replay shows
 
-- The main study uses Webots trajectories with HuNavSim pedestrians. The footage and comparison panels show the preselected block 03 in each available family. That is the lower central block among the eight planned block IDs.
-- The secondary replay shows archived fixed-speed block 44103, the lower central block among the eight scripted cases.
-- The results tables use all complete, eligible pairs. The representative GIF and video use the early and late arms at standard approach speed. The website also exposes the slowed conditions.
+- The main replay covers all 128 eligible HuNavSim runs. Choose one of eight cases per scene, then select visibility and approach speed. Case 03 opens by default.
+- The secondary replay covers all 48 archived fixed-speed runs across eight cases. Case 44103 opens by default.
+- Each matched pair loads on demand from `assets/replays/`, including when opening the site directly from disk. The GIF and video still illustrate the preselected cases at standard approach speed.
 - The robot path, route, pedestrian truth, tracker states and estimated velocity are drawn from logs. A dotted forecast is the recorded track estimate extrapolated over the run's configured horizon.
 
 ## Rebuild the website data and media

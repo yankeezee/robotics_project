@@ -135,7 +135,8 @@ def draw_map(draw, rectangle, run, bbox, t):
 
 def clip_selections(payload):
     cohort = payload["cohorts"][0]
-    runs = cohort["runs"]
+    runs = [run for run in cohort["runs"]
+            if run["block"] == cohort.get("default_block", run["block"])]
     rank = {"early": 0, "natural": 0, "middle": 1, "mid": 1, "late": 2}
     for family in sorted({run["family"] for run in runs}, key=lambda name: (name != "Side opening", name)):
         scene = [run for run in runs if run["family"] == family]
@@ -145,6 +146,10 @@ def clip_selections(payload):
             pair = sorted(requested, key=lambda r: r["forecast"])
             if len(pair) != 2:
                 continue
+            if "replay" in pair[0]:
+                file = ASSETS.parent / pair[0]["replay"]
+                frames = json.loads(file.read_text(encoding="utf-8").partition("] = ")[2].strip().removesuffix(";"))
+                pair = [dict(run, frames=frames[run["id"]]) for run in pair]
             yield cohort, pair
 
 

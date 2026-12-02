@@ -9,8 +9,9 @@
     reactive: "#485f9b", predictive: "#00856e", chartGrid: "#dae4ea", text: "#435d6a",
   };
   const controls = {
-    cohort: $("#cohort"), family: $("#family"), visibility: $("#visibility"),
+    cohort: $("#cohort"), family: $("#family"), block: $("#block"), visibility: $("#visibility"),
     slowing: $("#slowing"), seek: $("#seek"), clock: $("#clock"), play: $("#play"),
+    restart: $("#restart"),
   };
   const panels = Array.from(document.querySelectorAll(".run"));
   const visibilityRank = {early: 0, natural: 0, middle: 1, mid: 1, late: 2};
@@ -20,6 +21,9 @@
   let playing = false;
   let previousTick = null;
   let raf = 0;
+  let selection = 0;
+  const replayRequests = new Map();
+  window.STUDY_REPLAYS = {};
 
   const title = (text) => String(text).replace(/[_-]/g, " ").replace(/^./, c => c.toUpperCase());
   const finite = value => typeof value === "number" && Number.isFinite(value);
@@ -31,10 +35,11 @@
     return `${sign}${(100 * absolute).toFixed(2)} cm`;
   };
 
-  function options(select, choices) {
+  function options(select, choices, defaultValue) {
     const old = select.value;
     select.replaceChildren(...choices.map(([value, name]) => new Option(name, value)));
     if (choices.some(([value]) => value === old)) select.value = old;
+    else if (choices.some(([value]) => value === defaultValue)) select.value = defaultValue;
     select.disabled = choices.length < 2;
   }
 
@@ -42,31 +47,78 @@
     return data.cohorts.find(item => item.id === controls.cohort.value);
   }
 
-  function configure(from) {
+  function loadReplay(pair) {
+    const [{id, replay}] = pair;
+    if (!replay) return Promise.resolve(pair);
+    if (!replayRequests.has(replay)) {
+      const request = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = replay;
+        script.onload = () => {
+          script.remove();
+          const frames = window.STUDY_REPLAYS[id];
+          delete window.STUDY_REPLAYS[id];
+          if (pair.every(run => frames?.[run.id]?.length)) resolve(frames);
+          else reject(new Error("Replay data is missing."));
+        };
+        script.onerror = () => {
+          script.remove();
+          reject(new Error("Replay file could not be opened."));
+        };
+        document.head.append(script);
+      }).catch(error => {
+        replayRequests.delete(replay);
+        throw error;
+      });
+      replayRequests.set(replay, request);
+    }
+    return replayRequests.get(replay).then(frames => pair.map(run => ({...run, frames: frames[run.id]})));
+  }
+
+  async function configure(from) {
     stop();
+    const requested = ++selection;
     const cohort = grouping();
     const families = [...new Set(cohort.runs.map(run => run.family))];
     if (from === "cohort") options(controls.family, families.map(name => [name, title(name)]));
     const scene = cohort.runs.filter(run => run.family === controls.family.value);
-    const visibilities = [...new Map(scene.map(run => [run.visibility, run.visibility_label || title(run.visibility)]))];
+    const cases = [...new Set(scene.map(run => run.block))].sort((a, b) => Number(a) - Number(b));
+    options(controls.block, cases.map(id => [id, `Case ${id.padStart(2, "0")}`]), cohort.default_block);
+    const block = controls.block.value;
+    const caseRuns = scene.filter(run => run.block === block);
+    const visibilities = [...new Map(caseRuns.map(run => [run.visibility, run.visibility_label || title(run.visibility)]))];
     visibilities.sort((a, b) => (visibilityRank[a[0]] ?? 4) - (visibilityRank[b[0]] ?? 4));
     if (from !== "slowing") options(controls.visibility, visibilities);
-    const visible = scene.filter(run => run.visibility === controls.visibility.value);
+    const visible = caseRuns.filter(run => run.visibility === controls.visibility.value);
     const policies = [...new Set(visible.map(run => Boolean(run.slowing)))].sort();
     options(controls.slowing, policies.map(on => [String(on), on ? "Map-aware slowing" : "Standard approach"]));
     $("#slowing-wrap").hidden = cohort.id === "timing";
-    const pair = visible.filter(run => String(Boolean(run.slowing)) === controls.slowing.value);
-    selected = [pair.find(run => !run.forecast), pair.find(run => run.forecast)];
-    const active = selected.filter(Boolean);
-    const block = active[0]?.block;
-    const method = cohort.preview ? `Preliminary preview of completed block ${block}.`
-      : cohort.id === "hunav" ? `Example block ${block} is the center of the sorted case IDs.` : "Central block 44103 is shown.";
-    $("#cohort-note").textContent = `${cohort.description} ${block ? method : "No matched case is available."}`;
+    const pair = visible.filter(run => String(Boolean(run.slowing)) === controls.slowing.value)
+      .sort((a, b) => Number(a.forecast) - Number(b.forecast));
+    const status = $("#replay-status");
+    $("#cohort-note").textContent = `${cohort.description} ${cases.length} recorded ${cases.length === 1 ? "case" : "cases"} in this scene.`;
+    controls.play.disabled = controls.restart.disabled = controls.seek.disabled = true;
+    status.hidden = false;
+    status.textContent = "Loading recorded trajectories…";
+    selected = [];
+    time = end = 0;
+    draw();
+    let active;
+    try {
+      if (pair.length !== 2) throw new Error("No matched pair is available.");
+      active = await loadReplay(pair);
+    } catch (error) {
+      if (requested === selection) status.textContent = `${error.message} Select a case to try again.`;
+      return;
+    }
+    if (requested !== selection) return;
+    selected = active;
+    status.hidden = true;
     end = Math.max(0, ...active.map(run => run.frames.at(-1).t));
     const starts = active.map(run => run.first_track).filter(finite);
     time = starts.length ? Math.max(0, Math.min(...starts) - 0.45) : 0;
     controls.seek.max = Math.max(end, .01);
-    controls.play.disabled = !end;
+    controls.play.disabled = controls.restart.disabled = controls.seek.disabled = !end;
     draw();
   }
 
@@ -361,7 +413,7 @@
   }
 
   options(controls.cohort, data.cohorts.map(c => [c.id, c.label]));
-  for (const key of ["cohort", "family", "visibility", "slowing"]) {
+  for (const key of ["cohort", "family", "block", "visibility", "slowing"]) {
     controls[key].addEventListener("change", () => configure(key));
   }
   controls.seek.addEventListener("input", () => {
@@ -380,7 +432,7 @@
     controls.play.setAttribute("aria-pressed", "true");
     raf = requestAnimationFrame(tick);
   });
-  $("#restart").addEventListener("click", () => {
+  controls.restart.addEventListener("click", () => {
     stop();
     time = 0;
     draw();
