@@ -1,0 +1,29 @@
+.method-reference { padding-block: 2.5rem 1rem; }
+.method-reference h1 {
+  font: 700 clamp(2.15rem, 5vw, 3.6rem)/1.08 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.method-lead { max-width: 67ch; margin-top: 1rem; color: var(--muted); font-size: 1.06rem; }
+.method-index { justify-content: flex-start; flex-wrap: wrap; gap: .55rem 1.35rem; margin-block: 1.6rem 2rem; }
+.method-index a { color: var(--teal); text-decoration: underline; }
+.method-reference section { border-top: 1px solid var(--line); padding-block: 1.65rem; }
+.method-reference h2 { font-size: clamp(1.45rem, 3.8vw, 1.95rem); }
+.method-reference section p { max-width: 76ch; margin-top: .75rem; }
+.method-reference .method-links { margin-top: 1rem; }
+.equation {
+  overflow: auto;
+  max-width: 50rem;
+  padding: .8rem 1rem;
+  margin-block: 1rem;
+  background: #f3f6f7;
+  font-size: clamp(1.06rem, 3.6vw, 1.35rem);
+}
+.equation math + math { margin-top: .65rem; }
+.model-rows { max-width: 46rem; margin-bottom: 0; }
+.model-rows > div { display: grid; grid-template-columns: 7rem 1fr; gap: .65rem; margin-bottom: .45rem; }
+.model-rows dt { font-weight: 700; }
+.model-rows dd { margin: 0; }
+.method-figure { max-width: 48rem; margin-top: 1.2rem; }
+.method-figure img { width: 100%; }
+.protocol-list { max-width: 76ch; padding-left: 1.35rem; }
+.protocol-list li + li { margin-top: .55rem; }

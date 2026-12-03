@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Team 19's rover routing, LiDAR pedestrian forecast, yielding controller, and experiment protocol.">
+  <title>Methods | Team 19</title>
+  <link rel="stylesheet" href="assets/site.css?v=7">
+  <link rel="stylesheet" href="assets/methods.css">
+</head>
+<body class="research-page">
+  <a class="skip" href="#main">Skip to methods</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-name" href="index.html">Team 19</a>
+      <nav aria-label="Project navigation">
+        <a href="index.html#evidence">Results</a>
+        <a href="index.html#recordings">GIFs</a>
+        <a href="methods.html" aria-current="page">Methods</a>
+        <a href="downloads/paper.pdf">Paper</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap method-reference">
+    <h1>How the rover plans and yields</h1>
+    <p class="method-lead">The same local controller drives the rover along its route and to a temporary side point. The experiments vary what that controller knows about pedestrians and when the yielding policy changes its target.</p>
+    <nav class="method-index" aria-label="Methods sections">
+      <a href="#routing">Route and drive commands</a>
+      <a href="#prediction">Reactive and predictive</a>
+      <a href="#passing">When and where to yield</a>
+      <a href="#departure">Return to the route</a>
+      <a href="#evaluation">Experiment design</a>
+    </nav>
+
+    <section id="routing">
+      <h2>Route and drive commands</h2>
+      <p>The known map supplies static obstacles. The route planner checks a direct path and uses grid A* when it needs to go around an obstacle. The route supplies a waypoint to a local planner inspired by the Dynamic Window Approach.</p>
+      <p>Every 64 ms, the local planner samples reachable forward speeds <var>v</var> and turn rates <var>ω</var> and projects each command over 2 s. It filters candidates by clearance and braking constraints, then scores progress toward the waypoint, heading, clearance, speed, and turning smoothness. It applies the best feasible command for one update. An invalid scan or absence of a feasible command triggers bounded braking.</p>
+      <div class="equation">
+        <math display="block" aria-label="X dot equals v cosine theta. Y dot equals v sine theta. Theta dot equals omega.">
+          <mrow><mover><mi>x</mi><mo>˙</mo></mover><mo>=</mo><mi>v</mi><mspace width="0.15em"/><mi mathvariant="normal">cos</mi><mspace width="0.12em"/><mi>θ</mi><mo>,</mo>
+          <mspace width="1em"/><mover><mi>y</mi><mo>˙</mo></mover><mo>=</mo><mi>v</mi><mspace width="0.15em"/><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>θ</mi><mo>,</mo>
+          <mspace width="1em"/><mover><mi>θ</mi><mo>˙</mo></mover><mo>=</mo><mi>ω</mi></mrow>
+        </math>
+        <math display="block" aria-label="The right and left wheel rates equal v plus or minus half the wheel separation times omega, divided by the wheel radius.">
+          <msub><mover><mi>φ</mi><mo>˙</mo></mover><mrow><mi>R</mi><mo>,</mo><mi>L</mi></mrow></msub><mo>=</mo>
+          <mfrac><mrow><mi>v</mi><mo>±</mo><mi>b</mi><mi>ω</mi><mo>/</mo><mn>2</mn></mrow><msub><mi>r</mi><mi>w</mi></msub></mfrac>
+        </math>
+      </div>
+      <p><var>θ</var> is heading, <var>b</var> is wheel separation, and <var>r<sub>w</sub></var> is wheel radius. The right wheel uses the plus sign.</p>
+      <p class="method-links"><a href="https://github.com/yankeezee/robotics_project/blob/main/pedestrian_navigation/navigation/routing.py">Routing code</a> · <a href="https://github.com/yankeezee/robotics_project/blob/main/pedestrian_navigation/navigation/planning.py">Local planner code</a></p>
+    </section>
+
+    <section id="prediction">
+      <h2>Reactive and predictive</h2>
+      <p>Odometry transforms LiDAR returns into the map frame. The tracker removes mapped surfaces, clusters the remaining returns, fits circles, and assigns track IDs. Both modes use these same observations. They differ in the pedestrian centers used to check a candidate robot path.</p>
+      <dl class="model-rows">
+        <div><dt>Reactive</dt><dd>Hold the current track center fixed across the candidate rollout.</dd></div>
+        <div><dt>Predictive</dt><dd>Move that center along its estimated velocity at each future time.</dd></div>
+      </dl>
+      <div class="equation">
+        <math display="block" aria-label="Predicted pedestrian center at t plus tau is the current center for reactive, and current center plus estimated velocity times tau for predictive.">
+          <msub><mover><mi mathvariant="bold">p</mi><mo>^</mo></mover><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo>
+          <mo stretchy="true">{</mo><mtable columnalign="left left">
+            <mtr><mtd><msub><mi mathvariant="bold">p</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mtd><mtd><mtext>reactive</mtext></mtd></mtr>
+            <mtr><mtd><msub><mi mathvariant="bold">p</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mover><mi mathvariant="bold">v</mi><mo>^</mo></mover><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>τ</mi></mtd><mtd><mtext>predictive</mtext></mtd></mtr>
+          </mtable>
+        </math>
+      </div>
+      <p><var>j</var> identifies a track and <var>τ</var> is time ahead. The baseline predictor estimates velocity from the oldest and newest centers in a four-observation window, caps the speed estimate at 0.80 m/s, and uses zero velocity for a new ID with one observation. Both modes replan as scans arrive.</p>
+      <p class="method-links"><a href="https://github.com/yankeezee/robotics_project/blob/main/publication/paper/main.tex#L58-L90">Paper and rollout pseudocode</a> · <a href="https://github.com/yankeezee/robotics_project/blob/main/pedestrian_navigation/navigation/predictive.py">Prediction code</a></p>
+    </section>
+
+    <section id="passing">
+      <h2>When and where to yield</h2>
+      <p>The trajectory-ranked follow-up screens stable tracks within 4 m. Side search can start if the current boundary gap is below 0.20 m, if continuing predicts less than 0.30 m clearance, or if an oncoming track is closing at a mapped constriction. For a crossing conflict, the rover can brake in place if its stopping path retains 0.30 m.</p>
+      <p>The rover rolls out approaches to nine target points on each side over 6 s. It rejects approaches that fail the map, arrival, or pedestrian-clearance checks. Time-aligned clearance compares robot center <var>q</var> and pedestrian center <var>p̂<sub>j</sub></var> at the same future time and subtracts the two body radii.</p>
+      <div class="equation">
+        <math display="block" aria-label="The minimum predicted gap is the minimum over people and times of the distance between predicted centers minus the rover and pedestrian radii.">
+          <mi>g</mi><mo stretchy="false">(</mo><mi mathvariant="bold">q</mi><mo stretchy="false">)</mo><mo>=</mo>
+          <munder><mi>min</mi><mrow><mi>j</mi><mo>,</mo><mi>τ</mi></mrow></munder>
+          <mo>[</mo><mo>‖</mo><mi mathvariant="bold">q</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mover><mi mathvariant="bold">p</mi><mo>^</mo></mover><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>‖</mo><mo>−</mo><msub><mi>r</mi><mi>R</mi></msub><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo>]</mo>
+        </math>
+        <math display="block" aria-label="The ranking score is the smaller of the minimum gap and one meter, plus zero point two five times the forward advance.">
+          <mi>J</mi><mo stretchy="false">(</mo><mi mathvariant="bold">q</mi><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mo>{</mo><mi>g</mi><mo stretchy="false">(</mo><mi mathvariant="bold">q</mi><mo stretchy="false">)</mo><mo>,</mo><mn>1.0</mn><mtext>&#160;m</mtext><mo>}</mo><mo>+</mo><mn>0.25</mn><mi>Δ</mi><mi>s</mi>
+        </math>
+      </div>
+      <p>The implementation minimizes the gap between samples over linearly interpolated relative motion. Of the feasible approaches, it picks the highest <var>J</var>, where <var>Δs</var> is the target’s longitudinal advance. The shared 2 s local planner drives to that waypoint and checks new scans along the way.</p>
+      <figure class="method-figure">
+        <img src="assets/candidates/trajectory-ranking.png" alt="The green side approach is selected. Orange candidate paths clear the static map but pass too close to the forecast pedestrian paths." loading="lazy">
+        <figcaption>Recorded decision in the mirrored corridor at 3.97 s. Two approaches passed the static checks and failed the timed pedestrian check.</figcaption>
+      </figure>
+      <p class="method-links"><a href="https://github.com/yankeezee/robotics_project/blob/main/publication/paper/trajectory_methods.tex">Trigger, thresholds and score in the paper</a> · <a href="passing.html#trajectory-ranking">Recorded ranking example</a></p>
+    </section>
+
+    <section id="departure">
+      <h2>Return to the route</h2>
+      <p>At the side point, the local release rule forecasts clearance over just the next 3 s of travel instead of scanning the remaining route to the goal. The rover resumes after that short path retains at least 0.30 m predicted clearance for one continuous second. Invalid LiDAR scans reset the timer. The goal stays the same while the side point is active.</p>
+      <p>In the matched oncoming release comparison, the same early-yield policy reached 24 of 24 goals with local release and zero with the whole-route check. Neither release arm had geometric overlap.</p>
+      <p class="method-links"><a href="https://github.com/yankeezee/robotics_project/blob/main/publication/paper/passing_methods.tex">Release rules in the paper</a> · <a href="https://github.com/yankeezee/robotics_project/blob/main/publication/passing/conflict_passing.py">Release implementation</a></p>
+    </section>
+
+    <section id="evaluation">
+      <h2>Experiment design</h2>
+      <ul class="protocol-list">
+        <li><strong>Scripted Webots crossing.</strong> Hold pedestrian speed and path fixed. Delay when pedestrian returns enter the tracker, then compare reactive and predictive runs in each block.</li>
+        <li><strong>HuNavSim baseline.</strong> Use responsive pedestrians and match initial states. Vary screen height, forecasting and map-based slowing. HuNavSim supplies pedestrian behavior to Webots. The rover controller uses its own LiDAR tracks.</li>
+        <li><strong>HuNavSim with passing.</strong> Compare yielding and release rules, then repeat three tall-screen blocks with each of three controllers. Withhold the first supported pedestrian returns for seven 64 ms updates (0.448 s) in the delayed arm.</li>
+      </ul>
+      <p>We report route outcomes and minimum signed boundary gap. In the scripted comparison, forecast gain is the predictive run’s minimum gap minus the matched reactive run’s minimum gap. Results describe the tested simulator scenarios.</p>
+      <p class="method-links"><a href="https://github.com/yankeezee/robotics_project/tree/main/publication/passing/hunav_reveal_results">Controlled-delay traces and tables</a> · <a href="downloads/paper.pdf">Full paper</a></p>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="index.html">Team 19 research site</a><a href="#main">Back to methods</a></footer>
+</body>
+</html>
