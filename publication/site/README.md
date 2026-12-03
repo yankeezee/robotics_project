@@ -1,10 +1,12 @@
-# Webots pedestrian occlusion study
+# Team 19's pedestrian navigation study
 
 The site runs as static HTML, CSS and JavaScript. Open `index.html` to use it offline, or publish this directory on GitHub Pages with `.nojekyll` and the asset directories intact. Relative paths also support project sites hosted below a repository name.
 
 Open `play.html` to steer a pedestrian with arrow keys, WASD, or the on-screen controls. The interactive lab is a simplified browser simulation. The recorded replay pages draw the trace files from Webots and HuNavSim.
 
 ## What the replay shows
+
+- The homepage's Recorded runs section links to the four GIFs used in the defense. The website copies in `assets/defense/` match the source files in `../presentation/animations/`.
 
 - The main replay covers all 128 eligible HuNavSim runs. Choose one of eight cases per scene, then select visibility and approach speed. Case 03 opens by default.
 - The secondary replay covers all 48 archived fixed-speed runs across eight cases. Case 44103 opens by default.

@@ -3,65 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Play a pedestrian, compare recorded Webots and HuNavSim trials, and see when a robot brakes or moves aside.">
-  <title>When does prediction help? | Webots pedestrian navigation study</title>
-  <link rel="stylesheet" href="assets/site.css?v=6">
+  <meta name="description" content="Team 19's ME4670J study of LiDAR detection timing, pedestrian prediction, and yielding in Webots and HuNavSim.">
+  <title>Team 19 | Pedestrian prediction under occlusion</title>
+  <link rel="stylesheet" href="assets/site.css?v=7">
   <script defer src="assets/study-data.js?v=5"></script>
-  <script defer src="assets/replay.js?v=5"></script>
+  <script defer src="assets/replay.js?v=6"></script>
 </head>
-<body>
-  <a class="skip" href="#replay">Skip to replay</a>
+<body class="research-page">
+  <a class="skip" href="#top">Skip to study</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="site-name" href="#top"><span class="logo" aria-hidden="true"></span>Occlusion study</a>
+      <a class="site-name" href="#top">Team 19</a>
       <nav aria-label="Page sections">
-        <a href="play.html">Play the pedestrian</a>
-        <a href="#replay">Replay</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#materials">Materials</a>
+        <a href="#recordings">GIFs</a>
+        <a href="#evidence">Results</a>
+        <a href="#replay">Replays</a>
+        <a href="play.html">Interactive lab</a>
+        <a href="downloads/paper.pdf">Paper</a>
       </nav>
     </div>
   </header>
   <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="intro">
-          <p class="label">Mobile robot navigation · Webots</p>
-          <h1>When does<br>prediction help?</h1>
-          <p>When should a delivery robot brake or move aside? We measure how lidar visibility, forecast timing, and room to maneuver affect that decision.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="play.html">Play the pedestrian</a>
-            <a class="button outline-light" href="#replay">Watch recorded runs</a>
-          </div>
+    <section class="wrap study-intro" aria-labelledby="study-title">
+        <div>
+          <p class="course">ME4670J Final Project</p>
+          <h1 id="study-title">Pedestrian prediction under occlusion</h1>
+          <p>We used Webots and HuNavSim to test how late LiDAR detection affects a rover’s ability to brake or move aside for a pedestrian.</p>
+          <p class="intro-links"><a href="#recordings">Watch the recorded runs</a> · <a href="#methods">Read the methods</a></p>
         </div>
-        <figure class="hero-figure">
-          <img src="assets/hero.png" alt="Top-down replay of an actual Webots trial. The planned route, robot trajectory, and pedestrian trajectory cross near an occluder.">
-          <figcaption id="hero-caption">Top-down view from a recorded Webots trial.</figcaption>
+        <figure>
+          <img src="photos/oncoming-early.png" alt="Overhead Webots view of the yellow rover approaching two pedestrians from the opposite end of the corridor." width="1055" height="660">
+          <figcaption>Webots replay of a HuNavSim encounter with two oncoming pedestrians.</figcaption>
         </figure>
+    </section>
+    <section class="wrap study-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">What we found</h2>
+      <div>
+        <p><strong>Late detection reduced the benefit of prediction.</strong> In fixed-speed trials, delaying the first usable track by about 0.4 s reduced the mean clearance gain from 4.11 cm to 0.73 mm.</p>
+        <p><strong>Checking the near route helped the rover finish after yielding.</strong> In 24 paired HuNavSim trials, the next-3-second check reached 24 goals. The whole-route check reached zero. Neither group had geometric overlaps.</p>
       </div>
     </section>
-    <section class="wrap study-guide" aria-labelledby="study-guide-title">
-      <h2 id="study-guide-title">Try three pedestrian encounters</h2>
-      <div class="study-scenes">
-        <article>
-          <h3>Blind corner</h3>
-          <p>Step out from behind a wall. See how much time the rover has after its first usable track, and toggle a slower approach.</p>
-        </article>
-        <article>
-          <h3>Head-on narrowing</h3>
-          <p>Walk toward the rover and watch it compare the timing and clearance of its candidate paths before moving aside.</p>
-        </article>
-        <article>
-          <h3>Walking away</h3>
-          <p>Keep moving along the corridor. A valid track can be visible even when the expected paths stay apart.</p>
-        </article>
-      </div>
-      <p>The <a href="play.html">interactive lab</a> uses a simplified browser model. The <a href="passing.html#trajectory-ranking">trajectory-ranking example</a> and replays below use recorded simulation data.</p>
+    <section class="wrap recording-section" id="recordings" aria-labelledby="recordings-title">
+      <h2 id="recordings-title">Recorded runs</h2>
+      <p>These are the four GIFs used in the defense. Each shows paths drawn from the simulation logs.</p>
+      <ul class="recording-list">
+        <li><div><h3>Webots before HuNavSim</h3><p>Reactive and predictive control at fixed pedestrian speed.</p></div><a href="assets/defense/before-hunav.gif" aria-label="Open GIF for Webots before HuNavSim">Open GIF</a></li>
+        <li><div><h3>HuNavSim before and after passing</h3><p>Same oncoming scene with the original controller and with early side yielding.</p></div><a href="assets/defense/hunav-before-after.gif" aria-label="Open GIF for HuNavSim before and after passing">Open GIF</a></li>
+        <li><div><h3>Webots after adding passing</h3><p>The scripted timing experiment repeated with the passing controller.</p></div><a href="assets/defense/after-passing.gif" aria-label="Open GIF for Webots after adding passing">Open GIF</a></li>
+        <li><div><h3>HuNavSim passing with delayed detection</h3><p>Block 03 with native detection and with a 0.448 s hold, using the same controller.</p></div><a href="assets/defense/hunav-delay.gif" aria-label="Open GIF for HuNavSim passing with delayed detection">Open GIF</a></li>
+      </ul>
+      <p class="recording-more">More runs: <a href="passing.html#clips">10 clips by pedestrian behavior and screen height</a> · <a href="passing.html#target-selection">4 clips showing different side targets</a>.</p>
     </section>
     <section class="wrap replay-section" id="replay">
       <div class="section-title">
         <div>
-          <p class="label">Recorded trajectories</p>
           <h2>Replay a matched pair</h2>
         </div>
         <p>Choose a case to explore different starting conditions. The two planners share the same case, visibility setting, approach speed policy, and playback clock.</p>
@@ -112,8 +107,7 @@
       <div class="wrap">
         <div class="section-title">
           <div>
-            <p class="label">Paired results</p>
-            <h2>The observation window matters</h2>
+            <h2>Results</h2>
           </div>
           <p>We calculate each clearance difference within a matched case, then summarize across cases. Positive values mean more room with prediction.</p>
         </div>
@@ -173,8 +167,7 @@
     <section class="wrap methods" id="methods">
       <div class="section-title">
         <div>
-          <p class="label">Experimental design</p>
-          <h2>Separate sensing from planning</h2>
+          <h2>Methods</h2>
         </div>
         <p>The project began with pedestrian-aware navigation. We narrowed the comparison to the first point when a forecast has enough measurements to change a command.</p>
       </div>
@@ -198,7 +191,6 @@
       <div class="wrap">
         <div class="section-title">
           <div>
-            <p class="label">Presentation and reproduction</p>
             <h2>Study materials</h2>
           </div>
           <p>The animation and video are rendered from the recorded simulation coordinates. The replay shows the same coordinate system and planner states.</p>
@@ -226,13 +218,13 @@
             <a href="play.html">Interactive pedestrian lab <span>Web</span></a>
             <a href="passing.html">Passing experiments and figures <span>Web</span></a>
             <a href="https://github.com/yankeezee/robotics_project/tree/main/publication/study">Experiment code and data <span>GitHub</span></a>
-            <a href="https://github.com/yankeezee/robotics_project/blob/main/publication/paper/presentation-guide.md">Presentation guide <span>GitHub</span></a>
+            <a href="https://github.com/yankeezee/robotics_project/blob/main/publication/presentation/defense-script.md">Seven-minute defense script <span>GitHub</span></a>
           </div>
         </div>
         <div id="photos" class="photos" hidden></div>
         <div class="study-share">
-          <h3>Scan or open</h3>
-          <div class="study-scenes">
+          <h3>QR codes</h3>
+          <div class="share-links">
             <a href="https://github.com/yankeezee/robotics_project"><img src="assets/qr/github.png" width="160" height="160" alt="QR code for the project GitHub repository" loading="lazy">GitHub repository</a>
             <a href="index.html"><img src="assets/qr/website.png" width="160" height="160" alt="QR code for the published research website" loading="lazy">Study website</a>
             <a href="play.html"><img src="assets/qr/lab.png" width="160" height="160" alt="QR code for the interactive pedestrian lab" loading="lazy">Pedestrian lab</a>
@@ -242,7 +234,7 @@
     </section>
   </main>
   <footer class="wrap footer">
-    <p>HSE robotics project · Simulation study</p>
+    <p>Team 19 · HSE Robotics · ME4670J</p>
     <a href="#top">Back to top</a>
   </footer>
 </body>

@@ -434,8 +434,6 @@
     $("#video").hidden = $("#video-link").hidden = !data.assets.video;
     $("#gif-link").hidden = !data.assets.gif;
     if (data.assets.hunav_figure) $("#hunav-figure img").src = "assets/hunav-results.png";
-    const cohort = data.cohorts[0];
-    if (cohort.id === "hunav") $("#hero-caption").textContent = "Recorded Webots trajectories with HuNavSim pedestrians.";
     const container = $("#photos");
     for (const p of data.assets.photos) {
       const figure = document.createElement("figure");
