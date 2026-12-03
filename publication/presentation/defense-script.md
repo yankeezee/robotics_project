@@ -4,82 +4,82 @@
 
 **Sophia Olsson, 3:20–7:00.** Prediction, planner integration and paired analysis.
 
-The proposal describes the two roles without assigning names. The project history confirms the match. The sections are speaking assignments. Present in Slide Show mode and advance at the marked times. Bracketed directions are silent. Leave the references on screen for questions.
+Use this script alongside the presentation. Brackets are silent cues. Let the audience look at the clips and figures briefly before advancing. Keep the references on screen for questions.
 
 ## 0:00–0:21 · Slide 1 · Anastasiia
 
-Hi, we’re Anastasiia Ianke and Sophia Olsson, Team Nineteen. We studied a delivery rover that has to get past people in a shared corridor. Our question was simple: how much does a short motion forecast help when the rover only sees a person late?
+Hi, we’re Anastasiia and Sophia from Team Nineteen. Imagine a delivery rover approaching a blind corner. By the time it sees someone coming, it has to decide quickly whether to stop or move aside. We wanted to know how much a forecast helps in that moment.
 
 ## 0:21–0:47 · Slide 2 · Anastasiia
 
 [Point to the two scenes.]
 
-The screen can hide a person as they approach from the side or from the other end of the corridor. By the time the rover has enough LiDAR observations to estimate velocity, it may have very little room left to act. We measure the closest gap and whether it reaches its goal.
+On the left, someone comes out from the side. On the right, two people approach head-on. A screen can hide a person in either case. We measured how much room the rover left around people and whether it reached its goal.
 
 ## 0:47–1:10 · Slide 3 · Anastasiia
 
-Mora and colleagues showed this visibility problem in a physical doorway experiment. Their robot detected the person and replanned once it had a view of the corridor. We wanted to measure the effect of timing alone, so in our scripted test we kept the scene and walking speed fixed.
+In Mora’s doorway experiment, the robot saw the pedestrian once it had a view of the corridor. That inspired our test. Keep the person’s speed and path fixed. Change when the rover can start tracking them.
 
 ## 1:10–1:29 · Slide 4 · Anastasiia
 
-Gravina and colleagues showed how a physical robot can update its local path using a pedestrian forecast. That motivated us to compare the rover’s position and the pedestrian’s position at the same future time along each candidate path.
+Gravina’s team showed how a physical robot can update its path as a person moves. The timing matters. Two paths can cross on a map if the robot and pedestrian get there at different times.
 
 ## 1:29–2:02 · Slide 5 · Anastasiia
 
-Our proposal compared two controllers with the same motion limits. The reactive baseline used the current pedestrian position. The predictive version estimated velocity from recent observations. Both completed all sixty initial trials when given simulator positions. That led us to test what happens when the robot has to build a track from LiDAR and can lose sight of people.
+Our proposal started with two controllers. The reactive one plans around where the person is right now. The predictive one also estimates where they’ll be in a moment. We gave both the same motion limits, and both finished every trial when we supplied positions directly from the simulator. The next question was what would happen if the rover had to find the person for itself.
 
 ## 2:02–2:28 · Slide 6 · Anastasiia
 
-[Let the camera GIF play for about four seconds.]
+[Let the camera GIF play for a few seconds. Point out the two screen heights.]
 
-Webots simulates the rover and its LiDAR. These are frames from the rover’s camera with a low and a tall screen. The camera helps us see the encounter. The controller uses LiDAR. Our logs record the first supported track, the minimum gap, and how the run ends.
+This is the rover’s camera in Webots. The taller screen hides more of the approach. The controller tracks pedestrians with LiDAR. We log when it gets a usable track, how close it comes to the pedestrian, and whether it finishes.
 
 ## 2:28–2:53 · Slide 7 · Anastasiia
 
-Our first timing test used a scripted pedestrian moving at zero point seven meters per second. We delayed the first usable track by about four tenths of a second. The predictive planner’s average clearance gain over the reactive one fell from four point one centimeters to less than one millimeter.
+With normal detection, prediction gave the rover a few extra centimeters of clearance on average. A delay of less than half a second cut that gain by a factor of more than fifty. The person was walking exactly as before. The rover simply had less time to do something about it.
 
 ## 2:53–3:20 · Slide 8 · Anastasiia
 
-We then used HuNavSim to make pedestrians respond to the scene and the rover. Before adding a side maneuver, all sixty-four side-opening runs reached the goal. All sixty-four oncoming runs ended in geometric overlap. A stopped rover still occupied the passage. Sophia will explain how we made it move aside.
+Next we used HuNavSim so pedestrians could react to the scene and the rover. The side crossings went well. Head-on, every baseline run ended in overlap. The rover often stopped, but it was still taking up space where people needed to walk. Sophia will show how we tackled that.
 
 ## 3:20–4:03 · Slide 9 · Sophia
 
-[Point to the four panels in reading order.]
+[Give the audience time to follow the four panels in order.]
 
-The dashed line is the A-star route through the static map. Green shows where the rover actually drove. At four point eight seconds it gets a usable track. At five point zero six it picks the purple side point because a pedestrian is closing near the constriction. It reaches the point at ten point seven five seconds. At fifteen point seven four the departure check releases it. The rover curves back toward the route and reaches the goal at thirty-two point two seconds.
+Follow the green line. At first it stays close to the dashed A-star route. Then LiDAR picks up someone coming the other way. The rover sees a conflict at the narrowing and switches to the purple waypoint. It pulls aside and waits for the person to pass. Once the way out is clear, it curves back toward its original route and heads for the goal.
 
 ## 4:03–4:23 · Slide 10 · Sophia
 
-The rover considers a side path if the current or predicted gap is too small, or if an oncoming person is closing near a narrowing. For a crossing conflict it can brake when the forecast shows enough space for the person to pass.
+The rover considers a detour if the gap is already small, if the person is on course to come too close, or if they’re closing in at a narrowing. Braking is enough when it leaves room for the person to cross.
 
 ## 4:23–4:45 · Slide 11 · Sophia
 
-We sample nine targets on either side. Each approach respects the rover’s turning and speed limits. We reject paths that clip the map or come too close to a forecast pedestrian position at the same time. The score favors clearance and some forward progress.
+When it needs to move aside, the rover tries several points on both sides. It checks whether it can actually turn and drive there, then compares each approach with the pedestrian’s predicted motion. Among the feasible paths, it favors extra clearance and some progress toward the goal.
 
 ## 4:45–5:14 · Slide 12 · Sophia
 
-[Point to the release rule above the GIF.]
+[Point to the departure rule, then let the GIF play briefly.]
 
-After moving aside, the rover checks the path it can travel in the next three seconds. It rejoins after that segment stays clear for one second. In a separate set of twenty-four matched cases, checking the whole remaining route produced twenty-four timeouts. The local check produced twenty-four goals. Both groups had zero geometric overlaps.
+Getting out of the way was only half the problem. When we checked the entire remaining route, someone far ahead could keep the rover waiting until timeout. When we checked just the stretch it could drive next, every matched run finished. Neither rule had an overlap in that comparison. The improvement was that the rover could finally get going again.
 
 ## 5:14–5:30 · Slide 13 · Sophia
 
-[Let the GIF play for about four seconds.]
+[Let the GIF play for a few seconds.]
 
-We repeated the scripted timing test with passing enabled. Late detection still reduced clearance. Adding a way to move aside did not recover the time lost before tracking.
+We repeated the scripted crossing with passing enabled. Late detection still reduced the gap. A side move gives the rover another option, but the rover needs time to use it.
 
 ## 5:30–6:19 · Slide 14 · Sophia
 
-[Point to the table, then give the paired GIF about five seconds.]
+[Point to each row as you describe it, then pause on the paired GIF.]
 
-In HuNavSim we tested three scene blocks with three controllers and two detection timings. Within each pair, the delayed arm withheld the pedestrian returns for an extra zero point four four eight seconds. The original controller reached zero of three goals at either timing. Early side yielding with local release reached all three at both timings. Forecast-triggered passing dropped from two of three to zero of three. In the example below, the delayed rover never commits to a side point before overlap.
+We tested each controller with normal detection and with a short delay. The original controller never made it through. Moving aside early and checking the local path worked every time. The forecast-triggered version went from reaching the goal in most trials to reaching it in none. The clip shows what happened. On the left the rover moves aside. On the right it sees the person later and runs out of time to choose a waypoint.
 
 ## 6:19–6:38 · Slide 15 · Sophia
 
-The consistent finding across these comparisons is that late detection leaves less time to act, even when the rover can move aside. The strongest result in our tested corridor was the improvement in goal attainment when we changed the release rule.
+Prediction helps when there’s time to act. In our narrow corridors, making space early worked more consistently. Checking the path just ahead let the rover get going again after yielding.
 
 ## 6:38–7:00 · Slides 16–17 · Sophia
 
-In practice, the map can flag blind zones so the rover slows before it sees anyone. Timed checks help evaluate a side move once there is a track. A local check can release the rover back toward its goal. These are simulation results. Thank you.
+For a delivery robot, a map can flag blind spots before LiDAR sees anyone. Once the rover has a track, it can use the forecast to compare maneuvers and keep checking as it rejoins. We tested this in simulation. The site has the recorded runs. Thank you.
 
 [Advance to the references for questions.]
