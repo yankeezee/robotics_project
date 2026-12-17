@@ -1,0 +1,18 @@
+name,disposition,source,sha256,zip_match,workspace_match,n,last_s
+cross513,previous numerical HIL,output/mono/runs/cross/narrow/nav2/513/trace.jsonl,e212268928d2cbd8441740500b9ef5fe25e1e84602b2d19cf7009f959ab6c3cd,True,True,334,10.656
+cross514,selected,output/mono/runs/cross/narrow/nav2/514/trace.jsonl,ded67870952108769146c96a2257f70c66c216bdd8a46e7a8b0e98db882656f6,True,True,382,12.192
+cross511,earlier Pi replay,output/mono/runs/cross/open/nav2/511/trace.jsonl,93e8362c7d143741aab742288c1543d389b9d9c06cab6a3043d475040567438e,True,True,337,10.752
+cross512,earlier Pi replay,output/mono/runs/cross/open/nav2/512/trace.jsonl,c8916b66d124bafa4bb7b6cd26ae94b272103c70d156800710f5073c76c5c06b,True,True,379,12.096
+diagonal713,selected,output/mono/runs/diagonal/narrow/nav2/713/trace.jsonl,16c3938452ae091eb7c7c9e6e83d2a766103131f239e71e2bb412b9519bac827,True,True,405,12.928
+diagonal714,selected,output/mono/runs/diagonal/narrow/nav2/714/trace.jsonl,bfc4a21538181d5abbdad2e06611178874203ff627ca12460bff8947101cda1c,True,True,386,12.32
+diagonal711,selected,output/mono/runs/diagonal/open/nav2/711/trace.jsonl,2450b85f02acbab5098350a9ced876708c15e1ae4795b48c2eb4ec8b34da558d,True,True,402,12.832
+diagonal712,selected,output/mono/runs/diagonal/open/nav2/712/trace.jsonl,0302db20ec1dec5ec8c98c2c1694262b0982a2ca3d884b1c5c17b1d4f87d967d,True,True,375,11.968
+oncoming513,selected,output/mono/runs/oncoming/narrow/nav2/513/trace.jsonl,db479d457870b14acbabecf016e752e0bdfab343312e41b56732c4176d4bd326,True,True,374,11.936
+oncoming514,selected,output/mono/runs/oncoming/narrow/nav2/514/trace.jsonl,11a463f30e7cf69f71396439c4f40af8b0d24607cdc026b84c69e272102a99e5,True,True,371,11.84
+oncoming517,selected,output/mono/runs/oncoming/narrow/nav2/517/trace.jsonl,27a875143105c4d1ed843e4927b005e57664c2485ebb00b92913edd9fa6e4711,True,True,347,11.072
+oncoming518,original duration exceeds 20.16 s,output/mono/runs/oncoming/narrow/nav2/518/trace.jsonl,935e0ef9ce25f964692e3c9ac4c850096caa0e41afeecbe439eeb6aeec9b9407,True,True,1408,45.024
+oncoming511,earlier Pi replay,output/mono/runs/oncoming/open/nav2/511/trace.jsonl,6b2dd5bf2200f5ea58b49078b729aefe1196aa1a317fcb7a00e205b5b53444cf,True,True,377,12.032
+oncoming512,earlier Pi replay,output/mono/runs/oncoming/open/nav2/512/trace.jsonl,5e19a0c2cb1807af4fef92250286d95ed0eea6218072b436e00c156320598065,True,True,355,11.328
+oncoming515,selected,output/mono/runs/oncoming/open/nav2/515/trace.jsonl,c6949c1fc5dd89db097d10c54550ace73b172ca2f1d81f10884d96c443fc849b,True,True,329,10.496
+oncoming516,selected,output/mono/runs/oncoming/open/nav2/516/trace.jsonl,1db3ff3a4dd0fa7837e013df791855b10ef7c364c6898eff0e5ebf4fb68b2b8d,True,True,337,10.752
+pilot913,engineering pilot,output/mono/runs/pilot/narrow/nav2/913/trace.jsonl,19cea17e9360297123e2f943bbe5566717fc009054e874fd911540a5dd421f26,True,True,349,11.136

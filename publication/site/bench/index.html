@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153449">
+  <meta name="description" content="Replay twelve physical rover turns toward free space. Compare two controllers using synchronized camera frames and measured heading changes.">
+  <title>Real chassis turns · Team 19</title>
+  <link rel="stylesheet" href="bench.css">
+  <script defer src="events.js"></script>
+  <script defer src="turns.js"></script>
+  <script defer src="bench.js"></script>
+</head>
+<body>
+<header>
+  <a href="../index.html" class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path stroke="#00695F" stroke-width="4" fill="none" d="M1 22h7c6 0 7-14 14-14h8"/><circle fill="#be471d" cx="15" cy="24" r="4"/></svg> Team 19</a>
+  <nav aria-label="Project"><a href="../index.html">Research</a><a href="../field/">Walking paths</a><a href="../lab/">Replay lab</a></nav>
+</header>
+<main>
+<section class="intro">
+  <div>
+    <h1>The first turn on a real chassis</h1>
+    <p>A Raspberry Pi 4 used a front camera to choose a turn away from a stationary bottle. An Arduino Uno drove the wheels for one short turn in place. We used no human subjects in these driving trials.</p>
+  </div>
+  <div class="summary">
+    <div><strong>12 / 12</strong>Expected direction</div>
+    <div><strong>11 / 12</strong>Both visual cues</div>
+  </div>
+</section>
+<section class="replay" aria-labelledby="pair-title">
+  <div class="picker">
+    <div role="group" aria-label="Select matched pair" class="pair-buttons">
+      <span>Pair</span>
+      <button data-pair="1" aria-pressed="true">1</button>
+      <button data-pair="2" aria-pressed="false">2</button>
+      <button data-pair="3" aria-pressed="false">3</button>
+      <button data-pair="4" aria-pressed="false">4</button>
+      <button data-pair="5" aria-pressed="false">5</button>
+      <button data-pair="6" aria-pressed="false">6</button>
+    </div>
+    <h2 id="pair-title" aria-live="polite">Bottle on the left · Turn right</h2>
+    <button id="exception">See pair 5 with a missing cue</button>
+  </div>
+  <noscript>Enable JavaScript to compare the twelve recorded turns.</noscript>
+  <p id="loading" role="status">Loading 310 camera frames from the bench recordings…</p>
+  <div id="viewer" hidden>
+    <div class="screens">
+      <article id="hybrid" aria-label="Hybrid controller"></article>
+      <article id="mpc" aria-label="Nonlinear model predictive controller"></article>
+    </div>
+    <div class="transport">
+      <button id="play" type="button">Play pair</button>
+      <button type="button" aria-label="Previous recorded event" title="Previous event" id="prev">‹</button>
+      <input id="frame" aria-label="Time relative to the first motor command" min="0" max="60" type="range" value="0">
+      <button type="button" aria-label="Next recorded event" title="Next event" id="next">›</button>
+      <output for="frame" id="time">0.00 s</output>
+      <select aria-label="Playback speed" id="speed">
+        <option value="0.25">¼ speed</option><option value="0.5" selected>½ speed</option><option value="1">Real time</option>
+      </select>
+    </div>
+    <div class="jumps">
+      <div role="group" aria-label="Go to an event">
+        <button id="setup">Before</button><button id="send">Command sent</button>
+        <button id="ack">STOP acknowledged</button><button id="end">Final view</button>
+      </div>
+      <p>Zero marks the first motor command in each separate recording.</p>
+    </div>
+    <div id="exception-note" hidden>Run 10 still turned left as requested. After STOP the detector could no longer locate the bottle label reliably. Only the background provided a heading check.</div>
+  </div>
+</section>
+<section class="readout">
+  <div>
+    <h2>How much did the rover rotate?</h2>
+    <p>Each point comes from a camera frame after dispatch. The shaded band lasts until STOP acknowledgement. Rotation can continue after that message.</p>
+    <div class="key"><span>Hybrid</span><span>NMPC</span></div>
+    <svg id="chart" role="img" aria-label="Absolute angle of turn from the background, compared across controllers" viewBox="0 0 600 245"></svg>
+  </div>
+  <div>
+    <h2>Results for this pair</h2>
+    <table>
+      <thead><tr><th scope="col">Measurement</th><th scope="col">Hybrid</th><th scope="col">NMPC</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+    <p class="fine">Decision time is the median of active planner calls. Dispatch time starts at the first frame used for tracking. It includes collecting votes and checking the target again.</p>
+  </div>
+</section>
+<section class="notes">
+  <div><h2>What chose the side?</h2>
+  <p>Hybrid uses a steering rule. Nonlinear model predictive control (NMPC) optimizes a sequence of possible commands. Before the wheels could move, the chosen controller had to agree on the side three times, pass a geometric check to turn away from the bottle and receive a fresh camera observation.</p>
+  <p>Both methods sent the same bounded turn with opposite wheel directions. The controller chose the sign. The full planned speed sequence was never sent to the motors.</p></div>
+  <div><h2>What did we verify?</h2>
+  <p>Background motion confirmed the heading change in all twelve executed trials. The change in bottle bearing provided a second cue from the same camera in eleven. Each pair repeated a similar starting pose, with three pairs per bottle side.</p>
+  <p>Mean absolute rotation was 7.05° for Hybrid and 6.92° for NMPC. Six pairs give little evidence for a difference. The test stops at first rotation. Passing a walking person and returning to the route remain open tests.</p></div>
+</section>
+<details>
+  <summary>Recording and measurement details</summary>
+  <p>The IMX708 supplied 640 × 480 frames at a nominal 10 Hz. The viewer uses all 310 saved frames. Some intervals are longer than 0.1 s. Each view holds its latest available frame, with the original capture offset displayed. The slider steps through the combined camera and command events, preserving their order. Playback uses the measured time intervals.</p>
+  <p>Time zero is the first USB dispatch in each trial. The STOP acknowledgement follows about 116 ms later. Direction comes from the sign of the background estimate in the rover frame. The chart shows its magnitude. The summary uses the recorded final heading estimate. An accepted bottle cue also requires a usable observation after STOP.</p>
+  <p>Images are compressed copies of the saved camera frames. Trial-level values are available in the <a href="../data/turns.csv" download>turn results CSV</a>. The two visual cues share a lens and viewpoint. Neither supplies an independent external pose measurement.</p>
+</details>
+</main>
+<footer><span>Team 19 · Raspberry Pi 4 and Arduino Uno</span><a href="../data/turns.csv" download>Download the 12 trials ↓</a></footer>
+</body>
+</html>

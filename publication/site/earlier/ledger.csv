@@ -1,0 +1,44 @@
+source,experiment,unit,reported_units,design_or_coverage,reuse_and_limit
+P,Proposal,planned drive,120,60 matched starts across three families,Plan only
+L1,Webots scripted reveal,drive,48,8 starts x 3 visibility levels x 2 planners,One walking speed
+L2,Webots LiDAR with responsive HuNavSim,drive,128,16 blocks x 2 visibility levels x 4 policies,Outcomes depend on encounter direction
+L3,Fixed yielding,paired row,16,2 development and 14 validation,Earlier baseline retained and deadline extended
+L4,Adaptive lateral target,drive,20,14 validation plus 6 controls or development,35 s deadline
+L5+L6,Pedestrian behavior variation,drive,84,24 grouped or independent pairs and 18 additional independent pairs,Same task variants
+L7,Yield trigger and departure,drive,120,30 conditions x 4 policies,Includes 6 moving-away controls per arm
+L8,Time-matched candidate ranking,drive,16,7 pairs plus 2 speed checks,Exploratory
+L9,Delayed admission with HuNavSim,drive,18,3 blocks x 2 delays x 3 policies,Independent walkers
+L10,Delayed admission with scripted crossing and passing,drive,24,8 starts x 3 delays,Planner field refers to underlying predictive sampler
+F0,Historical DWB reconstruction,drive,40,2 widths x 2 methods x 10,External paper outcomes excluded
+F1,Development controls,drive,8,2 widths x 4 conditions,Earlier configuration
+F2,Sensor replay,source drive,40,3 associations on the LiDAR baseline streams,No new drives
+F3,Stationary RGB and LiDAR,drive,160,40 starts x 4 policies,Sensor and Nav2 configuration changed from F0
+F4,Laser-supported extension,added drive,40,40 starts x 1 added arm,80 comparator rows repeated from F3
+D1,Moving person and box,drive,64,16 ordinary starts x 3 plus 8 masked x 2,First four initializations
+K1,Kalman tracking,drive,176,32 ordinary x 4 plus 16 masked x 3,64 rows from D1 and 112 added
+K2+K3+K4,Estimator controls,replay row,360,144 alternative estimates plus 96 sensitivity estimates plus 120 stationary estimates,No new navigation outcomes
+S1,Speed intervention,drive,144,48 starts x 3 policies,48 rows from K1 and 96 added
+S2,Synchronized oncoming,drive,24,8 triplets,Timing sensitivity
+H1,Steering and transfer,drive,96,4 blocks x 8 starts x 3 policies,Fresh drives using related starts
+H2+H3,Timed and diagonal,drive,48,8 triplets per block,Fresh exploratory drives
+M1,Monocular Webots,drive,64,16 matched starts x 4 policies,4 pilots excluded and 7 interrupted attempts repeated
+M3+M4,Pi component replay,active input,67,67 of 1508 command inputs per policy plus 40 RGB images per thread count,Pilot inputs
+M5,IMX708 timing,frame,33,Two detector threads,Processed after capture
+U1+U2,Arduino first turn,physical pulse,12,6 pairs on stationary bottle,Screened commands only
+U3+U4,Bottle replay,policy setting,24,2 sides x 3 delays x 4 policies,Reuses two recordings
+U5,Small chassis numerical model,drive,96,48 perfect and 48 limited visibility,Moving target
+U6+U7,Static checks,drive,80,48 matched and 32 distance checks,No physical motion
+U8,Early person recordings,frame,230,Two clips,No usable metric position
+U9,Reduced optimizer replay,solver call,165,Earlier inputs and budget change,Separate from M3
+B1,Synthetic local control,drive,88,64 core plus 16 restricted view plus 8 archive paths,8 smoke runs excluded
+B2,Measurement noise,drive,32,4 perturbation sequences x 2 scenes x 4 policies,Synthetic 2 cm noise
+B3+B4,Pi synthetic measurements,drive,8,2 scenes x 4 policies,778 exchanges including network
+B5,Heading constraint,drive,96,16 starts x 3 loss rules x 2 bounds,Revisits synthetic design
+W1+W2,Webots cylinder and Pi,drive,20,4 starts x 5 policies,Host waits
+V0+V1+V2,Standalone camera first session,processed frame,4497,Every second frame from 8994,Repeated detector endpoints
+V3-V14,Standalone camera second session,processed frame,6000,Every third frame from 17999,One session with selected visual references
+A1,Moving Webots avatar with Pi,drive,16,4 paths x 2 loss rules x 2 timing regimes,Concurrent video workload
+A2,Repeat with no concurrent recording,drive,16,Same design as A1,Same paths and hardware
+A3,Round-trip and internal latency,response,1474,Two blocks each containing sync and live,Same exchanges as A1 and A2
+A4,Detector thread sweep,timed call,128,16 JPEGs x 2 orders x 4 settings,Reused simulator frames
+A5+A6,Projection sensitivity,drive with observations,150,16 new-series and 134 earlier drives,Post hoc analysis only

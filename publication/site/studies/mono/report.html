@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Camera-only navigation through a shared corridor · Team 19</title><style>.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}body{color:#19343b;background:#fafbf8;margin:0 auto;max-width:1000px;padding:12px 4vw 55px;font:16px/1.55 system-ui,sans-serif}main{max-width:960px}p,li{max-width:85ch;overflow-wrap:anywhere}h1{font:normal clamp(31px,4.3vw,48px)/1.08 Georgia,serif;letter-spacing:-.03em;color:#10383f}h2{font-size:23px;margin-top:1.55em;line-height:1.22}h3{font-size:19px}a{color:#006656;text-underline-offset:.18em}img{max-width:100%;height:auto}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d5dfde;padding:7px 12px;vertical-align:top}th{background:#e3ede8}td{background:#fff}tr:nth-child(even) td{background:#f2f6f5}code{font:14px/1.6 Consolas,monospace;background:#edf2ed;color:#365867}pre{padding:10px;background:#edf2ed;white-space:pre-wrap;overflow-wrap:anywhere}.twrap{overflow-x:auto;margin:15px 0 23px}.hint{padding:11px 15px;background:#e9f2ee;color:#204e40}hr{border:none;border-top:1px solid #cbd9d7}</style></head><body><div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 6 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><main><h1>Camera-only navigation through a shared corridor</h1>
+<p>Team 19 · Webots, HuNavSim and Raspberry Pi 4</p>
+<p><a href="index.html">Interactive replays</a> · <a href="protocol.html">Frozen protocol</a> · <a href="data.html">Study data</a></p>
+<h2>Can a light steering rule match a nonlinear optimizer?</h2>
+<p>Two controllers can change direction before an approaching person disappears from view. Both reached the goal without recorded person contact on all 16 starts. The optimizer left slightly more room on average. The simpler rule used much less computation on a Raspberry Pi 4. The comparison tests feasibility in a known corridor with one pedestrian. It cannot establish safety or statistical equivalence.</p>
+<h3>Outcomes by encounter</h3>
+<div class="twrap"><table>
+<tr><th>Group</th><th>Policy</th><th>Drives</th><th>Nav2 goal</th><th>Verified</th><th>Clean</th><th>Contact</th><th>Mean min. gap (cm)</th><th>Mean arrival (s)</th><th>Track at min.</th></tr>
+<tr><td>All starts</td><td>Nav2</td><td>16</td><td>15</td><td>15</td><td>15</td><td>1</td><td>5.2</td><td>11.68</td><td>1</td></tr>
+<tr><td>All starts</td><td>Predictive speed</td><td>16</td><td>16</td><td>16</td><td>14</td><td>2</td><td>5.1</td><td>12.96</td><td>2</td></tr>
+<tr><td>All starts</td><td>Hybrid</td><td>16</td><td>16</td><td>16</td><td>16</td><td>0</td><td>14.3</td><td>11.89</td><td>1</td></tr>
+<tr><td>All starts</td><td>Nav2 + NMPC</td><td>16</td><td>16</td><td>16</td><td>16</td><td>0</td><td>17.4</td><td>12.72</td><td>2</td></tr>
+<tr><td>Oncoming</td><td>Nav2</td><td>8</td><td>7</td><td>7</td><td>7</td><td>1</td><td>1.9</td><td>11.35</td><td>0</td></tr>
+<tr><td>Oncoming</td><td>Predictive speed</td><td>8</td><td>8</td><td>8</td><td>6</td><td>2</td><td>-1.8</td><td>12.96</td><td>0</td></tr>
+<tr><td>Oncoming</td><td>Hybrid</td><td>8</td><td>8</td><td>8</td><td>8</td><td>0</td><td>11.6</td><td>12.04</td><td>0</td></tr>
+<tr><td>Oncoming</td><td>Nav2 + NMPC</td><td>8</td><td>8</td><td>8</td><td>8</td><td>0</td><td>13.0</td><td>12.25</td><td>0</td></tr>
+<tr><td>Diagonal</td><td>Nav2</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>6.9</td><td>12.51</td><td>0</td></tr>
+<tr><td>Diagonal</td><td>Predictive speed</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>12.1</td><td>13.98</td><td>0</td></tr>
+<tr><td>Diagonal</td><td>Hybrid</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>21.6</td><td>12.00</td><td>0</td></tr>
+<tr><td>Diagonal</td><td>Nav2 + NMPC</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>28.5</td><td>12.66</td><td>0</td></tr>
+<tr><td>Crossing</td><td>Nav2</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>10.1</td><td>11.42</td><td>1</td></tr>
+<tr><td>Crossing</td><td>Predictive speed</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>11.9</td><td>11.93</td><td>2</td></tr>
+<tr><td>Crossing</td><td>Hybrid</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>12.5</td><td>11.50</td><td>1</td></tr>
+<tr><td>Crossing</td><td>Nav2 + NMPC</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>15.0</td><td>13.70</td><td>2</td></tr>
+</table></div>
+<p>Each start has one drive per policy. The person reacts to the rover, so paths can diverge. Verified means Nav2 success within 0.50 m of the actual target. Clean also excludes person contact. Time averages use verified arrivals only. Contact requires a shared Webots contact point on both bodies within 10 micrometers. The signed gap uses the 0.48 × 0.42 m rover footprint and a 0.30 m radius pedestrian disk. A negative gap means a modeled overlap, which can occur without a matching contact point.</p>
+<h3>Eight matched oncoming starts</h3>
+<p>Hybrid and NMPC each recorded eight clean arrivals. NMPC left more room in 6 of eight pairs. The average difference was 1.46 cm in its favor. Hybrid arrived earlier in 7 pairs, by 0.22 s on average across all eight. One run per setting leaves scheduling variation unresolved.</p>
+<div class="twrap"><table>
+<tr><th>Start</th><th>Width (m)</th><th>Hybrid (cm)</th><th>NMPC (cm)</th><th>Hybrid − NMPC (cm)</th><th>Arrival difference (s)</th></tr>
+<tr><td>511</td><td>4.2</td><td>15.8</td><td>19.7</td><td>-3.9</td><td>-0.06</td></tr>
+<tr><td>512</td><td>4.2</td><td>20.5</td><td>19.7</td><td>+0.8</td><td>-0.35</td></tr>
+<tr><td>513</td><td>2.4</td><td>2.8</td><td>7.4</td><td>-4.6</td><td>-0.74</td></tr>
+<tr><td>514</td><td>2.4</td><td>5.9</td><td>7.8</td><td>-1.9</td><td>-0.26</td></tr>
+<tr><td>515</td><td>4.2</td><td>18.6</td><td>21.1</td><td>-2.5</td><td>-0.32</td></tr>
+<tr><td>516</td><td>4.2</td><td>17.7</td><td>18.9</td><td>-1.2</td><td>-0.06</td></tr>
+<tr><td>517</td><td>2.4</td><td>6.9</td><td>2.9</td><td>+4.0</td><td>-0.06</td></tr>
+<tr><td>518</td><td>2.4</td><td>4.6</td><td>6.8</td><td>-2.3</td><td>+0.13</td></tr>
+</table></div>
+<p>Hybrid turned before closest approach in all eight oncoming and four diagonal drives. In all four crossing drives its lateral rule remained off. A successful crossing therefore gives no evidence that the steering rule helped. At crossing 513 both controllers had a negative modeled gap. At crossing 514 the NMPC drive took 9.57 s longer than Hybrid and strongly affected the four-run average.</p>
+<p>Nav2 alone timed out on oncoming 518. The logged forward request never became positive, and the person contacted the stopped rover. We retain this result and avoid crediting the steering override for that difference. Speed scaling had contact on 513 and 518 even though both trips ended at the goal.</p>
+<p>At 0.83 s Hybrid began to turn. Its last accepted position came at 1.09 s, its last published estimate at 1.60 s, and the closest pass at 4.54 s left 2.8 cm of modeled clearance. In the matched speed-only drive the rover slowed down and contact was logged at 4.93 s. These are separate closed-loop trajectories.</p>
+<h3>Why losing the track matters</h3>
+<p>The rover had no published track at closest approach in 58 of 64 drives. In 56 of those 58 cases even the latest detector output contained no person box. Across the batch the median time since the last accepted observation at closest approach was 2.40 s.</p>
+<p>An additional geometry check projects the simulated ground point under the pedestrian center at closest approach. It was behind the camera plane in 53 drives, outside a side edge in three, below the frame in four and in view in four. These are idealized center projections. A body can remain partly visible. The test does not identify a unique cause of track loss or prove that steering caused the loss.</p>
+<p>Of 6,462 camera updates, 916 supplied accepted positions and 334 used prediction only. The median estimated pedestrian center error over 1,250 available estimates was 21.4 cm. Median final rover position drift was 3.7 cm. The simulator measured the gaps using actual poses. A gap of a few centimeters is too small to treat as a reliable real-world margin.</p>
+<h2>What fits on the Raspberry Pi 4?</h2>
+<p>The stationary board replayed 1,508 identical command inputs per policy from four pilot drives. The table isolates 67 updates with a current published track and a positive forward request. Each component ran in a separate process. The first row only forwards a recorded Nav2 request. Nav2 itself ran on the simulation host.</p>
+<div class="twrap"><table>
+<tr><th>Policy component</th><th>Median (ms)</th><th>P95 (ms)</th><th>Max (ms)</th><th>Mean CPU (ms)</th><th>Over 128 ms</th><th>Peak RSS (MiB)</th></tr>
+<tr><td>Forward only</td><td>0.004</td><td>0.004</td><td>0.017</td><td>0.005</td><td>0</td><td>27.9</td></tr>
+<tr><td>Predictive speed</td><td>0.324</td><td>0.341</td><td>0.372</td><td>0.264</td><td>0</td><td>28.0</td></tr>
+<tr><td>Hybrid</td><td>0.403</td><td>1.140</td><td>1.285</td><td>0.369</td><td>0</td><td>28.0</td></tr>
+<tr><td>Nav2 + NMPC</td><td>46.920</td><td>606.705</td><td>634.730</td><td>164.047</td><td>15</td><td>53.4</td></tr>
+</table></div>
+<p>The NMPC process exceeded one 128 ms camera interval on 15 of 67 active updates. It found 52 feasible solutions and fell back to braking 15 times. The recorded summary gives separate counts for those events. Hybrid stayed below 1.3 ms per active call. These figures exclude camera processing, ROS scheduling and motor I/O.</p>
+<h3>Separate camera timing check</h3>
+<p>The IMX708 on the stationary Pi captured 33 frames in a four-second test at 640 × 480. The program processed them in RAM after capture with two inference threads. Median decode, resize and detection time was 164.52 ms per frame, with P95 165.05 ms. All 33 exceeded 128 ms. No physical camera images were stored or transferred. This test measures processing time only.</p>
+<div class="twrap"><table>
+<tr><th>Threads</th><th>Webots images</th><th>Median detector (ms)</th><th>P95 (ms)</th><th>Over 128 ms</th></tr>
+<tr><td>1</td><td>40</td><td>300.649</td><td>301.888</td><td>40</td></tr>
+<tr><td>2</td><td>40</td><td>146.902</td><td>149.779</td><td>40</td></tr>
+<tr><td>3</td><td>40</td><td>117.607</td><td>119.121</td><td>0</td></tr>
+<tr><td>4</td><td>40</td><td>108.412</td><td>109.547</td><td>0</td></tr>
+</table></div>
+<p>The thread sweep used 40 prerecorded Webots images already decoded to RGB. The stationary monitor defaults to three inference threads and requests 5 frames/s, leaving some compute headroom. Sustained live latency with this configuration remains unmeasured. Metric ranging on the physical camera stays disabled until lens and mount calibration.</p>
+<h2>Experiment and implementation</h2>
+<p>The frozen schedule has 16 matched starts with one regular HuNavSim pedestrian. Four seed-913 pilot drives were excluded from outcomes. The 64 measured drives cover 2.4 m and 4.2 m corridors, with a 3 m goal. Oncoming and diagonal walkers start 2.55 or 2.70 m ahead and 0.22 m off center, with 0.62 m/s configured speed and a 0.32 s release delay. Diagonal targets are on the opposite side. Crossing uses 0.72 m/s and a 2.30 s delay. These are factors of selected scenes, not independently randomized effects.</p>
+<p>Webots advances every 32 ms. Every fourth step the rover samples a 320 × 240 RGB camera. It has a known initial position and nominal heading, a measured wall map and integrated applied twists. No LiDAR, IMU or wheel position feedback is available. Reference poses drive the agent manager and scoring. Nav2 uses NavFn Dijkstra and Regulated Pure Pursuit with known walls and a disk at the published person estimate. The four policies have identical world, human settings and Nav2 parameter files within each start.</p>
+<p>The YOLOv8n person detector uses the box bottom midpoint (u, v). For this horizontal virtual camera Z = 0.36 × 160 / (v − 120), X = Z + 0.24 and Y = (160 − u) × Z / 160 in rover coordinates. We reject clipped, small and out-of-range boxes. A single constant-velocity Kalman filter propagates [x, y, vx, vy] with acceleration noise scale 2.2. Position noise standard deviation is 0.035 + 0.016 X² m. Innovation gating uses squared Mahalanobis distance below 11.83. Prediction can bridge at most 0.52 s at update instants. The published estimate has a 3.0 m camera-relative range gate. This is a software gate, not a sensor range guarantee.</p>
+<p>Predictive speed forecasts the closest rectangle-to-disk gap for 1.6 s every 0.1 s at five scales of the requested linear and angular velocities. It selects the fastest scale achieving 0.24 m clearance, or scores the best predicted gap with a small penalty for slowing. Recovery is rate limited. A slower trajectory can still lead to a collision with an approaching person.</p>
+<p>Hybrid considers a temporary turn at two successive approaching track updates. In rover coordinates 1.10 &lt; x &lt; 2.85 m, |y| &lt; 0.88 m, vx &lt; −0.28 m/s and |vy| &lt; −0.75 vx. It requires a forward request of at least 0.12 m/s. If continuing or going straight predicts less than 0.30 m clearance, 34 steps of 0.1 s compare the requested turn and two lateral targets at ±0.54 m. Each side needs at least 0.09 m wall margin and 0.04 m improvement over the requested path. Its score is predicted human gap + 0.15 × min(0.50 m, wall gap). A 0.7 s wall check runs during the turn. The rule releases on track loss, passing, time limit or a blocked approach. It otherwise uses the speed rule. It has no measurement of unknown objects.</p>
+<p>The NMPC override adapts Team 19’s earlier unicycle optimizer. It is not a replication of the full Gravina system. CasADi and IPOPT optimize 14 pairs of linear and angular velocity over 2.8 s with goal, progress, turn, smoothness and social slack costs. Constraints include acceleration, wheel rates, corridor width, a hard 0.63 m center distance and a relaxable 0.82 m social distance against a constant-velocity prediction. These solver circles differ from the rectangular scoring footprint. Only a positive forward request with a track at a sensor tick triggers optimization. We apply the first command, hold between updates, validate each solution and decelerate if no candidate passes. Without a track the policy returns to Nav2.</p>
+<h2>Audit and scope</h2>
+<p>The evaluator checked 25,730 physics samples, reference contact flags, integrated odometry, sensor cadence and commands. The separate solver replay reproduced all 176 NMPC decisions on saved inputs within 0.00002 in command vector norm, including 16 brake fallbacks. Seven incomplete infrastructure attempts were retried at the same planned inputs. All terminal results are retained. The solver replay tests repeatability of this code on recorded inputs. It does not independently establish its correctness.</p>
+<p>Simulated time did not enforce real-time compute deadlines. On the host, 160 feasible optimizer calls had a median elapsed time of 18.84 ms. The 16 fallback calls had a median of 244.77 ms and all exceeded 128 ms. Host and Pi timings use different input sets.</p>
+<div class="twrap"><table>
+<tr><th>Host policy</th><th>Mean CPU total per drive (ms)</th><th>Max process RSS (MiB)</th><th>Calls over 128 ms</th></tr>
+<tr><td>Nav2</td><td>10.5</td><td>432.4</td><td>0</td></tr>
+<tr><td>Predictive speed</td><td>32.3</td><td>432.6</td><td>0</td></tr>
+<tr><td>Hybrid</td><td>29.2</td><td>433.5</td><td>0</td></tr>
+<tr><td>Nav2 + NMPC</td><td>445.9</td><td>430.6</td><td>16</td></tr>
+</table></div>
+<p>The host resident memory includes the shared simulation controller and perception libraries. CPU totals accumulate per-step policy calls including pass-through. The Pi table instead isolates the policy process and reports active calls. Hardware trials never actuated a robot.</p>
+<p>Treat Hybrid as a low-cost candidate for further stationary testing. Before motion, calibrate the actual mounted lens against measured floor markers. Test a person leaving the field of view with an obstacle remaining, quantify missed objects and processing delay, and design a verified stop condition for stale or incomplete observations. This pilot did not test these protections. No claim follows for unseen obstacles, multiple people, unknown rooms, physical braking or superiority over camera–LiDAR fusion.</p>
+<p><a href="results/drives.csv" download>Drive outcomes</a> · <a href="results/pairs.csv" download>Paired contrasts</a> · <a href="results/visibility.csv" download>Visibility diagnostic</a> · <a href="data.html">Study data</a> · <a href="results/camera-check.json">Camera timing</a> · <a href="results/benchmark.json">Policy timing</a></p></main></body></html>

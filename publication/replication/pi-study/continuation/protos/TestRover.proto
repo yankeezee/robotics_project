@@ -1,0 +1,86 @@
+#VRML_SIM R2025a utf8
+
+PROTO TestRover [
+  field SFString runLabel "pilot"
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+] {
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name "Differential-drive reproduction rover"
+    controller "followup"
+    supervisor TRUE
+    customData IS runLabel
+    children [
+      Camera {
+        translation .24 0 .36
+        rotation 0 1 0 0
+        name "camera"
+        width 320
+        height 240
+        fieldOfView 1.57079632679
+        near .02
+        far 12
+      }
+      Pose {
+        translation 0 0 .20
+        children [ Shape {
+          appearance PBRAppearance { baseColor .08 .36 .48 roughness .7 }
+          geometry Box { size .48 .38 .16 }
+        } ]
+      }
+      Pose {
+        translation .21 0 .42
+        children [ Shape {
+          appearance PBRAppearance { baseColor .20 .21 .23 roughness .8 }
+          geometry Box { size .032 .055 .10 }
+        } ]
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters { axis 0 1 0 anchor 0 .19 .08 }
+        device [ RotationalMotor { name "left motor" maxVelocity 8 maxTorque 5 } PositionSensor { name "left encoder" } ]
+        endPoint Solid {
+          translation 0 .19 .08
+          rotation 1 0 0 1.57079632679
+          children [ Shape {
+            appearance PBRAppearance { baseColor .08 .08 .08 roughness 1 }
+            geometry Cylinder { radius .08 height .04 }
+          } ]
+          boundingObject Cylinder { radius .08 height .04 }
+          physics Physics { density -1 mass .3 }
+        }
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters { axis 0 1 0 anchor 0 -.19 .08 }
+        device [ RotationalMotor { name "right motor" maxVelocity 8 maxTorque 5 } PositionSensor { name "right encoder" } ]
+        endPoint Solid {
+          translation 0 -.19 .08
+          rotation 1 0 0 1.57079632679
+          children [ Shape {
+            appearance PBRAppearance { baseColor .08 .08 .08 roughness 1 }
+            geometry Cylinder { radius .08 height .04 }
+          } ]
+          boundingObject Cylinder { radius .08 height .04 }
+          physics Physics { density -1 mass .3 }
+        }
+      }
+      Solid {
+        translation -.21 0 .025
+        children [ Shape { geometry Sphere { radius .025 } } ]
+        contactMaterial "caster"
+        boundingObject Sphere { radius .025 }
+        physics Physics { density -1 mass .05 }
+      }
+      Solid {
+        translation .21 0 .025
+        children [ Shape { geometry Sphere { radius .025 } } ]
+        contactMaterial "caster"
+        boundingObject Sphere { radius .025 }
+        physics Physics { density -1 mass .05 }
+      }
+    ]
+    boundingObject Pose { translation 0 0 .20 children [ Box { size .48 .38 .16 } ] }
+    physics Physics { density -1 mass 8 centerOfMass [ 0 0 .15 ] }
+  }
+}

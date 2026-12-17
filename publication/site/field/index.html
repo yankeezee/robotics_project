@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>Walking paths · Team 19</title>
+  <meta name="description" content="Compare a constant-velocity forecast with observed footsteps from a standalone camera using anonymous image coordinates.">
+  <link rel="stylesheet" href="field.css">
+  <script defer src="strips.js"></script>
+  <script defer src="sample.js"></script>
+  <script defer src="field.js"></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path stroke="#007b73" stroke-width="4" fill="none" d="M1 22h7c6 0 7-14 14-14h8"/><circle fill="#cb6027" cx="15" cy="24" r="4"/></svg> Team 19</a>
+  <nav><a href="../">Research home</a><a href="#method">How we measured</a></nav>
+</header>
+<main>
+<h1>Where will the pedestrian be?</h1>
+<p class="intro">Pick a recorded walk. Move the time slider to see how far a constant-velocity forecast lands from the observed position. All distances are in image pixels.</p>
+<noscript>Enable JavaScript to inspect the recorded paths.</noscript>
+<section class="toolbar" aria-label="Choose a walking example">
+<label>Walk <select id="walk" aria-label="Select walk"></select></label>
+<div class="period" role="group" aria-label="Prediction horizon"><span>Look ahead</span>
+<button data-h="2" aria-pressed="false">0.4 s</button>
+<button data-h="5" aria-pressed="true">1 s</button>
+<button data-h="10" aria-pressed="false">2 s</button></div>
+<div class="examples"><span>Examples</span><button id="win">Closer forecast</button><button id="miss">Overshoot</button></div>
+</section>
+<div class="workspace">
+<section class="plot">
+<div class="plothead"><strong>Camera coordinates</strong><label><input id="reveal" type="checkbox" checked> Reveal outcome</label></div>
+<div class="footage"><p><b>Now</b> · IMX708 camera · 16 December 2026</p>
+<svg viewBox="0 0 1280 232" id="nowImage" aria-label="Current camera view with filtered position and predicted endpoint" role="img"></svg>
+<div id="futurePanel"><p><b id="laterText">Later</b> · Compare with the observed feet</p><svg viewBox="0 0 1280 232" id="endImage" aria-label="Future camera view with reference position" role="img"></svg></div>
+<p class="camkey"><b style="color:#315eaf">● Hold</b> &nbsp; <b style="color:#00756c">◆ Forecast</b> &nbsp; <b style="color:#b44818">■ Visual reference</b></p></div>
+<svg id="map"  role="img" aria-labelledby="graphTitle graphDesc" viewBox="0 0 800 453">
+<title id="graphTitle">Walk in camera pixels</title><desc id="graphDesc"></desc>
+<g id="drawing"></g>
+</svg>
+<div class="legend">
+<span><i class="past"></i>Visual reference</span>
+<span><i class="now"></i>Filtered position</span>
+<span><i class="guess"></i>Forecast</span>
+<span><i class="truth"></i>Later reference</span>
+</div>
+<div class="transport">
+  <button id="play">Play</button>
+  <input type="range" min="0" max="4" value="2" id="step" aria-label="Eligible forecast origin">
+  <output id="count" for="step">3 / 5</output>
+</div>
+<p class="caption" id="sampleTime"></p>
+</section>
+<aside aria-label="Forecast scores">
+<h2 id="heading">One prediction</h2>
+<p id="location"></p>
+<dl>
+<div><dt>Hold error</dt><dd id="hold"></dd></div>
+<div><dt>Forecast error</dt><dd id="cv"></dd></div>
+</dl>
+<p id="result" aria-live="polite"></p>
+<h3>This walk</h3>
+<p id="pathScore"></p>
+<h3>All ten walks</h3>
+<p id="allScore"></p>
+<p class="note">Each walk gets equal weight. The set of usable starting points changes with the horizon.</p>
+</aside>
+</div>
+<div class="guide" id="method">
+<section><h2>Reading the plot</h2><p>Walk 02 follows a steady crossing. Walk 01 shows how a large estimated velocity can overshoot. Both one-second examples are selected illustrations. Switch the horizon to see how quickly the endpoints diverge. The lower plot includes predictions outside the displayed camera strip.</p>
+<p>Grey points mark approximate foot positions read from the images. The blue dot is the current filtered camera estimate. Holding it still gives the baseline. The green arrow adds the estimated velocity multiplied by the measured time interval. The orange segment shows how far that forecast landed from the later visual reference.</p>
+<p>Axes follow the image, with the origin at top left and y increasing downward. The shaded rectangle spans 320 × 180 pixels. A forecast may leave the frame. The slider steps through eligible comparisons, skipping unavailable samples.</p></section>
+<section><h2>Anonymous by design</h2>
+<p>On 16 December 2026 a Raspberry Pi recorded the walkway with an IMX708 camera. For publication we retained a band around the floor, rows 240–471 of each 1280 × 720 frame. The camera images shown here contain no faces. Ten walks share 151 distinct frames. The number of distinct pedestrians is unknown.</p>
+<p>One standalone IMX708 camera recorded about 20 minutes. Ten selected walks provided 180 visible reference points. An assistant marked the points visually, without a second annotator. The view drifted. These errors describe motion in the image. They cannot establish clearance in metres or wheeled-robot performance.</p></section>
+</div>
+<details><summary>Where the numbers come from</summary>
+<p>The tracker sampled roughly five times per second. It used YOLOv8n detections and a Kalman filter. Each comparison requires a confirmed current estimate and a visible later reference. All 299 comparisons are included. The motion-selected trajectory table supplied 284 of the starting states, verified against the visual scoring table. The other 15 came directly from that scoring table for a shorter fragment of one walk.</p>
+<p>The score is the straight-line distance from either estimate to the later foot midpoint. Mean errors are calculated within a walk before averaging across walks. Overlapping comparisons are dependent. Forecasts are recomputed here from rounded coordinates and velocities. The maximum difference from the archived error for each displayed sample is under 0.001 px before display rounding.</p>
+<p><a href="../data/walks.csv">Download the 299 forecasts</a> · <a href="../figures/walks.png">Compare the two examples</a> · <a href="../data/video-window.json">Frame manifest</a></p></details>
+</main>
+<footer><span>Team 19 · Standalone camera study</span><a href="../">Back to research</a></footer>
+</body>
+</html>

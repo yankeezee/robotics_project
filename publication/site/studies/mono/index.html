@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera-only navigation · Team 19</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 clamp(16px,3vw,60px);max-width:1460px;font:16px/1.48 system-ui,sans-serif;color:#173440;background:#fbfaf7;font-variant-numeric:tabular-nums}
+a{color:#145575;text-underline-offset:3px}header,.row,nav,.legend,.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,.head{justify-content:space-between}
+header{font-size:14px;padding-block:16px;border-bottom:1px solid #becaca}header b,.cap{text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+h1,h2{font:400 clamp(36px,4vw,59px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:24px 0 12px}
+h2{font-size:36px;margin-top:30px}h3{font-size:18px;margin:12px 0 8px}p{margin:8px 0 14px;max-width:94ch}
+button,select{cursor:pointer;background:white;font:inherit;font-size:14px;border:1px solid #9cadb1;color:inherit;padding:8px 12px;border-radius:4px}button:hover,select:hover{border-color:#006c5f}
+input{accent-color:#006c5f;cursor:pointer}#player{scroll-margin:10px}#case{font-weight:600;flex:1}
+.bar{margin:12px 0;padding:9px 0;border-block:1px solid #becaca}.bar button{font-weight:600;padding:7px 15px}
+#clock{min-width:60px}#play{background:#173440;color:#fff;min-width:83px}
+#time{flex:1;min-width:100px}#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 21px}
+.legend,small,.minor{font-size:13px;color:#49616d}.legend{margin-bottom:10px;gap:16px}
+article{border-top:3px solid #537584;min-width:0}article:nth-child(3){border-color:#00715d}article:nth-child(4){border-color:#785498}
+.head{margin:6px 0;gap:4px}.head b{font-size:17px}
+.view{display:grid;grid-template-columns:1.55fr 1fr;gap:9px;align-items:center}.photo{background:#dee5e5}
+canvas{display:block;width:100%;height:auto}.measure{justify-content:space-between;margin:5px 0 0;font-size:14px;gap:4px}
+.good{color:#007060}.bad{color:#a53617}.purple{color:#735490}
+.scroll{overflow-x:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px;text-align:right}
+td,th{border-bottom:1px solid #ced8d6;padding:8px}th:first-child,td:first-child{text-align:left}th{font-size:13px}
+tr.hl{background:#e2eee8}code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}
+.col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}.lead{font-size:17px}
+aside{padding:10px 18px;background:#edf3ef;border-left:3px solid #00715d;margin:18px 0}
+#pi,#method,#results{scroll-margin:14px}footer{margin-top:24px;padding:20px 0 60px;border-top:1px solid #becaca}
+@media(max-width:890px){#grid,.col{grid-template-columns:1fr}.legend{gap:4px 11px}.row,.bar{gap:6px}.view{gap:4px}
+button,select{font-size:13px;padding:8px}#case{max-width:100%;min-width:100%}.bar #play{min-width:55px}.bar button{padding:7px}.head b{font-size:15px}.measure{font-size:13px}.head small{font-size:12px}#time{min-width:75px}header{gap:8px}h2{font-size:30px}}
+.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}</style></head>
+<body><div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 6 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><p id="waitingT19" role="status">Loading the recorded Webots trajectories…</p><header><b>Team 19 &nbsp; / &nbsp; Camera-only navigation</b><nav><a href="#results">Outcomes</a><a href="#pi">Raspberry Pi 4</a><a href="#method">Method</a><a href="report.html">Report</a></nav></header>
+<h1>What happens when the feet leave the frame?</h1>
+<p class="lead">One RGB camera, a known corridor and four controllers. Compare closed-loop Webots + HuNavSim recordings and see when the rover loses its estimate. The Raspberry Pi ran stationary tests.</p>
+<section id="player">
+<div class="row"><select id="case" aria-label="Encounter, width and start"></select><button id="turn">First intervention</button><button id="loss">Track lost</button><button id="near">Closest approach</button><button id="touch" hidden>First contact</button><button id="end">Full paths</button></div>
+<div class="bar"><button id="play">Play</button><button id="zero" aria-label="Restart">↺</button><input id="time" type="range" min="0" step=".032" aria-label="Time in seconds"><span id="clock"></span><select id="rate" aria-label="Playback speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div class="legend"><b>▰ Rover</b><b class="good">● Pedestrian</b><b class="bad">◌ Camera estimate</b><span>+ Goal</span><span>Green strip · accepted position</span><span>Orange · predicted only</span><span>Gray · track unavailable</span></div>
+<div id="grid"></div>
+<p class="minor">Time starts at goal submission. The person reacts to each rover. The event buttons follow Hybrid, except First contact, which finds the earliest contact across the four drives. The strip shows the last track update. The blue fan marks the forward view direction. Camera images are sampled, with their own timestamps. The orange box shows a detection in that photo. Click a photo for the original frame.</p>
+<div class="row"><b>Examples</b> <a href="#oncoming-513">Pass vs. contact</a><a href="#diagonal-714">Diagonal walk</a><a href="#cross-513">Smallest margins</a><a href="#cross-514">Slow MPC trip</a><a href="#oncoming-518">Nav2 timeout</a></div>
+</section>
+<section id="results"><h2>64 closed-loop drives</h2>
+<p>Four policies per initialization. A verified arrival requires Nav2 success and the actual rover within 50 cm of the goal. A clean arrival also requires no matching contact points between the rover and person. The gap is measured against a 30 cm pedestrian disk. A negative gap means a modeled overlap.</p>
+<div class="scroll"><table><thead><tr><th>Selected start</th><th>Nav2 outcome</th><th>Verified arrival</th><th>Contact</th><th>Min. gap</th><th>Elapsed</th><th>Final pose error¹</th><th>Data</th></tr></thead><tbody id="local"></tbody></table></div>
+<p class="minor">¹ Distance between the estimated and actual final rover centers. The simulator reference pose is used for evaluation only.</p>
+<h3>Outcomes by encounter</h3>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Policy</th><th>Drives</th><th>Nav2 goal</th><th>Verified</th><th>Clean</th><th>Contact</th><th>Mean min. gap (cm)</th><th>Mean arrival (s)</th><th>Track at min.</th></tr></thead><tbody><tr><td>All starts</td><td>Nav2</td><td>16</td><td>15</td><td>15</td><td>15</td><td>1</td><td>5.2</td><td>11.68</td><td>1</td></tr><tr><td>All starts</td><td>Predictive speed</td><td>16</td><td>16</td><td>16</td><td>14</td><td>2</td><td>5.1</td><td>12.96</td><td>2</td></tr><tr class="hl"><td>All starts</td><td>Hybrid</td><td>16</td><td>16</td><td>16</td><td>16</td><td>0</td><td>14.3</td><td>11.89</td><td>1</td></tr><tr><td>All starts</td><td>Nav2 + NMPC</td><td>16</td><td>16</td><td>16</td><td>16</td><td>0</td><td>17.4</td><td>12.72</td><td>2</td></tr><tr><td>Oncoming</td><td>Nav2</td><td>8</td><td>7</td><td>7</td><td>7</td><td>1</td><td>1.9</td><td>11.35</td><td>0</td></tr><tr><td>Oncoming</td><td>Predictive speed</td><td>8</td><td>8</td><td>8</td><td>6</td><td>2</td><td>-1.8</td><td>12.96</td><td>0</td></tr><tr class="hl"><td>Oncoming</td><td>Hybrid</td><td>8</td><td>8</td><td>8</td><td>8</td><td>0</td><td>11.6</td><td>12.04</td><td>0</td></tr><tr><td>Oncoming</td><td>Nav2 + NMPC</td><td>8</td><td>8</td><td>8</td><td>8</td><td>0</td><td>13.0</td><td>12.25</td><td>0</td></tr><tr><td>Diagonal</td><td>Nav2</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>6.9</td><td>12.51</td><td>0</td></tr><tr><td>Diagonal</td><td>Predictive speed</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>12.1</td><td>13.98</td><td>0</td></tr><tr class="hl"><td>Diagonal</td><td>Hybrid</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>21.6</td><td>12.00</td><td>0</td></tr><tr><td>Diagonal</td><td>Nav2 + NMPC</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>28.5</td><td>12.66</td><td>0</td></tr><tr><td>Crossing</td><td>Nav2</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>10.1</td><td>11.42</td><td>1</td></tr><tr><td>Crossing</td><td>Predictive speed</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>11.9</td><td>11.93</td><td>2</td></tr><tr class="hl"><td>Crossing</td><td>Hybrid</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>12.5</td><td>11.50</td><td>1</td></tr><tr><td>Crossing</td><td>Nav2 + NMPC</td><td>4</td><td>4</td><td>4</td><td>4</td><td>0</td><td>15.0</td><td>13.70</td><td>2</td></tr></tbody></table></div>
+<h3>Eight matched oncoming starts</h3>
+<p>Hybrid and NMPC each recorded eight clean arrivals. NMPC left more room in 6 of eight pairs. The average difference was 1.46 cm in its favor. Hybrid arrived earlier in 7 pairs, by 0.22 s on average across all eight. One run per setting leaves scheduling variation unresolved.</p>
+<div class="scroll"><table><thead><tr><th>Start</th><th>Width (m)</th><th>Hybrid (cm)</th><th>NMPC (cm)</th><th>Hybrid − NMPC (cm)</th><th>Arrival difference (s)</th></tr></thead><tbody><tr><td>511</td><td>4.2</td><td>15.8</td><td>19.7</td><td>-3.9</td><td>-0.06</td></tr><tr><td>512</td><td>4.2</td><td>20.5</td><td>19.7</td><td>+0.8</td><td>-0.35</td></tr><tr><td>513</td><td>2.4</td><td>2.8</td><td>7.4</td><td>-4.6</td><td>-0.74</td></tr><tr><td>514</td><td>2.4</td><td>5.9</td><td>7.8</td><td>-1.9</td><td>-0.26</td></tr><tr><td>515</td><td>4.2</td><td>18.6</td><td>21.1</td><td>-2.5</td><td>-0.32</td></tr><tr><td>516</td><td>4.2</td><td>17.7</td><td>18.9</td><td>-1.2</td><td>-0.06</td></tr><tr><td>517</td><td>2.4</td><td>6.9</td><td>2.9</td><td>+4.0</td><td>-0.06</td></tr><tr><td>518</td><td>2.4</td><td>4.6</td><td>6.8</td><td>-2.3</td><td>+0.13</td></tr></tbody></table></div>
+<p>Hybrid turned before closest approach in all eight oncoming and four diagonal drives. In all four crossing drives its lateral rule remained off. A successful crossing therefore gives no evidence that the steering rule helped. At crossing 513 both controllers had a negative modeled gap. At crossing 514 the NMPC drive took 9.57 s longer than Hybrid and strongly affected the four-run average.</p>
+<p>Nav2 alone timed out on oncoming 518. The logged forward request never became positive, and the person contacted the stopped rover. We retain this result and avoid crediting the steering override for that difference. Speed scaling had contact on 513 and 518 even though both trips ended at the goal.</p>
+<aside><b>Replay the difference</b> · <a href="#oncoming-513">Oncoming 513</a>
+<p>At 0.83 s Hybrid began to turn. Its last accepted position came at 1.09 s, its last published estimate at 1.60 s, and the closest pass at 4.54 s left 2.8 cm of modeled clearance. In the matched speed-only drive the rover slowed down and contact was logged at 4.93 s. These are separate closed-loop trajectories.</p>
+</aside>
+<h3>Why losing the track matters</h3>
+<p>The rover had no published track at closest approach in 58 of 64 drives. In 56 of those 58 cases even the latest detector output contained no person box. Across the batch the median time since the last accepted observation at closest approach was 2.40 s.</p>
+<p>An additional geometry check projects the simulated ground point under the pedestrian center at closest approach. It was behind the camera plane in 53 drives, outside a side edge in three, below the frame in four and in view in four. These are idealized center projections. A body can remain partly visible. The test does not identify a unique cause of track loss or prove that steering caused the loss.</p>
+<p>Of 6,462 camera updates, 916 supplied accepted positions and 334 used prediction only. The median estimated pedestrian center error over 1,250 available estimates was 21.4 cm. Median final rover position drift was 3.7 cm. The simulator measured the gaps using actual poses. A gap of a few centimeters is too small to treat as a reliable real-world margin.</p>
+<p><a href="results/visibility.csv">Visibility per drive</a> · <a href="results/observations.csv.gz" download>Camera updates (CSV.gz)</a> · <a href="results/commands.csv.gz" download>Applied commands (CSV.gz)</a></p></section><section id="pi">
+<h2>What fits on the Raspberry Pi 4?</h2>
+<p>The stationary board replayed 1,508 identical command inputs per policy from four pilot drives. The table isolates 67 updates with a current published track and a positive forward request. Each component ran in a separate process. The first row only forwards a recorded Nav2 request. Nav2 itself ran on the simulation host.</p>
+<div class="scroll"><table><thead><tr><th>Policy component</th><th>Median (ms)</th><th>P95 (ms)</th><th>Max (ms)</th><th>Mean CPU (ms)</th><th>Over 128 ms</th><th>Peak RSS (MiB)</th></tr></thead><tbody><tr><td>Forward only</td><td>0.004</td><td>0.004</td><td>0.017</td><td>0.005</td><td>0</td><td>27.9</td></tr><tr><td>Predictive speed</td><td>0.324</td><td>0.341</td><td>0.372</td><td>0.264</td><td>0</td><td>28.0</td></tr><tr class="hl"><td>Hybrid</td><td>0.403</td><td>1.140</td><td>1.285</td><td>0.369</td><td>0</td><td>28.0</td></tr><tr><td>Nav2 + NMPC</td><td>46.920</td><td>606.705</td><td>634.730</td><td>164.047</td><td>15</td><td>53.4</td></tr></tbody></table></div>
+<p>The NMPC process exceeded one 128 ms camera interval on 15 of 67 active updates. It found 52 feasible solutions and fell back to braking 15 times. The recorded summary gives separate counts for those events. Hybrid stayed below 1.3 ms per active call. These figures exclude camera processing, ROS scheduling and motor I/O.</p>
+<h3>Separate camera timing check</h3>
+<p>The IMX708 on the stationary Pi captured 33 frames in a four-second test at 640 × 480. The program processed them in RAM after capture with two inference threads. Median decode, resize and detection time was 164.52 ms per frame, with P95 165.05 ms. All 33 exceeded 128 ms. No physical camera images were stored or transferred. This test measures processing time only.</p>
+<div class="scroll"><table><thead><tr><th>Threads</th><th>Webots images</th><th>Median detector (ms)</th><th>P95 (ms)</th><th>Over 128 ms</th></tr></thead><tbody><tr><td>1</td><td>40</td><td>300.649</td><td>301.888</td><td>40</td></tr><tr><td>2</td><td>40</td><td>146.902</td><td>149.779</td><td>40</td></tr><tr><td>3</td><td>40</td><td>117.607</td><td>119.121</td><td>0</td></tr><tr><td>4</td><td>40</td><td>108.412</td><td>109.547</td><td>0</td></tr></tbody></table></div>
+<p>The thread sweep used 40 prerecorded Webots images already decoded to RGB. The stationary monitor defaults to three inference threads and requests 5 frames/s, leaving some compute headroom. Sustained live latency with this configuration remains unmeasured. Metric ranging on the physical camera stays disabled until lens and mount calibration.</p>
+<p><a href="results/camera-check.json">Camera measurements</a> · <a href="results/benchmark.json">Policy and detector measurements</a> · <a href="results/rgb4.json">Four-thread run</a></p></section>
+<section id="method"><h2>How does a single camera measure distance?</h2>
+<div class="col"><div><h3>Project the foot position onto a flat floor</h3>
+<p>YOLOv8n gives a bounding box. We use its bottom center (u, v). In this level virtual camera the forward range is <code>Z = height × fy / (v − cy)</code>. The left offset is <code>Z × (cx − u) / fx</code>. Frames with clipped feet or side edges are rejected. The estimate can still be biased when the shoes are occluded.</p>
+<p>The Kalman filter propagates a single person for at most 0.52 s after the last accepted observation. Ego motion is integrated from requested wheel motion. There is no LiDAR, IMU or encoder feedback.</p></div>
+<div><h3>Use the track before it disappears</h3>
+<p>Nav2 receives known corridor walls and the estimated person disk. Predictive speed compares five scales. Hybrid can turn left or right after two approaching track updates, testing its path against the known walls. The nonlinear MPC override optimizes 14 velocity pairs over 2.8 s with constraints on motion and pedestrian separation.</p>
+<p>After track loss, steering and MPC give control back to Nav2. Speed scaling recovers gradually. A camera-only wall map cannot detect unknown obstacles. These experiments do not establish safe hardware navigation.</p></div></div></section>
+<footer><nav><a href="report.html">Full report</a><a href="protocol.html">Protocol</a><a href="results/drives.csv">Drives</a><a href="results/pairs.csv">Paired results</a><a href="data.html">Timing data</a><a href="data.html">Study data</a></nav></footer>
+<script src="frames.js"></script><script src="measurements.js"></script><script>
+
+(async function() {
+'use strict';
+const textBlock = async function(b){
+  const bytes=Uint8Array.from(atob(b), c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+};
+const [data,stats]=await textBlock(window.archivedWebots);
+delete window.archivedWebots;
+const snapshots=new Map(),poses=new WeakMap();
+function frameURL(id){
+  if (!snapshots.has(id)) {
+    const bytes=Uint8Array.from(atob(window.simulatedCamera.images[id]), c=>c.charCodeAt(0));
+    snapshots.set(id,URL.createObjectURL(new Blob([bytes],{type:'image/webp'})));
+  }
+  return snapshots.get(id);
+}
+function posesURL(run){
+  if (!poses.has(run)) {
+    const rows=['time_s,robot_x_m,robot_y_m,robot_yaw_rad,person_x_m,person_y_m'];
+    for(const f of run.frames)rows.push([f.t,...f.r.slice(0,3),...f.p.slice(0,2)].join(','));
+    poses.set(run,URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv;charset=utf-8'})));
+  }
+  return poses.get(run);
+}
+;
+const $=id=>document.getElementById(id);
+const modes={nav2:'Nav2',predictive:'Predictive speed',hybrid:'Hybrid',mpc:'Nav2 + NMPC'};
+const names={oncoming:'Oncoming',diagonal:'Diagonal',cross:'Crossing'};
+const cases=data.filter(d=>d.mode==='hybrid'), key=d=>d.block+'-'+d.id;
+const fmt=t=>t.toFixed(2)+' s',cm=g=>(g*100).toFixed(1)+' cm';
+const color=f=>f.type==='observed'?'#007862':f.type==='coast'?'#bd611d':'#d7dcdb';
+let selected=[],duration=0,clock=0,timer=0,epoch=0;
+cases.forEach(d=>$('case').add(new Option(names[d.block]+' · '+(d.scene==='open'?'4.2 m':'2.4 m')+' · '+d.id,key(d))));
+function stop(){if(timer)clearInterval(timer);timer=0;$('play').textContent='Play'}
+function choose(id){
+ stop();epoch++;$('case').value=id;
+ selected=Object.keys(modes).map(m=>data.find(x=>key(x)===id&&x.mode===m));
+ duration=Math.max(...selected.map(d=>d.duration));$('time').max=duration;
+ $('grid').innerHTML=selected.map((d,i)=>'<article><div class="row head"><b>'+modes[d.mode]+'</b><small id="why'+i+'"></small></div><div class="view"><canvas width="840" height="490" id="map'+i+'" aria-label="Rover and human trajectories"></canvas><div><a id="open'+i+'" target="_blank"><canvas width="320" height="240" id="photo'+i+'" class="photo" aria-label="Front camera"></canvas></a><small id="stamp'+i+'"></small></div></div><div class="row measure"><span id="state'+i+'"></span><span id="gap'+i+'"></span></div></article>').join('');
+ $('local').innerHTML=selected.map(d=>'<tr class="'+(d.mode==='hybrid'?'hl':'')+'"><td>'+modes[d.mode]+'</td><td>'+d.end.replace('nav2_aborted','aborted')+'</td><td>'+(d.goal?'Yes':'No')+'</td><td>'+(d.hit?'Yes':'No')+'</td><td>'+cm(d.gap)+'</td><td>'+fmt(d.duration)+'</td><td>'+cm(d.drift)+'</td><td><a download="recorded-poses.csv" href="'+posesURL(d)+'">Poses</a></td></tr>').join('');
+ const h=selected[2],first=h.frames.find(f=>f.s||f.reason==='conflict'),lost=h.frames.find((f,i)=>i>0&&h.frames[i-1].a&&!f.a);
+ for(const [b,r] of [['loss',lost],['turn',first]]){$(b).disabled=!r;$(b).onclick=()=>{stop();seek(r.t)}}
+ const contact=selected.flatMap(d=>d.frames.filter(f=>f.hit)).sort((x,y)=>x.t-y.t)[0];
+ $('touch').hidden=!contact;$('touch').disabled=!contact;
+ $('touch').onclick=()=>{stop();if(contact)seek(contact.t)};
+ $('near').onclick=()=>{stop();seek(h.near)};seek(first?.t??h.near)
+}
+function map(d,f,i,k){
+ const c=$('map'+i).getContext('2d'),u=d.scene==='open'?101:143,half=d.scene==='open'?2.1:1.2;
+ c.setTransform(1,0,0,1,0,0);c.fillStyle='#edf0ec';c.fillRect(0,0,840,490);
+ c.setTransform(u,0,0,-u,420-1.75*u,222);
+ function line(list,col,dash=[],w=.03){c.beginPath();for(let j=0;j<list.length;j++){let v=list[j];j?c.lineTo(...v.slice(0,2)):c.moveTo(...v.slice(0,2))}c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])}
+ function circle(p,r,col,stroke=false){c.beginPath();c.arc(...p.slice(0,2),r,0,2*Math.PI);c.lineWidth=.025;if(stroke){c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}}
+ c.fillStyle='#edf0ec';c.fillRect(-3,-2.4,10,5);c.fillStyle='#fff';c.fillRect(-1,-half,5.5,2*half);c.strokeStyle='#7d8d90';c.lineWidth=.025;c.strokeRect(-1,-half,5.5,2*half);
+ for(let x=0;x<=4;x++)line([[x,-half],[x,half]],'#dde3df',[],.01);
+ const [x,y,a]=f.r;
+ c.save();c.translate(x,y);c.rotate(a);
+ c.fillStyle='#476b9414';c.beginPath();c.moveTo(.24,0);c.lineTo(1.94,1.7);c.lineTo(1.94,-1.7);c.closePath();c.fill();c.restore();
+ line([[2.87,0],[3.13,0]],'#14394b');line([[3,-.13],[3,.13]],'#14394b');
+ const h=d.frames.slice(0,k+1);line(h.map(x=>x.r),'#15384b');line(h.map(x=>x.p),'#098570',[.07,.03]);
+ circle(f.p,.30,'#00755f28');circle(f.p,.30,'#00755f',true);circle(f.p,.078,'#00755f');
+ if(f.a){c.setLineDash([.045,.025]);circle(f.a,.30,'#b8541c',true);c.setLineDash([]);circle(f.a,.04,'#b8541c')}
+ c.save();c.translate(x,y);c.rotate(a);c.fillStyle=f.hit?'#bd352a':'#173e50';c.fillRect(-.24,-.21,.48,.42);
+ line([[-.05,.10],[.12,0],[-.05,-.10]],'#fff',[],.035);c.restore();
+ c.setTransform(1,0,0,1,0,0);d.frames.forEach(z=>{c.fillStyle=color(z);c.fillRect(8+z.t/duration*824,459,Math.ceil(824*.032/duration)+1,17)});
+ c.fillStyle='#192e36';c.fillRect(8+clock/duration*824,449,3,36)
+}
+function seek(t){
+ clock=Math.max(0,Math.min(duration,t));$('time').value=clock;$('clock').textContent=fmt(clock);
+ selected.forEach((d,i)=>{
+   const k=Math.max(0,d.frames.findLastIndex(f=>f.t<=clock+.0001)),f=d.frames[k];
+   map(d,f,i,k);
+   const p=d.photos.filter(p=>p[0]<=f.t).at(-1)||d.photos[0];
+   const photo=$('photo'+i),url=frameURL(p[1]);
+   $('stamp'+i).textContent='RGB · '+fmt(p[0])+(p[0]>f.t?' (first available)':'');
+   if(photo.dataset.src!==url){
+    photo.style.visibility='hidden';
+    photo.dataset.src=url;photo.dataset.ready='';const im=new Image();const e=epoch;
+    $('open'+i).href=url;im.onload=()=>{
+      if(epoch!==e||photo.dataset.src!==url)return;
+      const c=photo.getContext('2d');c.drawImage(im,0,0);
+      c.strokeStyle='#ff9946';c.lineWidth=2;for(let [x,y,a,b] of p[2])c.strokeRect(x,y,a-x,b-y);
+      photo.dataset.ready=url;photo.style.visibility='visible'
+    };im.src=url
+   }
+   $('why'+i).textContent=clock>=d.duration?'Ended at '+fmt(d.duration):f.s?'Steer '+(f.s>0?'left':'right'):({missing:'No track',stationary:'Slow track',clear:'Clear forecast',no_gain:'No gain from slowing',nav2:'Nav2 command',no_forward:'No forward request',conflict:'Slow down',solve:'MPC solution',hold:'Hold MPC command',infeasible_brake:'Fallback brake',no_track:'No track'})[f.reason]||f.reason;
+   $('state'+i).textContent=(f.hit?'CONTACT · ':'')+({observed:'Camera update',coast:'Prediction only',absent:'No track'})[f.type];
+   $('state'+i).className=f.hit?'bad':f.type==='observed'?'good':'';
+   $('gap'+i).textContent=f.vx.toFixed(2)+' m/s · '+cm(f.g)+' gap';
+ })
+}
+$('play').onclick=()=>{if(timer){stop();return}if(clock>=duration)seek(0);$('play').textContent='Pause';timer=setInterval(()=>clock>=duration?stop():seek(clock+.064*Number($('rate').value)),64)};
+$('time').oninput=e=>{stop();seek(+e.target.value)};
+$('zero').onclick=()=>{stop();seek(0)};$('end').onclick=()=>{stop();seek(duration)};
+$('case').onchange=()=>{choose($('case').value);history.replaceState(null,'','#'+$('case').value)};
+function jump(){if(cases.some(d=>key(d)===location.hash.slice(1))){choose(location.hash.slice(1));$('player').scrollIntoView();return true}}
+if(!jump())choose('oncoming-513');window.addEventListener('hashchange',jump);
+
+document.body.dataset.loaded='yes';
+document.getElementById('waitingT19').hidden=true;
+})().catch(err=>{
+ document.getElementById('waitingT19').textContent='The replay could not load. Use a current browser and keep the data files next to this page. '+String(err);
+ document.body.dataset.loaded='error';
+});
+</script></body></html>

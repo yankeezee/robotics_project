@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When should a rover steer instead of slowing down? · Team 19</title><style>.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}body{color:#19343b;background:#fafbf8;margin:0 auto;max-width:1000px;padding:12px 4vw 55px;font:16px/1.55 system-ui,sans-serif}main{max-width:960px}p,li{max-width:85ch;overflow-wrap:anywhere}h1{font:normal clamp(31px,4.3vw,48px)/1.08 Georgia,serif;letter-spacing:-.03em;color:#10383f}h2{font-size:23px;margin-top:1.55em;line-height:1.22}h3{font-size:19px}a{color:#006656;text-underline-offset:.18em}img{max-width:100%;height:auto}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d5dfde;padding:7px 12px;vertical-align:top}th{background:#e3ede8}td{background:#fff}tr:nth-child(even) td{background:#f2f6f5}code{font:14px/1.6 Consolas,monospace;background:#edf2ed;color:#365867}pre{padding:10px;background:#edf2ed;white-space:pre-wrap;overflow-wrap:anywhere}.twrap{overflow-x:auto;margin:15px 0 23px}.hint{padding:11px 15px;background:#e9f2ee;color:#204e40}hr{border:none;border-top:1px solid #cbd9d7}</style></head><body><div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 5 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><main><h1>When should a rover steer instead of slowing down?</h1>
+<p>Team 19 · Webots, ROS 2 Nav2 and HuNavSim · <a href="index.html">Interactive comparison</a> · <a href="method.html">Control equations</a> · <a href="data.html">Study data</a></p>
+<p>A rover approaching a moving pedestrian can delay its arrival at a crossing by slowing both wheels. In a head-on encounter the same action can also delay lateral separation. We tested whether a short, scan-checked turn helps in that situation. The primary study contains 96 new closed-loop drives. Two exploratory checks add 24 drives each. The 144 recorded outcomes include aborts and timeouts. None of the earlier speed study&#x27;s outcomes enter these estimates.</p>
+<h2>What the experiment supports</h2>
+<p><strong>An early turn helped in eight ordinary oncoming encounters.</strong> The hybrid improved the minimum disk gap in every matched start against both references. The mean advantage was 15.10 cm over predictive speed control and 9.34 cm over Nav2. All three reached every goal. At closest approach the rover had shifted sideways by 27.3 cm on average with the hybrid, 6.1 cm with the speed limiter and 16.2 cm with Nav2. This is consistent with the earlier observation that slowing both wheels can limit lateral progress. The hybrid took 2.99 s longer than Nav2 and gave up about 10 cm of mean minimum wall margin. Its smallest projected wall margin in this block was 43 cm. The logger recorded two pedestrian contacts with speed control and none with either of the other policies.</p>
+<p><strong>Steering and predicting the correct side are separate questions.</strong> On the ordinary oncoming starts a simple rule steering away from the latest person estimate would have selected the same side eight times out of eight. These starts support the value of an early turn in these corridors. They do not establish that the moving forecast was needed to choose left or right.</p>
+<h3>A case where the side matters</h3>
+<p>In <a href="index.html#diagonal-714">diagonal start 714</a>, the hybrid estimated the person 16 cm to its right, moving across the aisle toward its left at 0.26 m/s. Turning away from the person&#x27;s current position sent the comparison rover left, where the person was heading. The hybrid turned right, toward the space the person was leaving. Both turns had more than 40 cm clearance to the static scan at the initial decision. The predicted minimum disk gaps were −30 cm for the left arc and +52.9 cm for the right. The realized hybrid gap was +17.6 cm. The right turn left more room in this pair of drives. The forecast overestimated the achieved clearance. Neither trajectory was prescribed after the decision.</p>
+<p><a href="results/diagonal-714.png"><img loading="lazy" src="results/diagonal-714.png" alt="Measured poses in diagonal start 714"></a></p>
+<p>The <strong>exploratory diagonal block</strong> contains eight fresh triplets. Both steering controllers activated in the same four starts (711, 714, 716, 717). They chose opposite directions on each. In those four, the forecast choice gained 28.52 cm on average over the current-position rule and recorded zero contacts versus two. This subset was identified after observing the actions. Across *all eight* starts the hybrid had a larger gap in seven pairs and recorded one contact versus three. It reached seven goals versus eight. In <a href="index.html#diagonal-718">start 718</a> neither steering controller turned. All three recorded contact, and the hybrid and speed controller aborted. The simpler rule reached the goal after contact. These outcomes do not justify a claim of uniformly safer or more reliable navigation.</p>
+<h3>Where steering did not contribute</h3>
+<p>In ordinary crossings and departures beside a box, the hybrid never sent a lateral steering override. Its commands followed the speed policy. A difference between these two sets of drives can arise from ROS scheduling, navigation recovery and the pedestrian&#x27;s response. Avoid attributing it to the lateral decision. In crossings, both versions reached six goals in eight starts, compared with seven for Nav2. In departures with a box, both versions reached all eight goals without a logged contact. Nav2 reached seven goals with two pedestrian contacts. No claim about stationary-object classification follows from these navigation outcomes.</p>
+<h3>Why the release event matters</h3>
+<p>With the faster, more central person triggered after 2 cm of rover motion, the hybrid did not activate steering in any drive. In seven released runs the rover was facing roughly across the corridor (86–90° from the corridor axis) when walking began. The hybrid had a published person estimate at just one of these seven release instants. Only two saw a moving estimate by closest approach. In <a href="index.html#transfer-617">start 617</a> the rover timed out before reaching 2 cm. Nav2 logged costmap warnings and action deadlines. There was no moving encounter in that run. It remains a failure and contributes a large 2.01 m gap to the all-drive mean. Among the seven jointly successful pairs, the gain over Nav2 shrank to 0.07 cm. A controller that never triggered cannot explain an improvement through steering.</p>
+<p>With a 0.32 s timer the hybrid steered in 8/8 starts and logged 2 person contacts. Nav2 and predictive speed control logged 7 and 8 respectively. The hybrid had a published track at 8 releases with the timer and reached 8 goals. The hybrid&#x27;s mean minimum gap was -6.9 cm. Even when the turn is enabled, the disk margin can be negative. The timer comparison holds the pedestrian speed, target and corridor fixed but does not force the same initial heading or controller state at release. The evidence supports a dependence on encounter timing and track availability. It does not isolate a speed threshold.</p>
+<p>The timer condition also contains two important counterexamples. In <a href="index.html#timed-613">timed 613</a> and <a href="index.html#timed-618">timed 618</a>, the hybrid steered but still made contact. The two first steering actions came at 1.70 and 1.66 s from goal submission. The contact-free hybrid drives in the same block also include late turns. The available data do not establish a universal trigger deadline. <a href="index.html#transfer-611">Motion-triggered 611</a> and <a href="index.html#timed-611">timed 611</a> illustrate a different outcome with the same initial geometry.</p>
+<h3>What to take forward</h3>
+<p>An early lateral action is promising when a stable approach estimate exists and there is room to turn. A time-only response can work when the person crosses ahead. A missing track during a turn remains a critical failure mode. The next controlled comparison should vary heading and first reliable detection independently, retain a conservative response to unclassified laser obstacles, and evaluate the same policy on new routes and multiple pedestrians before drawing hardware conclusions.</p>
+<h2>What changed</h2>
+<p>The baseline uses NavFn and Regulated Pure Pursuit with a Kalman person track. Predictive speed scales both velocity components together after comparing five forecasts through 1.6 s. The hybrid defaults to that same rule. After two approaching observations it can compare the current twist and left or right steering over 3.4 s. The chosen side must clear the original scan by at least 9 cm in prediction and improve the moving-person forecast by at least 4 cm. The rover checks 0.7 s ahead while steering and releases control back to the planner. <a href="method.html">Full mathematical definition</a> · <a href="protocol.html">Frozen primary protocol</a></p>
+<h2>Primary outcomes</h2>
+<p>Each row covers eight starts. Gap is the mean of per-drive minimum signed distances between a 48 × 42 cm rover rectangle and a 30 cm pedestrian disk. Disk and Leg count drives with projected overlap of the respective shapes. Person and Box count drives with matching Webots contact points. Turn counts drives in which the extra steering branch sent at least one command. Side is the absolute rover displacement from the corridor center at minimum gap. Wall is the mean minimum projected wall margin. Time uses starts where all three reached the goal, with the denominator in parentheses. All other columns retain failures. Positive arrival time changes indicate slower trips.</p>
+<div class="twrap"><table>
+<tr><th>Block</th><th>Controller</th><th>Goals</th><th>Gap cm</th><th>Disk</th><th>Leg</th><th>Person</th><th>Box</th><th>Turn</th><th>Side cm</th><th>Wall cm</th><th>Time s (n)</th></tr>
+<tr><td>Oncoming</td><td>Nav2 baseline</td><td>8/8</td><td>1.4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16.2</td><td>70.6</td><td>12.16 (8)</td></tr>
+<tr><td>Oncoming</td><td>Predictive speed</td><td>8/8</td><td>-4.4</td><td>4</td><td>2</td><td>2</td><td>0</td><td>0</td><td>6.1</td><td>70.4</td><td>15.30 (8)</td></tr>
+<tr><td>Oncoming</td><td>Hybrid</td><td>8/8</td><td>10.7</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td><td>27.3</td><td>60.7</td><td>15.16 (8)</td></tr>
+<tr><td>Crossing</td><td>Nav2 baseline</td><td>7/8</td><td>21.4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.9</td><td>55.0</td><td>13.13 (5)</td></tr>
+<tr><td>Crossing</td><td>Predictive speed</td><td>6/8</td><td>28.7</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1.4</td><td>54.0</td><td>15.94 (5)</td></tr>
+<tr><td>Crossing</td><td>Hybrid</td><td>6/8</td><td>27.1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1.0</td><td>50.2</td><td>18.03 (5)</td></tr>
+<tr><td>Box remains</td><td>Nav2 baseline</td><td>7/8</td><td>23.0</td><td>2</td><td>2</td><td>2</td><td>0</td><td>0</td><td>27.2</td><td>55.4</td><td>20.46 (7)</td></tr>
+<tr><td>Box remains</td><td>Predictive speed</td><td>8/8</td><td>37.4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>31.7</td><td>52.2</td><td>15.53 (7)</td></tr>
+<tr><td>Box remains</td><td>Hybrid</td><td>8/8</td><td>33.0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>25.4</td><td>52.1</td><td>16.70 (7)</td></tr>
+<tr><td>Fast · motion</td><td>Nav2 baseline</td><td>8/8</td><td>-7.7</td><td>6</td><td>5</td><td>5</td><td>0</td><td>0</td><td>30.7</td><td>60.8</td><td>20.72 (7)</td></tr>
+<tr><td>Fast · motion</td><td>Predictive speed</td><td>8/8</td><td>-8.9</td><td>7</td><td>5</td><td>5</td><td>0</td><td>0</td><td>28.7</td><td>61.2</td><td>22.08 (7)</td></tr>
+<tr><td>Fast · motion</td><td>Hybrid</td><td>7/8</td><td>19.1</td><td>6</td><td>3</td><td>3</td><td>0</td><td>0</td><td>26.4</td><td>63.3</td><td>22.45 (7)</td></tr>
+</table></div>
+<p>The motion-triggered fast block includes a timeout before the pedestrian could start. The minimum gap from this stationary drive enters the all-run mean. Use the paired successful subset and the release table to understand this block.</p>
+<h3>Matched changes</h3>
+<p>Entries are hybrid minus the indicated reference, in centimeters or seconds. “Both” requires success by just that pair, regardless of the third controller. The last column counts discordant contact outcomes. The starts are a small designed grid of mirrored settings. No population confidence or safety claim follows from these counts.</p>
+<div class="twrap"><table>
+<tr><th>Block</th><th>Reference</th><th>Larger gap</th><th>Δ gap cm</th><th>Both arrived</th><th>Δ gap both cm</th><th>Δ time both s</th><th>Δ wall both cm</th><th>Δ side both cm</th><th>Contact removed / added</th></tr>
+<tr><td>Oncoming</td><td>Nav2 baseline</td><td>8/8</td><td>+9.34</td><td>8</td><td>+9.34</td><td>+2.99</td><td>-9.88</td><td>+11.16</td><td>0 / 0</td></tr>
+<tr><td>Oncoming</td><td>Predictive speed</td><td>8/8</td><td>+15.10</td><td>8</td><td>+15.10</td><td>-0.15</td><td>-9.72</td><td>+21.21</td><td>2 / 0</td></tr>
+<tr><td>Crossing</td><td>Nav2 baseline</td><td>7/8</td><td>+5.78</td><td>5</td><td>+5.74</td><td>+4.90</td><td>-2.40</td><td>-0.17</td><td>0 / 0</td></tr>
+<tr><td>Crossing</td><td>Predictive speed</td><td>4/8</td><td>-1.53</td><td>5</td><td>-0.79</td><td>+2.09</td><td>-2.86</td><td>-0.30</td><td>0 / 0</td></tr>
+<tr><td>Box remains</td><td>Nav2 baseline</td><td>6/8</td><td>+10.00</td><td>7</td><td>+8.32</td><td>-3.76</td><td>+0.89</td><td>-2.13</td><td>2 / 0</td></tr>
+<tr><td>Box remains</td><td>Predictive speed</td><td>3/8</td><td>-4.44</td><td>8</td><td>-4.44</td><td>+1.32</td><td>-0.10</td><td>-6.30</td><td>0 / 0</td></tr>
+<tr><td>Fast · motion</td><td>Nav2 baseline</td><td>3/8</td><td>+26.80</td><td>7</td><td>+0.07</td><td>+1.74</td><td>-1.38</td><td>+0.25</td><td>2 / 0</td></tr>
+<tr><td>Fast · motion</td><td>Predictive speed</td><td>2/8</td><td>+28.07</td><td>7</td><td>+1.45</td><td>+0.37</td><td>-1.48</td><td>+2.28</td><td>2 / 0</td></tr>
+</table></div>
+<h2>Exploratory results</h2>
+<p>The timer sensitivity repeats the fast block with the same world and agent settings, changing release only. The diagonal block introduces new starts with a pedestrian walking toward the other side. Its Current side controller shares the hybrid forecast gate and changes only the final side selection. It chooses the side away from the latest estimated lateral position when the scan permits. It replaces Nav2 in this block. <a href="timed-protocol.html">Timer protocol</a> · <a href="angled-protocol.html">Diagonal protocol</a></p>
+<div class="twrap"><table>
+<tr><th>Block</th><th>Controller</th><th>Goals</th><th>Gap cm</th><th>Disk</th><th>Leg</th><th>Person</th><th>Box</th><th>Turn</th><th>Side cm</th><th>Wall cm</th><th>Time s (n)</th></tr>
+<tr><td>Fast · timed</td><td>Nav2 baseline</td><td>7/8</td><td>-13.7</td><td>8</td><td>7</td><td>7</td><td>0</td><td>0</td><td>11.9</td><td>70.2</td><td>13.49 (7)</td></tr>
+<tr><td>Fast · timed</td><td>Predictive speed</td><td>8/8</td><td>-15.8</td><td>8</td><td>8</td><td>8</td><td>0</td><td>0</td><td>2.9</td><td>67.0</td><td>17.26 (7)</td></tr>
+<tr><td>Fast · timed</td><td>Hybrid</td><td>8/8</td><td>-6.9</td><td>8</td><td>2</td><td>2</td><td>0</td><td>8</td><td>21.7</td><td>61.9</td><td>14.77 (7)</td></tr>
+<tr><td>Diagonal</td><td>Predictive speed</td><td>7/8</td><td>13.0</td><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td><td>12.7</td><td>67.2</td><td>17.59 (7)</td></tr>
+<tr><td>Diagonal</td><td>Current side</td><td>8/8</td><td>4.9</td><td>4</td><td>3</td><td>3</td><td>0</td><td>4</td><td>22.1</td><td>63.2</td><td>19.07 (7)</td></tr>
+<tr><td>Diagonal</td><td>Hybrid</td><td>7/8</td><td>19.9</td><td>1</td><td>1</td><td>1</td><td>0</td><td>4</td><td>24.8</td><td>60.8</td><td>18.35 (7)</td></tr>
+</table></div>
+<div class="twrap"><table>
+<tr><th>Block</th><th>Reference</th><th>Larger gap</th><th>Δ gap cm</th><th>Both arrived</th><th>Δ gap both cm</th><th>Δ time both s</th><th>Δ wall both cm</th><th>Δ side both cm</th><th>Contact removed / added</th></tr>
+<tr><td>Fast · timed</td><td>Nav2 baseline</td><td>8/8</td><td>+6.76</td><td>7</td><td>+6.67</td><td>+1.28</td><td>-9.03</td><td>+8.33</td><td>5 / 0</td></tr>
+<tr><td>Fast · timed</td><td>Predictive speed</td><td>8/8</td><td>+8.91</td><td>8</td><td>+8.91</td><td>-3.42</td><td>-5.09</td><td>+18.82</td><td>6 / 0</td></tr>
+<tr><td>Diagonal</td><td>Predictive speed</td><td>6/8</td><td>+6.88</td><td>7</td><td>+7.80</td><td>+0.75</td><td>-7.39</td><td>+13.80</td><td>0 / 0</td></tr>
+<tr><td>Diagonal</td><td>Current side</td><td>7/8</td><td>+14.97</td><td>7</td><td>+16.97</td><td>-0.73</td><td>-1.38</td><td>+3.08</td><td>2 / 0</td></tr>
+</table></div>
+<p><a href="results/effects.png"><img loading="lazy" src="results/effects.png" alt="Paired changes among successful pairs"></a></p>
+<h2>Was there an opportunity to steer?</h2>
+<p>Release time is measured from goal submission. Yaw is the mean absolute deviation of the rover heading from the corridor axis at release. Track denotes the latest published marker at or before release, no older than 0.16 s. Moving estimate requires a published velocity of at least 0.15 m/s after release and by minimum gap. It can still point in an unsuitable direction. The tighter approach gate and a forward request are needed to turn. All rates in this table use released drives only.</p>
+<div class="twrap"><table>
+<tr><th>Block</th><th>Controller</th><th>Released</th><th>Release s</th><th>Yaw °</th><th>Track at release</th><th>Moving estimate</th><th>Turn by min.</th><th>Gap cm released</th></tr>
+<tr><td>Oncoming</td><td>Nav2 baseline</td><td>8</td><td>0.32</td><td>0.7</td><td>8/8</td><td>8/8</td><td>0/8</td><td>1.4</td></tr>
+<tr><td>Oncoming</td><td>Predictive speed</td><td>8</td><td>0.32</td><td>0.7</td><td>8/8</td><td>8/8</td><td>0/8</td><td>-4.4</td></tr>
+<tr><td>Oncoming</td><td>Hybrid</td><td>8</td><td>0.32</td><td>0.7</td><td>8/8</td><td>8/8</td><td>8/8</td><td>10.7</td></tr>
+<tr><td>Fast · motion</td><td>Nav2 baseline</td><td>8</td><td>8.63</td><td>76.3</td><td>2/8</td><td>3/8</td><td>0/8</td><td>-7.7</td></tr>
+<tr><td>Fast · motion</td><td>Predictive speed</td><td>8</td><td>9.48</td><td>76.2</td><td>2/8</td><td>2/8</td><td>0/8</td><td>-8.9</td></tr>
+<tr><td>Fast · motion</td><td>Hybrid</td><td>7</td><td>9.56</td><td>87.3</td><td>1/7</td><td>2/7</td><td>0/7</td><td>-6.8</td></tr>
+<tr><td>Fast · timed</td><td>Nav2 baseline</td><td>8</td><td>0.32</td><td>0.5</td><td>8/8</td><td>8/8</td><td>0/8</td><td>-13.7</td></tr>
+<tr><td>Fast · timed</td><td>Predictive speed</td><td>8</td><td>0.32</td><td>0.5</td><td>8/8</td><td>8/8</td><td>0/8</td><td>-15.8</td></tr>
+<tr><td>Fast · timed</td><td>Hybrid</td><td>8</td><td>0.32</td><td>0.5</td><td>8/8</td><td>8/8</td><td>8/8</td><td>-6.9</td></tr>
+<tr><td>Diagonal</td><td>Predictive speed</td><td>8</td><td>4.58</td><td>43.8</td><td>4/8</td><td>6/8</td><td>0/8</td><td>13.0</td></tr>
+<tr><td>Diagonal</td><td>Current side</td><td>8</td><td>4.60</td><td>43.8</td><td>4/8</td><td>6/8</td><td>4/8</td><td>4.9</td></tr>
+<tr><td>Diagonal</td><td>Hybrid</td><td>8</td><td>4.58</td><td>43.7</td><td>4/8</td><td>6/8</td><td>4/8</td><td>19.9</td></tr>
+</table></div>
+<h3>Which side did the rover choose?</h3>
+<p>Only drives with an actual hybrid steering action appear here. Positive y means the pedestrian was estimated on the rover&#x27;s left. Away rule is computed at exactly the same decision instant without resimulating. Request and Turn are minimum gaps predicted at that instant over 3.4 s. Observed is the minimum over the full realized drive. The actual controls and human response continue to evolve. The table cannot validate the unrealized alternatives.</p>
+<div class="twrap"><table>
+<tr><th>Start</th><th>First turn s</th><th>Person y cm</th><th>Away rule</th><th>Hybrid</th><th>Request cm</th><th>Turn cm</th><th>Observed cm</th><th>Steering s</th></tr>
+<tr><td><a href="index.html#live-oncoming-511">Oncoming 511</a></td><td>0.77</td><td>+30.6</td><td>right</td><td>right</td><td>-9.9</td><td>30.1</td><td>16.4</td><td>2.82</td></tr>
+<tr><td><a href="index.html#live-oncoming-512">Oncoming 512</a></td><td>1.79</td><td>-26.5</td><td>left</td><td>left</td><td>-3.4</td><td>17.9</td><td>13.2</td><td>3.07</td></tr>
+<tr><td><a href="index.html#live-oncoming-513">Oncoming 513</a></td><td>0.67</td><td>+25.7</td><td>right</td><td>right</td><td>-22.1</td><td>34.8</td><td>7.1</td><td>4.06</td></tr>
+<tr><td><a href="index.html#live-oncoming-514">Oncoming 514</a></td><td>0.77</td><td>-24.7</td><td>left</td><td>left</td><td>-21.5</td><td>21.9</td><td>7.0</td><td>3.62</td></tr>
+<tr><td><a href="index.html#live-oncoming-515">Oncoming 515</a></td><td>1.66</td><td>+30.2</td><td>right</td><td>right</td><td>-7.4</td><td>7.4</td><td>14.4</td><td>3.17</td></tr>
+<tr><td><a href="index.html#live-oncoming-516">Oncoming 516</a></td><td>0.77</td><td>-27.8</td><td>left</td><td>left</td><td>-7.8</td><td>36.4</td><td>16.9</td><td>3.58</td></tr>
+<tr><td><a href="index.html#live-oncoming-517">Oncoming 517</a></td><td>0.77</td><td>+33.6</td><td>right</td><td>right</td><td>-7.6</td><td>29.9</td><td>6.8</td><td>3.65</td></tr>
+<tr><td><a href="index.html#live-oncoming-518">Oncoming 518</a></td><td>1.66</td><td>-26.1</td><td>left</td><td>left</td><td>-13.9</td><td>8.1</td><td>3.8</td><td>3.26</td></tr>
+<tr><td><a href="index.html#timed-611">Fast · timed 611</a></td><td>0.64</td><td>+10.8</td><td>right</td><td>right</td><td>-28.2</td><td>-10.5</td><td>-1.7</td><td>2.98</td></tr>
+<tr><td><a href="index.html#timed-612">Fast · timed 612</a></td><td>1.60</td><td>-20.0</td><td>left</td><td>left</td><td>-12.5</td><td>-4.1</td><td>-6.3</td><td>1.92</td></tr>
+<tr><td><a href="index.html#timed-613">Fast · timed 613</a></td><td>1.70</td><td>+19.1</td><td>right</td><td>right</td><td>-19.8</td><td>-11.8</td><td>-10.8</td><td>1.92</td></tr>
+<tr><td><a href="index.html#timed-614">Fast · timed 614</a></td><td>0.77</td><td>-12.4</td><td>left</td><td>left</td><td>-22.0</td><td>-3.5</td><td>-8.2</td><td>2.56</td></tr>
+<tr><td><a href="index.html#timed-615">Fast · timed 615</a></td><td>1.79</td><td>+22.7</td><td>right</td><td>right</td><td>-12.7</td><td>-3.9</td><td>-6.9</td><td>1.79</td></tr>
+<tr><td><a href="index.html#timed-616">Fast · timed 616</a></td><td>0.70</td><td>-7.4</td><td>left</td><td>left</td><td>-26.1</td><td>-10.9</td><td>-2.9</td><td>2.69</td></tr>
+<tr><td><a href="index.html#timed-617">Fast · timed 617</a></td><td>0.77</td><td>+11.0</td><td>right</td><td>right</td><td>-26.2</td><td>-12.5</td><td>-6.1</td><td>2.69</td></tr>
+<tr><td><a href="index.html#timed-618">Fast · timed 618</a></td><td>1.66</td><td>-16.7</td><td>left</td><td>left</td><td>-20.4</td><td>-10.7</td><td>-12.2</td><td>1.92</td></tr>
+<tr><td><a href="index.html#diagonal-711">Diagonal 711</a></td><td>0.83</td><td>+25.8</td><td>right</td><td>left</td><td>-24.1</td><td>45.0</td><td>29.5</td><td>3.81</td></tr>
+<tr><td><a href="index.html#diagonal-714">Diagonal 714</a></td><td>0.83</td><td>-16.1</td><td>left</td><td>right</td><td>-8.1</td><td>52.9</td><td>17.6</td><td>3.78</td></tr>
+<tr><td><a href="index.html#diagonal-716">Diagonal 716</a></td><td>0.83</td><td>-15.8</td><td>left</td><td>right</td><td>-16.9</td><td>48.2</td><td>30.7</td><td>3.78</td></tr>
+<tr><td><a href="index.html#diagonal-717">Diagonal 717</a></td><td>0.83</td><td>+24.3</td><td>right</td><td>left</td><td>-16.8</td><td>49.7</td><td>16.7</td><td>3.81</td></tr>
+</table></div>
+<h3>Width sensitivity</h3>
+<div class="twrap"><table>
+<tr><th>Block</th><th>Controller</th><th>2.4 m goals</th><th>Gap cm</th><th>Contacts</th><th>4.2 m goals</th><th>Gap cm</th><th>Contacts</th></tr>
+<tr><td>Oncoming</td><td>Nav2 baseline</td><td>4/4</td><td>-5.1</td><td>0</td><td>4/4</td><td>7.8</td><td>0</td></tr>
+<tr><td>Oncoming</td><td>Predictive speed</td><td>4/4</td><td>-11.1</td><td>2</td><td>4/4</td><td>2.3</td><td>0</td></tr>
+<tr><td>Oncoming</td><td>Hybrid</td><td>4/4</td><td>6.2</td><td>0</td><td>4/4</td><td>15.2</td><td>0</td></tr>
+<tr><td>Crossing</td><td>Nav2 baseline</td><td>3/4</td><td>17.6</td><td>0</td><td>4/4</td><td>25.1</td><td>0</td></tr>
+<tr><td>Crossing</td><td>Predictive speed</td><td>2/4</td><td>29.4</td><td>0</td><td>4/4</td><td>27.9</td><td>0</td></tr>
+<tr><td>Crossing</td><td>Hybrid</td><td>2/4</td><td>24.7</td><td>0</td><td>4/4</td><td>29.6</td><td>0</td></tr>
+<tr><td>Box remains</td><td>Nav2 baseline</td><td>3/4</td><td>7.9</td><td>2</td><td>4/4</td><td>38.0</td><td>0</td></tr>
+<tr><td>Box remains</td><td>Predictive speed</td><td>4/4</td><td>31.9</td><td>0</td><td>4/4</td><td>42.9</td><td>0</td></tr>
+<tr><td>Box remains</td><td>Hybrid</td><td>4/4</td><td>22.2</td><td>0</td><td>4/4</td><td>43.7</td><td>0</td></tr>
+<tr><td>Fast · motion</td><td>Nav2 baseline</td><td>4/4</td><td>-10.3</td><td>3</td><td>4/4</td><td>-5.1</td><td>2</td></tr>
+<tr><td>Fast · motion</td><td>Predictive speed</td><td>4/4</td><td>-8.5</td><td>2</td><td>4/4</td><td>-9.4</td><td>3</td></tr>
+<tr><td>Fast · motion</td><td>Hybrid</td><td>3/4</td><td>44.6</td><td>1</td><td>4/4</td><td>-6.3</td><td>2</td></tr>
+<tr><td>Fast · timed</td><td>Nav2 baseline</td><td>3/4</td><td>-15.9</td><td>4</td><td>4/4</td><td>-11.4</td><td>3</td></tr>
+<tr><td>Fast · timed</td><td>Predictive speed</td><td>4/4</td><td>-16.8</td><td>4</td><td>4/4</td><td>-14.8</td><td>4</td></tr>
+<tr><td>Fast · timed</td><td>Hybrid</td><td>4/4</td><td>-9.3</td><td>2</td><td>4/4</td><td>-4.4</td><td>0</td></tr>
+<tr><td>Diagonal</td><td>Predictive speed</td><td>3/4</td><td>3.2</td><td>1</td><td>4/4</td><td>22.9</td><td>0</td></tr>
+<tr><td>Diagonal</td><td>Current side</td><td>4/4</td><td>-4.6</td><td>3</td><td>4/4</td><td>14.5</td><td>0</td></tr>
+<tr><td>Diagonal</td><td>Hybrid</td><td>3/4</td><td>12.7</td><td>1</td><td>4/4</td><td>27.1</td><td>0</td></tr>
+</table></div>
+<h2>Every terminal failure and recorded contact</h2>
+<p>A positive step is one 32 ms observation. Several positive steps can describe a single contact. A goal can be reached after contact.</p>
+<div class="twrap"><table>
+<tr><th>Start</th><th>Controller</th><th>Outcome</th><th>Elapsed s</th><th>Person steps</th><th>Box steps</th><th>Recoveries</th><th>Data</th></tr>
+<tr><td><a href="index.html#transfer-614">Fast · motion 614</a></td><td>Nav2 baseline</td><td>succeeded</td><td>12.06</td><td>13</td><td>0</td><td>1</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-cross-513">Crossing 513</a></td><td>Nav2 baseline</td><td>nav2_aborted</td><td>39.17</td><td>0</td><td>0</td><td>16</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-cross-513">Crossing 513</a></td><td>Predictive speed</td><td>nav2_aborted</td><td>34.94</td><td>0</td><td>0</td><td>15</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-leave_box-514">Box remains 514</a></td><td>Nav2 baseline</td><td>timeout</td><td>45.02</td><td>21</td><td>0</td><td>6</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-leave_box-518">Box remains 518</a></td><td>Nav2 baseline</td><td>succeeded</td><td>30.46</td><td>55</td><td>0</td><td>6</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-611">Fast · motion 611</a></td><td>Predictive speed</td><td>succeeded</td><td>24.77</td><td>5</td><td>0</td><td>9</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-611">Fast · motion 611</a></td><td>Hybrid</td><td>succeeded</td><td>23.23</td><td>5</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-611">Fast · motion 611</a></td><td>Nav2 baseline</td><td>succeeded</td><td>24.61</td><td>5</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-615">Fast · motion 615</a></td><td>Hybrid</td><td>succeeded</td><td>24.42</td><td>6</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-615">Fast · motion 615</a></td><td>Nav2 baseline</td><td>succeeded</td><td>22.88</td><td>4</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-615">Fast · motion 615</a></td><td>Predictive speed</td><td>succeeded</td><td>24.38</td><td>3</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-oncoming-513">Oncoming 513</a></td><td>Predictive speed</td><td>succeeded</td><td>15.23</td><td>8</td><td>0</td><td>4</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-cross-514">Crossing 514</a></td><td>Hybrid</td><td>nav2_aborted</td><td>43.04</td><td>0</td><td>0</td><td>15</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-cross-518">Crossing 518</a></td><td>Predictive speed</td><td>nav2_aborted</td><td>36.74</td><td>0</td><td>0</td><td>15</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-cross-518">Crossing 518</a></td><td>Hybrid</td><td>nav2_aborted</td><td>39.94</td><td>0</td><td>0</td><td>15</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-612">Fast · motion 612</a></td><td>Predictive speed</td><td>succeeded</td><td>14.18</td><td>6</td><td>0</td><td>1</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#live-oncoming-518">Oncoming 518</a></td><td>Predictive speed</td><td>succeeded</td><td>24.86</td><td>4</td><td>0</td><td>6</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-613">Fast · motion 613</a></td><td>Nav2 baseline</td><td>succeeded</td><td>24.51</td><td>5</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-613">Fast · motion 613</a></td><td>Predictive speed</td><td>succeeded</td><td>24.64</td><td>4</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-613">Fast · motion 613</a></td><td>Hybrid</td><td>succeeded</td><td>23.04</td><td>4</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-617">Fast · motion 617</a></td><td>Predictive speed</td><td>succeeded</td><td>24.45</td><td>6</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-617">Fast · motion 617</a></td><td>Hybrid</td><td>timeout</td><td>45.02</td><td>0</td><td>0</td><td>0</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#transfer-617">Fast · motion 617</a></td><td>Nav2 baseline</td><td>succeeded</td><td>24.61</td><td>5</td><td>0</td><td>8</td><td><a href="results/drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-614">Fast · timed 614</a></td><td>Nav2 baseline</td><td>succeeded</td><td>12.16</td><td>9</td><td>0</td><td>2</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-614">Fast · timed 614</a></td><td>Predictive speed</td><td>succeeded</td><td>14.50</td><td>18</td><td>0</td><td>2</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-618">Fast · timed 618</a></td><td>Predictive speed</td><td>succeeded</td><td>21.95</td><td>18</td><td>0</td><td>6</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-618">Fast · timed 618</a></td><td>Hybrid</td><td>succeeded</td><td>15.49</td><td>5</td><td>0</td><td>4</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-618">Fast · timed 618</a></td><td>Nav2 baseline</td><td>succeeded</td><td>18.21</td><td>14</td><td>0</td><td>6</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-611">Fast · timed 611</a></td><td>Predictive speed</td><td>succeeded</td><td>15.14</td><td>12</td><td>0</td><td>1</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-611">Fast · timed 611</a></td><td>Nav2 baseline</td><td>succeeded</td><td>12.32</td><td>4</td><td>0</td><td>2</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-615">Fast · timed 615</a></td><td>Nav2 baseline</td><td>succeeded</td><td>14.59</td><td>9</td><td>0</td><td>4</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-615">Fast · timed 615</a></td><td>Predictive speed</td><td>succeeded</td><td>19.33</td><td>14</td><td>0</td><td>6</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-612">Fast · timed 612</a></td><td>Predictive speed</td><td>succeeded</td><td>21.57</td><td>11</td><td>0</td><td>6</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-616">Fast · timed 616</a></td><td>Nav2 baseline</td><td>succeeded</td><td>12.64</td><td>2</td><td>0</td><td>1</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-616">Fast · timed 616</a></td><td>Predictive speed</td><td>succeeded</td><td>13.82</td><td>9</td><td>0</td><td>4</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-613">Fast · timed 613</a></td><td>Nav2 baseline</td><td>timeout</td><td>45.02</td><td>24</td><td>0</td><td>8</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-613">Fast · timed 613</a></td><td>Predictive speed</td><td>succeeded</td><td>24.90</td><td>16</td><td>0</td><td>6</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-613">Fast · timed 613</a></td><td>Hybrid</td><td>succeeded</td><td>15.01</td><td>5</td><td>0</td><td>4</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-617">Fast · timed 617</a></td><td>Predictive speed</td><td>succeeded</td><td>14.53</td><td>17</td><td>0</td><td>2</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#timed-617">Fast · timed 617</a></td><td>Nav2 baseline</td><td>succeeded</td><td>12.45</td><td>12</td><td>0</td><td>2</td><td><a href="results/timed_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#diagonal-717">Diagonal 717</a></td><td>Current side</td><td>succeeded</td><td>17.22</td><td>24</td><td>0</td><td>4</td><td><a href="results/diagonal_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#diagonal-714">Diagonal 714</a></td><td>Current side</td><td>succeeded</td><td>17.25</td><td>23</td><td>0</td><td>3</td><td><a href="results/diagonal_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#diagonal-718">Diagonal 718</a></td><td>Current side</td><td>succeeded</td><td>32.45</td><td>26</td><td>0</td><td>8</td><td><a href="results/diagonal_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#diagonal-718">Diagonal 718</a></td><td>Hybrid</td><td>nav2_aborted</td><td>44.80</td><td>24</td><td>0</td><td>17</td><td><a href="results/diagonal_drives.csv" download>Drive data</a></td></tr>
+<tr><td><a href="index.html#diagonal-718">Diagonal 718</a></td><td>Predictive speed</td><td>nav2_aborted</td><td>44.67</td><td>24</td><td>0</td><td>16</td><td><a href="results/diagonal_drives.csv" download>Drive data</a></td></tr>
+</table></div>
+<h2>Integrity and limits</h2>
+<p>The analysis checked all 85,947 command samples and 21,530 synchronized image and scan observations. It recomputed every speed and steering output from the logged request, odometry, tracker output and original scan. All 48 triplets have matching Webots world and Nav2 parameter files and matching planned agent configurations. Spatial release times may differ. The timer check additionally matches its source worlds to the corresponding motion-triggered runs. Simulations required 13 infrastructure retries without a terminal record (8 primary, 2 diagonal, 3 timer). Terminal timeouts are retained. The projected leg screen disagreed with the two-sided contact logger in 0 drives. The 30 cm disk is a different, broader measure.</p>
+<p>The proposed control is a combined change in when to act, horizon length and steering authority. Ordinary versus fast motion changes multiple factors. Timing, world geometry, rigid avatar and live pedestrian response all constrain interpretation. The experiments involve one regular pedestrian and two corridor widths with one drive per policy per start. Performance on a physical rover, real people, crowds or a Raspberry Pi is unknown.</p>
+<p><a href="results/drives.csv" download>Primary runs</a> · <a href="results/pairs.csv" download>Paired changes</a> · <a href="results/timed_drives.csv" download>Timer check</a> · <a href="results/diagonal_drives.csv" download>Diagonal check</a> · <a href="results/commands.csv.gz" download>Command log (CSV.gz)</a></p></main></body></html>

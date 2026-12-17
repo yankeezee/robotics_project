@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the pedestrian leaves · Team 19</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(14px,4vw,48px) 50px;max-width:1260px;font:16px/1.5 system-ui,sans-serif;background:#f8f7f2;color:#182a36}header,.row,.keys,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #aeb8bc;padding:0 0 12px}a{color:#145680;text-underline-offset:3px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04}h1{font-size:clamp(34px,4vw,55px);margin:23px 0 10px}p{margin:10px 0 18px;max-width:82ch}label,small,header{font-size:13px;font-weight:600;letter-spacing:.02em}button,select{font:inherit;padding:8px 10px;border:1px solid #a0afb4;background:white;border-radius:4px;color:inherit;cursor:pointer}select{font-size:15px;display:block;margin-top:3px;width:100%}.controls{display:grid;grid-template-columns:1.5fr 1fr 1.15fr;margin:18px 0 10px}.panel{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:center}canvas{display:block;width:100%;height:auto}.right{min-width:0}figure{margin:0}img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:#e6e9e9}figcaption{font-size:13px;padding:5px 0}.keys{font-size:14px;gap:18px;margin:6px 0}.row{margin:10px 0}.row input{flex:1;min-width:100px;accent-color:#136473}.row button:first-child{background:#153b48;color:white;min-width:85px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:12px;padding:12px 0;border-block:1px solid #bdc5c6}.stats b{font-size:23px;font-variant-numeric:tabular-nums;display:block}.note{border-left:4px solid #0e867b;background:#e9efed;padding:10px 14px;min-height:64px}.warning{border-color:#b22e18;background:#f9eae1}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:15px}th,td{text-align:right;border-bottom:1px solid #ced5d5;padding:8px 5px}th:first-child,td:first-child{text-align:left}h2{font-size:28px;margin:24px 0 8px}#time{font-variant-numeric:tabular-nums;min-width:60px}#strip{margin-top:8px}.muted{color:#53636b;font-size:14px}.scroll{overflow-x:auto}#jump{color:#932f14}button:hover,select:hover{border-color:#145680}.foot{margin-top:24px;border-top:1px solid #aeb8bc;padding-top:14px}@media(max-width:750px){.controls,.panel{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.right{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}.row{gap:5px}.keys{gap:9px;font-size:12px}.row button{padding:7px}.panel{gap:5px}.note{padding:8px}.right figcaption{font-size:11px}body{font-size:15px}}
+.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}</style>
+<div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 2 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><p id="waitingT19" role="status">Loading the recorded Webots trajectories…</p><header><span>TEAM 19 &nbsp; / &nbsp; WEBOTS × HUNAVSIM</span><nav><a href="report.html">Report</a> &nbsp; <a href="protocol.html">Protocol</a> &nbsp; <a href="results/drives.csv">Drive data</a></nav></header>
+<h1>When the pedestrian leaves</h1>
+<p>Watch the green pedestrian leave the blue box. The orange ring marks the robot’s estimate. The thin rays show laser returns from the box that can keep this estimate alive.</p>
+<div class="controls">
+<label>Encounter<select id="scene"></select></label>
+<label>Paired start<select id="seed"></select></label>
+<label>Navigation input<select id="method"></select></label>
+</div>
+<div class="panel">
+<section>
+<div class="keys"><b style="color:#153b48">▰ Robot</b><b style="color:#097369">● Person</b><b style="color:#b84316">◌ Published ring</b><b style="color:#2564a2">■ Box</b><span>＋ Goal</span></div>
+<canvas id="map" width="1120" height="760" aria-label="Measured paths of robot, human and current semantic ring"></canvas>
+</section>
+<div class="right"><figure><img id="rgb" alt="Webots onboard RGB camera"><figcaption id="caption"></figcaption></figure><div class="note" id="explain" aria-live="polite"></div></div>
+</div>
+<div class="row"><button id="play">Play</button><button id="start" title="Start">↺</button><input id="scrub" aria-label="Simulation time" type="range" min="0" step="1" value="0"><b id="time"></b><button id="jump">First stale mark</button></div>
+<canvas id="strip" width="1570" height="32" aria-label="Timeline of semantic marks"></canvas>
+<div class="muted">Grey · no ring &nbsp; / &nbsp; Teal · ring within 30 cm of person &nbsp; / &nbsp; Gold · larger error &nbsp; / &nbsp; Red · stale at departure point</div>
+<div class="stats"><div><small>Current modeled gap</small><b id="gap"></b></div><div><small>Ring center error</small><b id="error"></b></div><div><small>Box beams in sequence</small><b id="beams"></b></div><div><small>Stale time in this drive</small><b id="stale"></b></div></div>
+<h2>Same start, different drives</h2>
+<p id="scenario"></p>
+<div class="scroll"><table><thead><tr><th>Planner input</th><th>Outcome</th><th>Elapsed</th><th>Min. gap</th><th>Contact</th><th>Stale time</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="muted">Each row comes from a separate closed-loop drive. HuNavSim receives the actual robot motion, so the human can respond differently. Negative gap means the 30 cm evaluation disk overlaps the robot envelope. Contact is a separate physics event. A stale ring requires the person to move at least 60 cm, the ring to stay within 30 cm of the start, and the two centers to be at least 50 cm apart.</p>
+<h2>What confirms a person?</h2>
+<p>All three methods keep the full laser scan. Short memory uses camera tracks and grouped laser points, then keeps a confirmed position for up to 0.64 s. Laser support can keep a position for up to 12 s when at least four neighboring beams remain within 24 cm of it. A newly confirmed position more than 25 cm away overrides that memory.</p>
+<p>The blue box begins 22 cm behind the person's initial center. A long run of beams on its front face can pass this test. The marked beam count uses the logged scan and a 2.5 cm tolerance around the box. It is an offline diagnostic. The robot has no access to the true person position or box labels.</p>
+<p class="muted">Paths show recorded poses up to the selected time. The camera panel shows a nearby saved frame with its own timestamp. The 128 ms timeline tracks messages sent to Nav2, not the contents of its costmaps. One rigid avatar translates with HuNavSim, with fixed facing and no animated gait.</p>
+<div class="foot"><a id="raw" download="recorded-poses.csv">Recorded poses (CSV)</a> &nbsp; <a href="results/ticks.csv.gz" download>Sensor observations (CSV.gz)</a> &nbsp; <a href="results/replay.csv">Matched replay</a></div>
+<script src="frames.js"></script><script src="measurements.js"></script><script>
+
+(async function() {
+'use strict';
+const textBlock = async function(b){
+  const bytes=Uint8Array.from(atob(b), c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+};
+const [data,stats]=await textBlock(window.archivedWebots);
+delete window.archivedWebots;
+const snapshots=new Map(),poses=new WeakMap();
+function frameURL(id){
+  if (!snapshots.has(id)) {
+    const bytes=Uint8Array.from(atob(window.simulatedCamera.images[id]), c=>c.charCodeAt(0));
+    snapshots.set(id,URL.createObjectURL(new Blob([bytes],{type:'image/webp'})));
+  }
+  return snapshots.get(id);
+}
+function posesURL(run){
+  if (!poses.has(run)) {
+    const rows=['time_s,robot_x_m,robot_y_m,robot_yaw_rad,person_x_m,person_y_m'];
+    for(const f of run.frames)rows.push([f.t,...f.r.slice(0,3),...f.p.slice(0,2)].join(','));
+    poses.set(run,URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv;charset=utf-8'})));
+  }
+  return poses.get(run);
+}
+;
+const $=id=>document.getElementById(id);
+const names={'live-leave_box':'Departure · box remains','live-leave_clear':'Departure · empty space','live-cross':'Crossing','live-oncoming':'Oncoming','loss-leave_box':'Visual loss · box remains','loss-leave_clear':'Visual loss · empty space'};
+const policies={raw:'LiDAR only',guard:'Short memory',support:'Laser support'};
+const by=(a,b)=>a-b,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const options=(id,list,value)=>{const el=$(id);el.replaceChildren(...list.map(([k,v])=>new Option(v,k)));if(list.some(([k])=>String(k)===String(value)))el.value=value};
+let run,idx=0,timer=0;
+function choose(t=0){
+ stop();
+ const list=data.filter(d=>d.block===$('scene').value);
+ const seeds=[...new Set(list.map(d=>d.seed))].sort(by);
+ options('seed',seeds.map(i=>[i,(list.find(d=>d.seed===i).scene==='open'?'4.2 m':'2.4 m')+' · '+i]),$('seed').value||513);
+ const selected=list.filter(d=>d.seed===+$('seed').value);
+ const ms=Object.keys(policies).filter(m=>selected.some(d=>d.mode===m));
+ options('method',ms.map(m=>[m,policies[m]]),$('method').value||'support');
+ run=selected.find(d=>d.mode===$('method').value);
+ $('scrub').max=run.frames.length-1;
+ $('jump').disabled=!run.frames.some(r=>r.old);
+ $('jump').hidden=$('jump').disabled;
+ $('comparison').innerHTML=ms.map(m=>selected.find(d=>d.mode===m)).map(d=>'<tr style="font-weight:'+(run===d?700:400)+'"><td>'+policies[d.mode]+'</td><td>'+d.end.replace('nav2_aborted','aborted')+'</td><td>'+d.time.toFixed(2)+' s</td><td>'+cm(d.gap)+'</td><td>'+(d.contact?'Yes':'No')+'</td><td>'+d.stale.toFixed(2)+' s</td></tr>').join('');
+ $('raw').href=posesURL(run);
+ $('scenario').textContent=run.block.startsWith('loss')?'Visual tracks are deliberately withheld from the association step from 2.56 to 5.56 s. YOLO and SORT continue to run. The LiDAR stays active.':'Normal sensing. The pedestrian starts moving at '+run.delay.toFixed(2)+' s. No visual observations are artificially removed.';
+ seek(Math.max(0,run.frames.findLastIndex(r=>r.t<=t+.0001)));
+}
+function cm(n){return (n*100).toFixed(1)+' cm'}
+function seek(i){
+ idx=Math.min(run.frames.length-1,Math.max(0,i));$('scrub').value=idx;
+ const f=run.frames[idx],err=f.q?dist(f.p,f.q):null;
+ $('time').textContent=f.t.toFixed(2)+' s';
+ $('gap').textContent=cm(f.g);$('error').textContent=f.q?cm(err):'—';
+ $('beams').textContent=run.box&&f.s==='supported'?f.b:'—';$('stale').textContent=run.stale.toFixed(2)+' s';
+ const photo=run.images.filter(x=>x[0]<=f.t).at(-1)||run.images[0];
+ if(photo){$('rgb').src=frameURL(photo[1]);$('caption').textContent='Camera · '+photo[0].toFixed(2)+' s  /  '+(photo[0]===f.t?'same frame':photo[0]<f.t?'last saved frame':'first saved frame')}
+ $('explain').className='note'+(f.old?' warning':'');
+ $('explain').textContent=(f.m?'Visual tracks withheld. ':'')+(f.old?(f.b>=4&&f.o<4?'The box sustains a false person mark. No other sequence here has four beams.':'A stale ring remains near the start.'):run.mode==='raw'?'Only physical laser returns enter the planner.':!f.q?'No person mark. Physical laser returns are still available.':f.s==='supported'?'Laser returns keep the previous position active.':f.s==='held'?'Holding the last confirmed position for a short time.':'New position confirmed by the camera and LiDAR.')+' '+f.k+' camera track'+(f.k===1?'':'s')+'.';
+ draw(f);
+}
+function draw(f){
+ const cv=$('map'),c=cv.getContext('2d'),U=160,half=run.scene==='open'?2.1:1.2;
+ c.setTransform(1,0,0,1,0,0);c.fillStyle='#eeeDE7';c.fillRect(0,0,1120,760);
+ c.setTransform(U,0,0,-U,280,380);
+ function line(points,color,w,dash=[]){c.beginPath();points.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])}
+ function circle(p,r,color,fill=false,dash=[]){c.beginPath();c.arc(p[0],p[1],r,0,2*Math.PI);c.lineWidth=.024;c.strokeStyle=color;c.fillStyle=color;c.setLineDash(dash);if(fill)c.fill();else c.stroke();c.setLineDash([])}
+ c.fillStyle='#fcfcf9';c.fillRect(-1,-half,5.5,2*half);
+ for(let x=-1;x<=4.5;x+=.5)line([[x,-half],[x,half]],'#e4e6e3',.006);
+ for(let y=-2;y<=2;y+=.5)if(Math.abs(y)<half)line([[-1,y],[4.5,y]],'#e4e6e3',.006);
+ line([[-1,-half],[-1,half],[4.5,half],[4.5,-half],[-1,-half]],'#828e96',.035);
+ line([[2.87,0],[3.13,0]],'#364450',.034);line([[3,-.13],[3,.13]],'#364450',.034);
+ if(run.box){c.fillStyle='#2866a7';c.fillRect(run.box[0]-.12,run.box[1]-.19,.24,.38)}
+ const laser=[f.r[0]+.24*Math.cos(f.r[2]),f.r[1]+.24*Math.sin(f.r[2])];
+ for(const p of f.ray){line([laser,p],'#e7893555',.008);circle(p,.011,'#993211',true)}
+ const history=run.frames.slice(0,idx+1);
+ line(history.map(v=>v.r),'#153b48',.026);line(history.map(v=>v.p),'#098576',.024,[.06,.025]);
+ circle(run.start,.06,'#6c8279');
+ circle(f.p,.3,'#0e8c7d30',true);circle(f.p,.3,'#198073');circle(f.p,.105,'#087666',true);
+ c.save();c.translate(...f.r.slice(0,2));c.rotate(f.r[2]);c.fillStyle='#153b48';c.fillRect(-.24,-.21,.48,.42);
+ line([[-.05,.10],[.12,0],[-.05,-.10]],'#fff',.035);c.restore();
+ if(f.q){circle(f.q,.30,'#c44919',false,[.055,.028]);circle(f.q,.048,'#c44919',true)}
+ line([[3.28,-2.22],[4.28,-2.22]],'#253843',.018);
+ c.setTransform(1,0,0,1,0,0);c.font='20px system-ui';c.fillStyle='#253843';c.fillText('1 m',980,743);
+ const bar=$('strip'),ctx=bar.getContext('2d'),w=bar.width/run.frames.length;
+ run.frames.forEach((v,i)=>{ctx.fillStyle=v.old?'#be3d25':!v.q?'#d9dedb':dist(v.p,v.q)<=.30?'#148377':'#dea52d';ctx.fillRect(i*w,0,w+1,32)});
+ ctx.fillStyle='#0c2434';ctx.fillRect((idx+.5)*w-3,0,6,32);
+}
+function stop(){if(timer)clearInterval(timer);timer=0;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer){stop();return}if(idx===run.frames.length-1)seek(0);$('play').textContent='Pause';timer=setInterval(()=>idx+1<run.frames.length?seek(idx+1):stop(),128)};
+$('scrub').oninput=e=>{stop();seek(+e.target.value)};
+$('start').onclick=()=>{stop();seek(0)};
+$('jump').onclick=()=>{stop();seek(run.frames.findIndex(r=>r.old))};
+options('scene',Object.entries(names).filter(([b])=>data.some(d=>d.block===b)),'live-leave_box');
+['scene','method','seed'].forEach(id=>$(id).onchange=()=>choose(run.frames[idx].t));
+choose(4.2);
+
+document.body.dataset.loaded='yes';
+document.getElementById('waitingT19').hidden=true;
+})().catch(err=>{
+ document.getElementById('waitingT19').textContent='The replay could not load. Use a current browser and keep the data files next to this page. '+String(err);
+ document.body.dataset.loaded='error';
+});
+</script>
+</html>

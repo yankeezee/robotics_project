@@ -1,0 +1,214 @@
+{
+  "throttle_start": "throttled=0x0",
+  "temperature_start": "temp=41.3'C",
+  "measurements": [
+    {
+      "component": "nav2",
+      "all": {
+        "n": 1508,
+        "median_ms": 0.004,
+        "p95_ms": 0.004,
+        "max_ms": 0.171,
+        "cpu_mean_ms": 0.005,
+        "above32": 0,
+        "above128": 0
+      },
+      "active": {
+        "n": 67,
+        "median_ms": 0.004,
+        "p95_ms": 0.004,
+        "max_ms": 0.017,
+        "cpu_mean_ms": 0.005,
+        "above32": 0,
+        "above128": 0
+      },
+      "sum4": {
+        "n": 377,
+        "median_ms": 0.015,
+        "p95_ms": 0.02,
+        "max_ms": 0.182,
+        "cpu_mean_ms": 0,
+        "above32": 0,
+        "above128": 0
+      },
+      "positive_or_feasible": 0,
+      "reasons": {
+        "nav2": 1508
+      },
+      "peak_rss_kib": 28544
+    },
+    {
+      "component": "predictive",
+      "all": {
+        "n": 1508,
+        "median_ms": 0.008,
+        "p95_ms": 0.326,
+        "max_ms": 7.256,
+        "cpu_mean_ms": 0.054,
+        "above32": 0,
+        "above128": 0
+      },
+      "active": {
+        "n": 67,
+        "median_ms": 0.324,
+        "p95_ms": 0.341,
+        "max_ms": 0.372,
+        "cpu_mean_ms": 0.264,
+        "above32": 0,
+        "above128": 0
+      },
+      "sum4": {
+        "n": 377,
+        "median_ms": 0.033,
+        "p95_ms": 1.304,
+        "max_ms": 7.337,
+        "cpu_mean_ms": 0,
+        "above32": 0,
+        "above128": 0
+      },
+      "positive_or_feasible": 0,
+      "reasons": {
+        "no_forward": 16,
+        "stationary": 56,
+        "clear": 23,
+        "conflict": 152,
+        "missing": 1224,
+        "no_gain": 37
+      },
+      "peak_rss_kib": 28648
+    },
+    {
+      "component": "hybrid",
+      "all": {
+        "n": 1508,
+        "median_ms": 0.011,
+        "p95_ms": 0.403,
+        "max_ms": 1.285,
+        "cpu_mean_ms": 0.068,
+        "above32": 0,
+        "above128": 0
+      },
+      "active": {
+        "n": 67,
+        "median_ms": 0.403,
+        "p95_ms": 1.14,
+        "max_ms": 1.285,
+        "cpu_mean_ms": 0.369,
+        "above32": 0,
+        "above128": 0
+      },
+      "sum4": {
+        "n": 377,
+        "median_ms": 0.043,
+        "p95_ms": 1.608,
+        "max_ms": 2.508,
+        "cpu_mean_ms": 0,
+        "above32": 0,
+        "above128": 0
+      },
+      "positive_or_feasible": 0,
+      "reasons": {
+        "no_forward": 16,
+        "stationary": 56,
+        "clear": 23,
+        "steer": 188,
+        "missing": 1224,
+        "conflict": 1
+      },
+      "peak_rss_kib": 28636
+    },
+    {
+      "component": "mpc",
+      "all": {
+        "n": 1508,
+        "median_ms": 0.005,
+        "p95_ms": 0.023,
+        "max_ms": 634.73,
+        "cpu_mean_ms": 7.294,
+        "above32": 67,
+        "above128": 15
+      },
+      "active": {
+        "n": 67,
+        "median_ms": 46.92,
+        "p95_ms": 606.705,
+        "max_ms": 634.73,
+        "cpu_mean_ms": 164.047,
+        "above32": 67,
+        "above128": 15
+      },
+      "sum4": {
+        "n": 377,
+        "median_ms": 0.02,
+        "p95_ms": 55.617,
+        "max_ms": 634.754,
+        "cpu_mean_ms": 0,
+        "above32": 67,
+        "above128": 15
+      },
+      "positive_or_feasible": 52,
+      "reasons": {
+        "no_forward": 23,
+        "solve": 52,
+        "hold": 201,
+        "infeasible_brake": 15,
+        "no_track": 306,
+        "nav2": 911
+      },
+      "peak_rss_kib": 54636
+    },
+    {
+      "component": "rgb1",
+      "all": {
+        "n": 40,
+        "median_ms": 300.649,
+        "p95_ms": 301.888,
+        "max_ms": 302.864,
+        "cpu_mean_ms": 302.387,
+        "above32": 40,
+        "above128": 40
+      },
+      "active": null,
+      "sum4": null,
+      "positive_or_feasible": 16,
+      "reasons": {},
+      "peak_rss_kib": 98008
+    },
+    {
+      "component": "rgb2",
+      "all": {
+        "n": 40,
+        "median_ms": 146.902,
+        "p95_ms": 149.779,
+        "max_ms": 153.122,
+        "cpu_mean_ms": 274.456,
+        "above32": 40,
+        "above128": 40
+      },
+      "active": null,
+      "sum4": null,
+      "positive_or_feasible": 16,
+      "reasons": {},
+      "peak_rss_kib": 97240
+    },
+    {
+      "component": "rgb3",
+      "all": {
+        "n": 40,
+        "median_ms": 117.607,
+        "p95_ms": 119.121,
+        "max_ms": 120.497,
+        "cpu_mean_ms": 308.82,
+        "above32": 40,
+        "above128": 0
+      },
+      "active": null,
+      "sum4": null,
+      "positive_or_feasible": 16,
+      "reasons": {},
+      "peak_rss_kib": 96308
+    }
+  ],
+  "throttle_end": "throttled=0x0",
+  "temperature_end": "temp=54.0'C"
+}

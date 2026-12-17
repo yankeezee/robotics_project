@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Keeping the pedestrian visible to the planner · Team 19</title><style>.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}body{color:#19343b;background:#fafbf8;margin:0 auto;max-width:1000px;padding:12px 4vw 55px;font:16px/1.55 system-ui,sans-serif}main{max-width:960px}p,li{max-width:85ch;overflow-wrap:anywhere}h1{font:normal clamp(31px,4.3vw,48px)/1.08 Georgia,serif;letter-spacing:-.03em;color:#10383f}h2{font-size:23px;margin-top:1.55em;line-height:1.22}h3{font-size:19px}a{color:#006656;text-underline-offset:.18em}img{max-width:100%;height:auto}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d5dfde;padding:7px 12px;vertical-align:top}th{background:#e3ede8}td{background:#fff}tr:nth-child(even) td{background:#f2f6f5}code{font:14px/1.6 Consolas,monospace;background:#edf2ed;color:#365867}pre{padding:10px;background:#edf2ed;white-space:pre-wrap;overflow-wrap:anywhere}.twrap{overflow-x:auto;margin:15px 0 23px}.hint{padding:11px 15px;background:#e9f2ee;color:#204e40}hr{border:none;border-top:1px solid #cbd9d7}</style></head><body><div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 1 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><main><h1>Keeping the pedestrian visible to the planner</h1>
+<p>Team 19 · Controlled Webots study of RGB and 2D LiDAR · <a href="index.html">Open the drive viewer</a></p>
+<h2>Main finding</h2>
+<p>The center-window reconstruction associated 57.9% of accepted positions with walls on common inputs. Foreground grouping reduced this share to 0.0%. Correct ranging alone did not establish a clearance advantage over the LiDAR-only reference. A camera track could disappear before the closest point of the pass.</p>
+<p>In a <strong>separate exploratory extension</strong>, a stationary position backed by current laser returns was still being published within marking range at closest approach on 40/40 drives. The short-memory version did so on 1/40. Relative to LiDAR only, the extension changed the mean minimum modeled gap by <strong>+10.0 cm</strong> and time to goal by <strong>+0.74 s</strong> across 40 jointly completed cases. This result is limited to one stationary avatar in a known corridor.</p>
+<h2>1. Why we changed the navigation baseline</h2>
+<p>The starting point was <a href="https://doi.org/10.3390/s26217046">Choi, Bong and Jeong, Sensors 26(21), 7046</a>. They represented a person as virtual obstacle points in ROS 2 Nav2, replacing selected returns. Their physical trials reported 10/10 arrivals for both modes in the narrow passage and 9/10 for both in the open space. Mean minimum center separation changed from 0.584 to 0.717 m and 0.499 to 0.739 m respectively, in Tables 6–7. These are center distances, not gaps between bodies.</p>
+<p>The earlier local reconstruction used DWB. Narrow arrivals were 10/10 with LiDAR and 0/10 with the reconstructed camera method. Wide arrivals were 2/10 and 1/10. Frequent progress failures also affected the LiDAR-only arm. The article does not specify enough parameters to reproduce its controller exactly. Those observations motivate a new comparison with shared settings.</p>
+<p>We kept NavFn and switched all arms to <a href="https://github.com/ros-navigation/navigation2/tree/humble/nav2_regulated_pure_pursuit_controller">Nav2 Regulated Pure Pursuit</a>. A development configuration could rotate without translating even with no obstacle. The 0.38 m lookahead was shorter than the 0.50 m goal tolerance. In this Humble implementation, heading alignment checks the distance of the lookahead pose against that tolerance. Disabling rotate-to-heading corrected the startup behavior. Collision checks remained on. <a href="results/controls.csv" download>Eight controls</a> finished in both corridor widths, covering empty, box, pedestrian from scan and pedestrian with the correct location supplied. They used an earlier development revision. The decisive baseline is M1 in the main matrix.</p>
+<p>In the final stack the camera used its native 320 × 240 pixels with vertical padding to 320 × 256 for YOLOv8n. The previous reconstruction upsampled to 640 × 480. We increased the Nav2 action acknowledgement timeout to 500 ms after CPU contention produced spurious recoveries. These changes apply equally to all methods. Differences from the historical DWB trials cannot be attributed solely to fusion or solely to the controller.</p>
+<h2>2. What the robot does</h2>
+<p>The rover has two driven wheels of radius 0.08 m separated by 0.38 m. With forward speed v and yaw rate ω, the right and left wheel rates are (v ± 0.19ω)/0.08. Each 32 ms physics update estimates translation from the encoders and heading change from the gyro. The two sensors are both 0.24 m forward of the base. The laser plane is 0.12 m above the camera. The camera looks up 17°. No reference person pose enters perception in a study arm.</p>
+<p>A laser return with range d and bearing θ becomes (x, y) = (d cos θ, d sin θ). For pitch α the optical depth is z = x cos α + 0.12 sin α. The image coordinates are u = 160 − 160y/z and v = 120 − 160(0.12 cos α − x sin α)/z. Points behind the camera are excluded. This explicit projection accounts for the height difference and the tilt, unlike a single assumed horizontal ray through the image center.</p>
+<ul>
+<li><strong>M1, LiDAR only.</strong> Nav2 receives the entire scan. The camera and SORT still run. A shadow estimate is logged and never marked.</li>
+<li><strong>M2, center window.</strong> The reconstruction uses the median of up to five finite ranges around the box bearing. A jump over 0.60 m triggers a search for a point within 0.30 m of the preceding range. The sector is masked and a ring of 72 virtual points of radius 0.30 m is emitted. The exact window and aggregate are reconstruction choices.</li>
+<li><strong>M3, foreground groups.</strong> Group consecutive projected beams with separation at most 0.11 m. Retain groups of at least three points and span no more than 0.55 m. Merge groups within 0.20 m of the nearest group&#x27;s depth and 0.45 m of its centroid. Estimate the midpoint of the extreme beams and add a 0.07 m radial correction for the measured front surface. Keep M2&#x27;s mask and ring. This comparison isolates the change to association as a package.</li>
+<li><strong>M4, verified groups.</strong> Reject groups within 0.12 m of known walls. Require at least four beams, a 0.035–0.58 m span, range at most 2.70 m and two same-ID observations within 0.30 s agreeing within 0.22 m in odometry. Apply the 0.28 m innovation gate while a confirmation is recent. Keep the last confirmed position for up to 0.64 s. The raw scan always remains intact. This is a joint intervention with several safeguards.</li>
+<li><strong>Extra, supported anchor.</strong> Start from M4. Keep a confirmed world position fixed in odometry while a run of at least four fresh returns lies within 0.24 m of it. A new accepted visual position over 0.25 m away invalidates that anchor. Each anchor expires after 12 s or beyond 2.70 m sensor range. On expiry the observer falls back to M4, which may confirm a new position. No pedestrian velocity is inferred. This method relies on the target staying still.</li>
+</ul>
+<p>All variants use a known static wall map with 5 cm grid cells, obstacle inflation radius 0.45 m and scaling factor 5.0. The virtual points can mark within 3 m. The global and local maps supply NavFn and a common path follower. Implementation · Extension · Navigation settings</p>
+<h2>3. Check on identical observations</h2>
+<p>We replayed the same 40 LiDAR-only drives, with original laser scans, odometry and tracked boxes. This removes differences in vehicle motion between perception methods. Each row below uses the same 1,141 tracked frames. M2 is the shadow output with its original warm-up. M3 and M4 start on the first scored frame. A hit is an estimate within 0.40 m of the target center, a broad association test. The mean error uses Euclidean position error on all accepted positions, including held ones. The wall fraction uses accepted estimates. Hit per track frame counts only frames with an active tracked box. Neither fraction is a detector precision or recall estimate.</p>
+<div class="twrap"><table>
+<tr><th>Mode</th><th>Tracked frames</th><th>Estimates</th><th>Near wall</th><th>Wall share</th><th>Hit per track frame</th><th>Mean error</th></tr>
+<tr><td>M2</td><td>1141</td><td>1141</td><td>661</td><td>57.9%</td><td>42.1%</td><td>169.5 cm</td></tr>
+<tr><td>M3</td><td>1141</td><td>1134</td><td>0</td><td>0.0%</td><td>99.4%</td><td>4.8 cm</td></tr>
+<tr><td>M4</td><td>1141</td><td>1270</td><td>0</td><td>0.0%</td><td>96.5%</td><td>6.0 cm</td></tr>
+</table></div>
+<p><a href="results/beam-example.png"><img loading="lazy" src="results/beam-example.png" alt="One recorded laser scan and camera image"></a></p>
+<p>In the illustrated narrow drive (start 201, x = 1.9 m), all five central beams returned the background. Two clusters with twenty returns together gave a 1.38 m foreground estimate. The true center was 1.38 m away. Across the common input set, 407 windows had no beam within 0.40 m of the person. In 333 of those, at least three nearby returns lay on <strong>each</strong> side of the window in the scan. A post hoc check using medians without history gave the following wall fractions.</p>
+<div class="twrap"><table>
+<tr><th>Beams</th><th>1</th><th>3</th><th>5</th><th>9</th><th>15</th><th>31</th></tr>
+<tr><td>Near wall / accepted</td><td>57.3%</td><td>57.3%</td><td>57.3%</td><td>57.3%</td><td>57.2%</td><td>55.1%</td></tr>
+</table></div>
+<p>This diagnoses an angular selection problem in these scenes. It does not show that every timeout came from a wall association. <a href="results/windows.csv" download>Window measurements</a> · <a href="results/replay.csv" download>Per-drive replay</a></p>
+<h2>4. Closed-loop results</h2>
+<p>The <a href="protocol.html">frozen design</a> crosses two widths and two longitudinal positions, preventing the original coupling between width and distance. Ten start IDs change yaw, avatar orientation and lateral offset. Each ID appears in every layout. Each case starts Webots and ROS 2 anew and sends motor commands. An independent audit checks all 200 trajectories, identical matched worlds, one navigation configuration, target contact flags, scan counts, times, path lengths, odometry and goal entry. The 160 primary runs and 40 follow-ups are kept separate. The deadline is 45 simulated seconds.</p>
+<div class="twrap"><table>
+<tr><th>Mode</th><th>Clean</th><th>Contact</th><th>Overlap</th><th>Timeout</th><th>Abort</th><th>Center (m)</th><th>Gap (cm)</th><th>Time (s)</th><th>Path (m)</th></tr>
+<tr><td>M1 · LiDAR only</td><td>40/40</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.693</td><td>18.3</td><td>11.71</td><td>2.82</td></tr>
+<tr><td>M2 · Center window</td><td>36/40</td><td>0</td><td>25</td><td>1</td><td>3</td><td>0.578</td><td>1.5</td><td>17.59</td><td>2.97</td></tr>
+<tr><td>M3 · Foreground groups</td><td>40/40</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.698</td><td>18.4</td><td>12.58</td><td>2.84</td></tr>
+<tr><td>M4 · Verified groups</td><td>40/40</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0.705</td><td>19.1</td><td>13.84</td><td>2.90</td></tr>
+</table></div>
+<p>A clean arrival requires Nav2 success, independently verified entry into the 0.50 m goal disk around (3, 0) and no Webots target contact. Contact is the simulator&#x27;s physical target flag. Overlap means a negative modeled gap on any run. Center, gap, time and path means describe clean arrivals only. The gap uses the shortest distance from the person center to the oriented rectangular planning footprint minus 0.30 m. In body coordinates (u,v) the formula is sqrt(max(|u| − 0.24, 0)² + max(|v| − 0.21, 0)²) − 0.30. It is sampled every 32 ms. The avatar&#x27;s collision geometry is different from this disk. A model overlap is worth reporting even if physical contact was absent.</p>
+<p><a href="results/navigation.png"><img loading="lazy" src="results/navigation.png" alt="Drive outcomes"></a></p>
+<p>M2 masked finite returns while producing no in-range virtual points on 920 recorded updates. M4 preserved the input scan. Its mark was in range on the last sensor update before closest approach in 1 of 40 drives. A lack of current marks does not establish that the internal costmap contained no older points.</p>
+<p><a href="results/perception.png"><img loading="lazy" src="results/perception.png" alt="Common inputs and marking continuity"></a></p>
+<h2>5. Exploratory extension and paired results</h2>
+<p>We added the laser-supported anchor after seeing the early primary trajectories. We selected starts 208–210 first and then expanded to starts 201–207 after seeing the first four successful follow-ups. The second group includes development observations. The whole extension is exploratory. All tested cases are shown, including adverse ones.</p>
+<div class="twrap"><table>
+<tr><th>Mode</th><th>Clean</th><th>Contact</th><th>Overlap</th><th>Timeout</th><th>Abort</th><th>Center (m)</th><th>Gap (cm)</th><th>Time (s)</th><th>Path (m)</th></tr>
+<tr><td>Extra · supported anchor</td><td>40/40</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.794</td><td>28.3</td><td>12.45</td><td>2.94</td></tr>
+</table></div>
+<div class="twrap"><table>
+<tr><th>Starts</th><th>Pairs</th><th>Larger gap</th><th>Δ gap (cm)</th><th>Δ time (s)</th></tr>
+<tr><td>Initial extension · 208–210</td><td>12</td><td>12</td><td>+11.6</td><td>+0.73</td></tr>
+<tr><td>Expansion · 201–207</td><td>28</td><td>28</td><td>+9.3</td><td>+0.74</td></tr>
+<tr><td>Whole panel</td><td>40</td><td>40</td><td>+10.0</td><td>+0.74</td></tr>
+</table></div>
+<p><a href="results/paired-support.png"><img loading="lazy" src="results/paired-support.png" alt="Extra versus LiDAR only"></a></p>
+<p>Each cell below gives clean arrivals / trials followed by the mean minimum modeled gap in cm for clean arrivals. The two off-diagonal cells separate corridor width from starting distance.</p>
+<div class="twrap"><table>
+<tr><th>Width</th><th>Person x</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>Extra</th></tr>
+<tr><td>2.4 m</td><td>1.4 m</td><td>10/10 · 18.2</td><td>9/10 · 4.1</td><td>10/10 · 16.6</td><td>10/10 · 19.2</td><td>10/10 · 26.8</td></tr>
+<tr><td>2.4 m</td><td>1.9 m</td><td>10/10 · 17.7</td><td>9/10 · -3.9</td><td>10/10 · 17.6</td><td>10/10 · 14.0</td><td>10/10 · 26.6</td></tr>
+<tr><td>4.2 m</td><td>1.4 m</td><td>10/10 · 18.6</td><td>10/10 · 6.9</td><td>10/10 · 20.4</td><td>10/10 · 22.2</td><td>10/10 · 30.0</td></tr>
+<tr><td>4.2 m</td><td>1.9 m</td><td>10/10 · 18.6</td><td>8/10 · -2.0</td><td>10/10 · 19.1</td><td>10/10 · 21.0</td><td>10/10 · 30.0</td></tr>
+</table></div>
+<h3>Does starting distance matter independently of width?</h3>
+<p>This secondary breakdown averages the two matched distance contrasts within each seed, then the ten seeds equally. For width we instead hold distance fixed. Values are differences in percentage points with descriptive 95% block bootstrap intervals. The first outcome uses each drive&#x27;s fraction of wall associations on the common input replay. The remaining outcomes use one indicator per actual M2 drive. These comparisons are local to this avatar and geometry.</p>
+<div class="twrap"><table>
+<tr><th>M2 outcome</th><th>Farther minus nearer (pp)</th><th>Wider minus narrower (pp)</th></tr>
+<tr><td>Wall fraction on M1 streams</td><td>+19.4 [+11.8, +26.2]</td><td>-0.4 [-3.0, +2.0]</td></tr>
+<tr><td>Modeled overlap in M2 drives</td><td>+25.0 [+5.0, +45.0]</td><td>-15.0 [-40.0, +5.0]</td></tr>
+<tr><td>Clean M2 arrival</td><td>-10.0 [-30.0, +0.0]</td><td>+0.0 [+0.0, +0.0]</td></tr>
+</table></div>
+<p><a href="results/factorial.csv" download>Interaction and main effects</a></p>
+<h3>Space near the walls</h3>
+<p>The robot can leave more space for the pedestrian by passing closer to a wall. This post hoc diagnostic uses the oriented footprint to measure distance to the closer side wall. All values are in cm. We report the mean of each drive&#x27;s minimum except for the worst observed side gap. The last column takes the smaller of the pedestrian and wall gaps in each drive before averaging.</p>
+<div class="twrap"><table>
+<tr><th>Width</th><th>Mode</th><th>Arrivals</th><th>Person</th><th>Side wall</th><th>Worst side wall</th><th>Closer of the two</th></tr>
+<tr><td>2.4 m</td><td>Verified groups</td><td>20</td><td>16.6</td><td>32.1</td><td>24.7</td><td>16.6</td></tr>
+<tr><td>2.4 m</td><td>LiDAR only</td><td>20</td><td>18.0</td><td>34.9</td><td>29.0</td><td>18.0</td></tr>
+<tr><td>2.4 m</td><td>Supported anchor</td><td>20</td><td>26.7</td><td>26.2</td><td>19.7</td><td>24.2</td></tr>
+<tr><td>4.2 m</td><td>Verified groups</td><td>20</td><td>21.6</td><td>118.4</td><td>96.0</td><td>21.6</td></tr>
+<tr><td>4.2 m</td><td>LiDAR only</td><td>20</td><td>18.6</td><td>123.9</td><td>115.3</td><td>18.6</td></tr>
+<tr><td>4.2 m</td><td>Supported anchor</td><td>20</td><td>30.0</td><td>111.9</td><td>103.2</td><td>30.0</td></tr>
+</table></div>
+<p>Across the 40 matched approaches, the mean change in the smaller of those two clearances was +8.80 [+8.05, +9.64] cm for the extension compared with M1. The corresponding change in side-wall clearance was -10.32 [-11.42, -9.36] cm. These are geometric measurements from the recorded poses.</p>
+<h3>Paired motion comparisons</h3>
+<p>For each contrast we subtract the second method from the first on the same starts. Gap and time contrasts use only pairs with two clean arrivals. We resampled the ten seed blocks 10,000 times, preserving their four layouts, to obtain descriptive percentile intervals. Small-sample uncertainty, adaptive development and a single avatar limit interpretation. These are not population safety bounds.</p>
+<div class="twrap"><table>
+<tr><th>Contrast</th><th>Δ gap (cm) [95%]</th><th>Δ time (s) [95%]</th></tr>
+<tr><td>M4 vs M1</td><td>+0.77 [-1.41, +2.64]</td><td>+2.12 [+0.86, +3.73]</td></tr>
+<tr><td>M4 vs M2</td><td>+17.47 [+10.64, +24.09]</td><td>-3.66 [-6.59, -0.71]</td></tr>
+<tr><td>M3 vs M2</td><td>+16.88 [+9.42, +23.74]</td><td>-4.98 [-7.43, -2.73]</td></tr>
+<tr><td>M4 vs M3</td><td>+0.65 [-1.45, +2.25]</td><td>+1.26 [+0.30, +2.43]</td></tr>
+<tr><td>Extra vs M1</td><td>+10.01 [+9.12, +10.91]</td><td>+0.74 [+0.63, +0.87]</td></tr>
+<tr><td>Extra vs M4</td><td>+9.24 [+7.29, +11.76]</td><td>-1.38 [-2.97, -0.13]</td></tr>
+</table></div>
+<p><a href="results/drives-paired.csv" download>Primary paired results with denominators</a> · <a href="results/support-paired.csv" download>Extension pairs</a> · <a href="results/drives.csv" download>Primary runs</a> · <a href="results/support-drives.csv" download>All follow-up and reference drives</a></p>
+<h2>6. Limits and hardware decision</h2>
+<p>There were 23 interrupted attempts without a terminal result, including 5 that had started recording motion or sensor samples. We preserved them in the <a href="results/interruptions.csv" download>interruption counts</a> and repeated their original job entries. No terminal abort or timeout was discarded. Real-time scheduling under software rendering was variable. The median of per-drive median detector times across all 200 runs was 85 ms on the simulation host. This is neither sensor-to-actuator latency nor Raspberry Pi performance.</p>
+<p>The experiments use a single stationary model and one set of textures, sensor extrinsics and corridor materials. A synthetic counterexample initializes the anchor, removes both the person track and the leg returns, then inserts four adjacent returns from clutter at 1.65 m. The mark survives on the clutter and disappears when only three returns remain. This is a unit test of a failure mechanism, not a measured frequency in Webots. The next controlled tests should include a moving person, an object left behind, real timestamp offsets and calibration drift. Before connecting any drive base, measure the rate of incorrect persistence and the age of the observation that reaches the controller. No claim is made about real-world safety, pedestrian comfort or walking behavior.</p>
+<p>The defensible contribution is separating the choice of laser returns from the continued availability of a person mark during a pass. These two failure modes require different evidence. The first can be audited on identical observations and the second requires closed-loop trajectories.</p></main></body></html>

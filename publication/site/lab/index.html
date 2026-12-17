@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta name="description" content="Explore 423 recorded Webots trials. Compare robot paths, camera detections, control timing and pedestrian clearance.">
+  <title>Replay lab · Team 19</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="data/catalog.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path stroke="#007b73" stroke-width="4" fill="none" d="M1 22h7c6 0 7-14 14-14h8"/><circle fill="#cb6027" cx="15" cy="24" r="4"/></svg> Team 19</a>
+  <nav aria-label="Project"><a href="../">Research home</a><a href="#guide">Reading guide</a></nav>
+</header>
+<main>
+<section class="intro">
+  <h1>Replay lab</h1>
+  <p>Watch the same encounter unfold under two control settings. These are recorded Webots trials with a virtual rover.</p>
+</section>
+<nav id="batches" aria-label="Experiment">
+  <a href="#matched">Matched delays <b>125</b></a>
+  <a href="#live">Live timing <b>8</b></a>
+  <a href="#rgb">Earlier RGB <b>50</b></a>
+  <a href="#position">Position only <b>240</b></a>
+</nav>
+<div class="chooser">
+  <div class="selects">
+    <label>Group<select id="group"></select></label>
+    <label>Encounter<select id="scene"></select></label>
+  </div>
+  <div class="actions">
+    <button id="prev" title="Previous encounter" aria-label="Previous encounter">←</button>
+    <span id="counter"></span>
+    <button id="next" title="Next encounter" aria-label="Next encounter">→</button>
+    <button id="copy">Copy link</button>
+  </div>
+</div>
+<section id="viewer" aria-label="Comparison player">
+<div id="status" role="status">Loading recorded paths…</div>
+<div class="plays" id="plays"></div>
+<div class="controls">
+  <div class="transport">
+    <button id="restart" title="Go to start" aria-label="Go to start">↺</button>
+    <button id="play"><span aria-hidden="true">▶</span> Play</button>
+    <button id="back" title="Back 32 milliseconds" aria-label="Back one physics step">−</button>
+    <button id="forward" title="Forward 32 milliseconds" aria-label="Forward one physics step">+</button>
+    <select aria-label="Playback speed" id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </div>
+  <div class="track"><canvas id="profile" aria-label="Clearance curves for both trials in centimetres"></canvas>
+    <input id="time" type="range" min="0" max="630" value="0" step="1" aria-label="Replay time">
+  </div>
+  <div id="clock"></div>
+</div>
+<div class="options">
+  <div class="legend"><span class="dot orange">Pedestrian</span><span class="dot cyan">Rover A</span><span class="dot blue">Rover B</span><span class="dot ring">Goal</span></div>
+  <div class="toggles"><label><input id="traces" type="checkbox" checked> Full paths</label><label><input id="pred" type="checkbox" checked> Track &amp; forecast</label><label id="boxoption"><input id="boxes" type="checkbox" checked> Detections</label></div>
+</div>
+</section>
+<div class="selection">
+  <div><h2 id="case"></h2><p id="note"></p></div>
+  <div><h2 id="headline"></h2><p id="lesson"></p></div>
+</div>
+<div class="related" id="related"></div>
+<section id="guide">
+  <h2>Reading the replay</h2>
+  <div class="explain">
+    <div><h3>Map and camera</h3>
+    <p>The map uses simulator coordinates. The dashed line joins start to goal, and the bold lines trace motion so far. Faint paths reveal the rest of the recording. The orange disk represents a pedestrian with a 30 cm radius. A grey disk marks a fixed obstacle.</p>
+    <p>The camera shows the most recent image sent for processing. Boxes and the map’s black cross show what the controller computed from that sample. The dashed arrow shows one second of its rollout velocity. These annotations include results returned later. The speed readout is the applied forward command.</p></div>
+    <div><h3>Time and clearance</h3>
+    <p>Playback advances in 32 ms physics steps. The shorter run freezes when it ends. The curves above the slider trace pedestrian clearance from zero to one metre, clipped at both ends. Select the minimum gap on either panel to jump to that instant.</p>
+    <p>The rover’s footprint is 48 × 42 cm. A finish requires reaching within 18 cm of the goal in 20.16 s without overlap. Negative clearance means the simulated shapes intersected. A positive gap alone says little about comfort or physical safety.</p></div>
+    <div><h3>What changed?</h3>
+    <p>The original controller can accept an open central strip with a person at the edge. Strict vetoes that inference. Age only keeps strict steering but accepts late replies while the observation is still valid. Adaptive adds cautious movement at the edge and holds a chosen passing side during an approach.</p>
+    <p>A fixed rollout holds the pedestrian still while scoring candidate motions. A forecast rollout moves the pedestrian using recent velocity. Adaptive can use approach speed for passing even with a fixed rollout. “Advance” and “freeze” refer only to a missing observation in the position study.</p></div>
+  </div>
+</section>
+<footer><span>More from Team 19</span><nav aria-label="Other experiments"><a href="../play.html">Play the pedestrian ↗</a><a href="../passing.html">Passing ↗</a><a href="../occlusion.html">Occlusion ↗</a><a href="../#experiments">Camera + LiDAR ↗</a></nav></footer>
+</main>
+<noscript>This offline viewer requires JavaScript to decode trial data.</noscript>
+</body>
+</html>

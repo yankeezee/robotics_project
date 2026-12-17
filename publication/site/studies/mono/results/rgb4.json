@@ -1,0 +1,1 @@
+{"component": "rgb4", "all": {"n": 40, "median_ms": 108.412, "p95_ms": 109.547, "max_ms": 109.779, "cpu_mean_ms": 363.177, "above32": 40, "above128": 0}, "active": null, "sum4": null, "positive_or_feasible": 16, "reasons": {}, "peak_rss_kib": 96284}

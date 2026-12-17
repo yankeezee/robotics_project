@@ -1,0 +1,51 @@
+{
+  "detector_sha256": "8f195d4fade2a791c2c9b345edae947656900d05b5707fd3dc40a1b283ded02b",
+  "transport": {
+    "edge/camera.py": {
+      "original_sha256": "0bdfebf1c80d362e8d88a8137eec572cf3ca2bfd1245077f4ef222af792c2b72",
+      "published_sha256": "687da299b6983cca4b9c12017dac5387886369a2a58908fba48c08f72f63c46f"
+    },
+    "embedded.py": {
+      "original_sha256": "90e77c0ade491f0223553bbd6a57409fa924ba2640bb9df8bf75cbd67f7681a3",
+      "published_sha256": "cb93a12ee49188df06109fb18a0512ff1d4d364cad1c17e3f362877034e942ee"
+    },
+    "paired/live.py": {
+      "original_sha256": "14f380676f22078ad930f11d3e9619373702a2050ee095dfda299496ced589a9",
+      "published_sha256": "64a2081f7ea25e203cce4b66df196efcc767c77197779a897e60482caf37fd20"
+    },
+    "paired/series.py": {
+      "original_sha256": "e8d93136d8ebeeb4a4b3bab9bf910e9fd1cf50445b5a7bca471b559c379adb11",
+      "published_sha256": "afe1353b999b8467d0ae3555b91558e99b7e0a9202f55ba2752bea317002b43b"
+    },
+    "transfer/camera.py": {
+      "original_sha256": "7bb439a50622a9ede95d2d726dd5fce709fe3974c9430ec2bc07557dce155fdb",
+      "published_sha256": "bbdb9361b0ec891818b01249be8a1d5d32b00b4d1304d3ad2ce8a57f4ab250a8"
+    }
+  },
+  "other_changes": {
+    "paired/audit.py": {
+      "original_sha256": "b014632bb42abac055a1bff3c654441f378d5d30be237ea0813fa7b59cd1808a",
+      "published_sha256": "8c70da1a958542b8d328818578fac23442bf70d82961816e3533196ddfb85101"
+    },
+    "paired/crossover/check.py": {
+      "original_sha256": "d2814932b2c3760cdb88b0e3af739555611497693e8bee24ea201c1ccfa7dc8c",
+      "published_sha256": "9f7dafdd6f17befdbbeae89554b2940c1a31685e323023be71a073fa5b9bf08a"
+    },
+    "paired/live_check.py": {
+      "original_sha256": "ef297d7cc3db50e834a202abb86dde9d768a1d0621b0894aa247a4ee4df9176a",
+      "published_sha256": "c864e456193ab210d0889d3514b783834e7b0f65f746b58605c1eee5c0414f20"
+    },
+    "paired/paths/README.md": {
+      "original_sha256": "6a745168cb27bee76cdb0c27db84827d365029e7462e1784c096ca7f82c700c3",
+      "published_sha256": "28f6179ef4e00fa006fa9f0fb6757addf84bdc65fdb9c41f82a82a4f301e5a91"
+    },
+    "verify.py": {
+      "original_sha256": "ff98f5fb3c33b876f9186b947b34deb68fd2472f5ae2e48f1d4109b214869892",
+      "published_sha256": "d2fd16027d12106d7d848557f44b4ab950c71333c4b5461ae733dab34c546ee4"
+    },
+    "paired/schedules/README.md": {
+      "original_sha256": "ebf324fc26f4857d8b1a72247068860ed9e3285240b7feee2fcce06c536eee7a",
+      "published_sha256": "02bede649c24d00c9c6d07494d111831f7dcc6c0dd135e2cb49141e8d2668575"
+    }
+  }
+}

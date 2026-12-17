@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should the rover slow down? · Team 19</title>
+<style>
+:root{--ink:#172e3b;--green:#00675b;--orange:#b34516;--purple:#66419c;--paper:#f9f8f3;--line:#c5cfcd;--slate:#51606c}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1400px;padding-inline:clamp(16px,3vw,45px);margin:auto}
+header,nav,.line,.legend,.bar,.stamp,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding-block:14px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:14px}
+header b, .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+a{color:#174f79;text-underline-offset:3px}
+h1,h2{font:400 clamp(36px,4.35vw,62px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:23px 0 10px}
+h2{font-size:clamp(29px,3vw,42px);margin-top:30px}
+h3{font-size:18px;margin:12px 0 6px}
+p{margin:6px 0 14px;max-width:90ch}.dek{font-size:17px}
+input,select,button{accent-color:var(--green);font:inherit;color:inherit;cursor:pointer}
+select,button{border:1px solid #aebcbc;background:white;padding:8px 10px;border-radius:4px;font-size:15px}
+button:hover,select:hover{border-color:var(--ink);background:#eff6f2}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #90c6ba}
+label{font-size:13px;font-weight:600;display:block}
+label select{margin-top:3px;width:100%;font-weight:500;display:block}
+.controls{margin:16px 0 8px;align-items:end}.controls label{flex:1}
+.bar{margin:13px 0 8px;padding:10px 0;border-block:1px solid var(--line)}
+.bar #play{background:var(--ink);color:white;min-width:80px}
+button:disabled{opacity:.5;cursor:default}
+#scrub{flex:1;min-width:80px}#time{min-width:63px;font-weight:650}
+.legend{font-size:13px;gap:6px 16px;padding:3px 0 10px}
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pane{border-top:3px solid #78909e;min-width:0}
+.pane:nth-child(2){border-color:#b66a36}.pane:nth-child(3){border-color:#00675b}
+.stamp{justify-content:space-between;gap:6px;margin:6px 0}
+.stamp b{font-size:18px}
+canvas{display:block;width:100%;height:auto}
+small,.small,figcaption{font-size:13px;color:var(--slate)}
+.obs{display:grid;grid-template-columns:minmax(98px,30%) 1fr;gap:10px;margin-top:8px;align-items:start}
+figure{margin:0}img{display:block;width:100%;aspect-ratio:4/3;background:#dfe3e1}figcaption{font-size:12px}
+.sub{font-size:14px;margin:0 0 6px}.sub b{font-size:19px;color:var(--green)}
+.detail{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:38px;border-block:1px solid var(--line);padding:16px 0;margin-top:16px}
+.detail p{margin:4px 0 8px}.detail h3{margin:0 0 8px;font-size:21px}
+#bars{min-height:145px;display:grid;gap:6px;font-size:14px;align-content:center}
+.opt{display:grid;grid-template-columns:60px 1fr 78px 72px;gap:10px;align-items:center}
+.opt span:nth-child(2){background:#e5e9e7;position:relative;height:12px}.opt span i{display:block;height:100%;background:#687c88}
+.opt .value{text-align:right}.opt.chosen{color:var(--green);font-weight:700}
+.opt.chosen span i{background:var(--green)}.opt i:before{content:'';position:absolute;left:var(--target);top:-4px;bottom:-4px;border-left:2px solid #b74416}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-space:nowrap;margin:5px 0 12px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px}th{font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:4px}
+tr.pred{background:#e2eee8;font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.code{font:18px/1.55 Georgia,serif;background:#e6eeea;padding:12px 16px}
+footer{padding:20px 0 60px;border-top:1px solid var(--line)}
+#matrix{table-layout:fixed;min-width:790px}#matrix td,#matrix th{padding:4px;text-align:center}#matrix th:first-child{width:164px;text-align:left}#matrix button{width:100%;border:1px solid transparent;font-size:14px;background:#e9ece9;padding:7px 3px}#matrix button.better{background:#c9e8dd;color:#064e41}#matrix button.worse{background:#f6ddd1;color:#823116}#matrix button:hover{border-color:var(--ink)}
+#results,#method{scroll-margin:10px}
+@media(max-width:900px){.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panes,.duo,.detail{grid-template-columns:1fr;gap:15px}.stamp b{font-size:17px}.bar{position:sticky;top:0;z-index:2;background:var(--paper);gap:6px}.legend{gap:5px 10px}.obs{gap:10px}.bar button,select{font-size:14px;padding:7px}.dek{font-size:16px}header{gap:8px}.controls label{min-width:0}.opt{grid-template-columns:48px 1fr 66px 56px;font-size:13px;gap:6px}.pane{max-width:620px;width:100%;margin-inline:auto}}
+.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}</style></head>
+<body><div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 4 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><p id="waitingT19" role="status">Loading the recorded Webots trajectories…</p><header><b>Team 19 &nbsp; / &nbsp; Webots + HuNavSim</b><nav><a href="#results">Results</a><a href="#method">Control logic</a><a href="report.html">Report</a><a href="results/drives.csv">Data</a></nav></header>
+<main>
+<h1>When should the rover slow down?</h1>
+<p class="dek">All three robots track the person with the same Kalman filter. The first follows Nav2. The second slows down as the person gets close. The third checks whether a slower approach would leave more space.</p>
+<div class="controls">
+<label>Encounter<select id="scene"></select></label>
+<label>Corridor · start<select id="seed"></select></label>
+<button id="cut">First predicted slowdown</button><button id="nogain">No benefit from braking</button><button id="closest">Closest approach</button><button hidden id="hit">First shared contact</button></div>
+<div class="bar"><button id="play">Play</button><button id="restart" title="Start over" aria-label="Start over">↺</button><input id="scrub" aria-label="Time in seconds" type="range" min="0" step=".032"><time id="time"></time></div>
+<div class="legend"><b>▰ Rover</b><b style="color:var(--green)">● Person</b><span style="color:var(--orange)">◯ Tracked person</span><span style="color:#285e99">■ Box</span><span>+ Goal</span><b style="color:var(--purple)">··· Predicted motion</b><span>Speed plot &nbsp; ┄ Requested &nbsp; ━ Applied</span></div>
+<div class="panes" id="panes"></div>
+<p class="small" id="context"></p>
+<div class="detail"><div><div class="kicker">Predictive drive · next 1.6 s</div><h3 id="why"></h3><p id="reason"></p>
+<small>Bar lengths show predicted minimum gaps, including the 30 cm pedestrian disk. The orange line marks the 24 cm target. Negative gaps are shown as numbers. These are forecasts for the current command.</small></div>
+<div id="bars"></div></div>
+<h3>Final outcomes for this start</h3>
+<div class="scroll"><table><thead><tr><th>Speed rule</th><th>Outcome</th><th>Elapsed</th><th>Min. gap</th><th>Slowed</th><th>Extra stop</th><th>Leg overlap</th><th>Data</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="small">All panels use the same clock from goal submission. The human reacts to each rover, so the trajectories may diverge. Images use a lower sampling rate and are timestamped separately. Closest approach selects the predictive drive. The gap comes from measured poses, which are unavailable to the speed controller.</p>
+<section id="results"><h2>Clearance and progress</h2>
+<p>144 primary drives across 48 initializations. The two new speed rules account for 96 drives. The 48 unchanged Kalman baselines come from the earlier study. The separate timing check adds 24 fresh drives with the person released when the rover has moved 2 cm. It is not pooled with the primary results.</p>
+<div class="duo">
+<article><h3>Crossing · time to pass</h3>
+<p>Nav2 and prediction each reached 6 of 8 goals. Only four starts succeeded with both. On those four, the predicted slowdown added <b>2.6 cm of clearance</b> and 0.26 s on average.</p>
+<p><a href="#example-live-cross-511">Watch crossing 511</a> · 15.5 to 25.9 cm</p></article>
+<article><h3>Oncoming · less room to turn</h3>
+<p>Prediction reduced clearance in <b>all eight starts</b> by 5.4 cm on average. The rover had moved less far sideways at closest approach. In the separate 2 cm release check, the gap fell in six of eight starts by 2.4 cm on average across all eight.</p>
+<p><a href="#example-live-oncoming-513">Watch oncoming 513</a> · <a href="#example-sync-oncoming-513">Compare the 2 cm trigger</a></p></article>
+</div>
+<p><b>Contact checks.</b> Six additional re-drives tested a corrected logger. It recorded contact with the person in <a href="#example-check-oncoming-513">oncoming 513 with prediction</a> and <a href="#example-check-leave_box-514">box 514 with proximity control</a>. Both links open at the first contact. The two starts were selected because earlier runs raised concerns, so these checks cannot estimate how often a collision occurs.</p>
+<p><b>Overall, the predictive rule does not justify replacing Nav2.</b> Across the 27 normal starts where both arrived, the gap fell by 1.5 cm and the trip took 1.62 s longer on average. The controller can slow a turn but cannot choose a new path.</p>
+<p class="small"><b>Reading overlaps.</b> The disk is a 30 cm person envelope. The leg screen uses the two leg shapes and chassis in plan view. Neither is a physical contact count. The old contact flag failed a positive control. See <a href="results/contact_audit.csv">all geometric checks</a>, <a href="#example-live-leave_box-514">box 514</a> and <a href="contact_check-report.html">six separate re-drives with corrected logging</a>.</p>
+
+<details><summary>Each matched change in gap and arrival time</summary><a href="results/speed-effects.png"><img alt="Matched changes by encounter type" src="results/speed-effects.png" style="aspect-ratio:auto;height:auto;max-width:1120px"></a></details>
+<div class="controls"><label>Encounter group<select id="family"><option value="live-">Normal sensing</option><option value="loss-">All track losses</option></select></label>
+<label>Corridor<select id="width"><option value="all">Both widths</option><option value="narrow">2.4 m</option><option value="open">4.2 m</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Speed rule</th><th>Arrivals</th><th>Mean min. gap</th><th>Disk overlap</th><th>Leg overlap</th><th>Mean extra stop</th><th>Mean arrival time¹</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p id="joint" class="small"></p>
+<h3>Inspect each pair</h3>
+<div class="controls"><label>Predictive minus<select id="versus"><option value="kalman">Nav2 baseline</option><option value="proximity">Proximity</option></select></label>
+<label>Measure<select id="metric"><option value="minGap">Minimum gap (cm)</option><option value="time">Arrival time (s)</option><option value="end">Arrival</option><option value="extra_stop_s">Extra stop (s)</option></select></label></div>
+<div class="scroll"><table id="matrix"></table></div>
+<p class="small">Click a cell to compare its recordings. Teal means a larger gap, less time or an arrival gained. Orange means the reverse. Gray marks a tie. A dash means one or both robots failed to reach the goal, so arrival time cannot be compared. Large gaps can also result from an early abort.</p></section>
+<section id="method"><h2>From the track to a wheel command</h2>
+<div class="duo"><article><h3>01 · Same perception and path planning</h3>
+<p>YOLOv8n and SORT identify a person. Grouped 2D laser returns correct a constant-velocity Kalman filter. The filter can continue to use matching laser returns after losing the camera. All physical scan points still reach Nav2. NavFn and Regulated Pure Pursuit provide a requested forward speed v and turn rate ω.</p>
+<p>The proximity rule uses the current estimated gap. It scales both commands linearly from zero at 12 cm to full speed at 55 cm. The predictive rule instead simulates five possible speed scales. Both preserve the requested curvature.</p>
+</article><article><h3>02 · Compare positions at the same time</h3>
+<p>At times 0.1, 0.2, …, 1.6 s, project the pedestrian forward and the robot along a constant-curvature arc. For each scale s calculate the smallest rectangle-to-person gap along the arc.</p>
+<div class="code">p(t) = p₀ + u t<br>g(s) = minₜ dist(p(t), robot footprint at t) − 0.30 m<br>(v′, ω′) = (s v, s ω)</div>
+<p>Choose the fastest scale with g ≥ 0.24 m. If all miss the target, maximize g(s) − 0.025(1 − s) in meters. When slowing down would not help enough, keep the current command. The target offers no clearance guarantee.</p>
+</article></div>
+<p>Both additional rules require a moving person and a forward command. Speed can be cut immediately and recovers gradually. They leave stop, reverse and rotation commands unchanged. The planner still chooses where to turn. A new lateral path is outside this experiment.</p>
+<p class="small">One rigid avatar is translated by the live HuNavSim agent manager. The disk represents a 30 cm radius around the person. The leg screen compares the projected leg cylinders with the rover chassis. Both measures use recorded poses. Historical contact flags failed a positive control and are excluded. All trials are simulated.</p>
+</section>
+<footer><nav><a href="report.html">Full report</a><a href="protocol.html">Design</a><a href="results/pairs.csv">Paired results</a><a href="results/commands.csv.gz" download>All commands (CSV.gz)</a><a href="results/shadow.csv">Baseline forecast audit</a><a href="data.html">Study data</a></nav></footer>
+</main><script src="frames.js"></script><script src="measurements.js"></script><script>
+
+(async function() {
+'use strict';
+const textBlock = async function(b){
+  const bytes=Uint8Array.from(atob(b), c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+};
+const [data,stats]=await textBlock(window.archivedWebots);
+delete window.archivedWebots;
+const snapshots=new Map(),poses=new WeakMap();
+function frameURL(id){
+  if (!snapshots.has(id)) {
+    const bytes=Uint8Array.from(atob(window.simulatedCamera.images[id]), c=>c.charCodeAt(0));
+    snapshots.set(id,URL.createObjectURL(new Blob([bytes],{type:'image/webp'})));
+  }
+  return snapshots.get(id);
+}
+function posesURL(run){
+  if (!poses.has(run)) {
+    const rows=['time_s,robot_x_m,robot_y_m,robot_yaw_rad,person_x_m,person_y_m'];
+    for(const f of run.frames)rows.push([f.t,...f.r.slice(0,3),...f.p.slice(0,2)].join(','));
+    poses.set(run,URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv;charset=utf-8'})));
+  }
+  return poses.get(run);
+}
+;
+const $=id=>document.getElementById(id);
+const names={'live-oncoming':'Oncoming','live-cross':'Crossing','live-leave_box':'Box remains','live-leave_clear':'Empty departure','loss-leave_box':'Loss · box remains','loss-leave_clear':'Loss · empty space','sync-oncoming':'Timing check · 2 cm'};
+const checks={'check-oncoming':'Contact test · oncoming','check-leave_box':'Contact test · box'};
+const policies={kalman:'Nav2 baseline',proximity:'Proximity',predictive:'Predictive'};
+const colors=['#395166','#a45824','#006e61'];
+const fmt=x=>x.toFixed(2)+' s',cm=x=>(100*x).toFixed(1)+' cm';
+const options=(id,list,value)=>{const el=$(id);el.replaceChildren(...list.map(([k,v])=>new Option(v,k)));if(list.some(([k])=>String(k)===String(value)))el.value=value};
+let selected=[],timer=0,clock=0,goal=null,limit=0;
+const describe={baseline:'Nav2 command',missing:'No current track',stationary:'Low estimated motion',no_forward:'No forward request',near:'Inside proximity band',clear:'Full speed allowed',conflict:'Conflict ahead',no_gain:'Braking has no clear gain'};
+function choose(seed=+$('seed').value,t=null){
+ stop();
+ const list=data.filter(d=>d.block===$('scene').value);
+ const seeds=[...new Set(list.map(d=>d.seed))].sort((a,b)=>a-b);
+ options('seed',seeds.map(i=>[i,(list.find(d=>d.seed===i).scene==='open'?'4.2 m':'2.4 m')+' · '+i]),seed);
+ selected=Object.keys(policies).map(m=>list.find(d=>d.seed===+$('seed').value&&m===d.mode));
+ goal=selected[2];limit=Math.max(...selected.map(d=>d.time));
+ $('scrub').max=limit;
+ $('panes').innerHTML=selected.map((d,i)=>'<div class="pane"><div class="stamp"><b>'+policies[d.mode]+'</b><small id="stamp'+i+'"></small></div><canvas id="map'+i+'" width="810" height="585" aria-label="Trajectory in the corridor"></canvas><canvas id="plot'+i+'" width="810" height="145" aria-label="Applied and requested speeds"></canvas><div class="obs"><figure><img id="pic'+i+'" alt="Onboard camera"><figcaption id="cap'+i+'"></figcaption></figure><div><div class="sub" id="stat'+i+'"></div><small id="state'+i+'"></small></div></div></div>').join('');
+ $('comparison').innerHTML=selected.map(d=>'<tr class="'+(d.mode==='predictive'?'pred':'')+'"><td>'+policies[d.mode]+'</td><td>'+d.end.replace('nav2_aborted','aborted')+'</td><td>'+fmt(d.time)+'</td><td>'+cm(d.minGap)+'</td><td>'+fmt(d.action_s)+'</td><td>'+fmt(d.extra_stop_s)+'</td><td>'+(d.legs?'Yes':'No')+'</td><td><a download="recorded-poses.csv" href="'+posesURL(d)+'">Poses</a></td></tr>').join('');
+ $('context').textContent=(goal.block.startsWith('sync')?'Timing check. The person starts once the rover moves 2 cm, at '+selected.map(d=>fmt(d.delay)).join(' / ')+' in panel order.':goal.block.startsWith('loss')?'Visual tracks are withheld from 2.56 to 5.56 s, while the LiDAR stays active.':'Normal sensing. Motion begins at '+fmt(goal.delay)+'.')+' Dotted paths show the forecast under the full request. The shaded purple markers show both positions at the predicted minimum gap.';
+ const cut=goal.frames.find(r=>r.why==='conflict'),ng=goal.frames.find(r=>r.why==='no_gain');
+ $('cut').disabled=!cut;$('nogain').disabled=!ng;
+ $('cut').onclick=()=>{stop();seek(cut.t)};$('nogain').onclick=()=>{stop();seek(ng.t)};
+ const hit=selected.flatMap(d=>d.frames.filter(f=>f.points?.length)).sort((a,b)=>a.t-b.t)[0];
+ $('hit').hidden=!hit;
+ if(hit){
+   $('hit').onclick=()=>{stop();seek(hit.t)};
+   $('context').textContent='Separate diagnostic re-drive. Red dots indicate simultaneous contact points reported on both bodies. The old drives lack these data. These two selected starts are excluded from the tables and paired changes below.';
+ }
+ seek(t===null?(hit?.t??cut?.t??ng?.t??goal.closest):t)
+}
+function detail(f){
+ $('why').textContent=describe[f.why];
+ if(!f.opts){$('bars').textContent='No forward rollout at this sample.';$('reason').textContent='A rollout requires a valid moving track and a positive forward request. The last speed reduction can still be releasing.';return}
+ const vals=f.opts,max=Math.max(.31,...vals),scales=[1,.75,.50,.25,0];
+ $('reason').textContent='At full speed the forecast gap is '+cm(vals[0])+' in '+fmt(f.eta)+'. Target speed is '+Math.round(100*f.target)+'% of the Nav2 request. The applied scale is '+Math.round(100*f.scale)+'%.';
+ $('bars').innerHTML=vals.map((v,i)=>'<div class="opt '+(scales[i]===f.target?'chosen':'')+'"><span>'+(100*scales[i])+'%</span><span style="--target:'+(100*.24/max)+'%"><i style="width:'+Math.max(0,100*v/max)+'%"></i></span><span class="value">'+cm(v)+'</span><span>'+(scales[i]===f.target?'Selected':'')+'</span></div>').join('');
+}
+function seek(t){
+ clock=Math.max(0,Math.min(limit,t));$('scrub').value=clock;$('time').textContent=fmt(clock);
+ selected.forEach((d,i)=>{
+  const idx=Math.max(0,d.frames.findLastIndex(r=>r.t<=clock+.0001)),f=d.frames[idx];
+  $('stamp'+i).textContent=(clock>=d.time?'Ended · ':'Sample · ')+fmt(f.t);
+  const photo=d.photos.filter(p=>p[0]<=f.t).at(-1)||d.photos[0];
+  if(photo){$('pic'+i).src=frameURL(photo[1]);$('cap'+i).textContent='RGB · '+fmt(photo[0])+(photo[0]>f.t?' (first)':'')}
+  $('stat'+i).innerHTML='<b>'+f.sent[0].toFixed(2)+' m/s</b> · '+cm(f.g)+' gap';
+  $('state'+i).textContent=describe[f.why]+(f.scale<f.target-1e-5?' · releasing':'')+'. '+Math.round(f.scale*100)+'% of request.';
+  if(f.points?.length)$('state'+i).innerHTML+='<br><b style="color:#a12729">Shared contact detected</b>';
+  draw(d,i,f,idx);if(i===2)detail(f);
+ });
+}
+function arc(r,v,w,t){
+ const [x,y,a]=r,b=a+w*t;
+ return Math.abs(w)<1e-7?[x+v*t*Math.cos(a),y+v*t*Math.sin(a)]:[x+v/w*(Math.sin(b)-Math.sin(a)),y+v/w*(Math.cos(a)-Math.cos(b))];
+}
+function draw(d,i,f,idx){
+ const c=$('map'+i).getContext('2d'),U=129,half=d.scene==='open'?2.1:1.2;
+ c.setTransform(1,0,0,1,0,0);c.fillStyle='#edeee8';c.fillRect(0,0,810,585);
+ c.setTransform(U,0,0,-U,180,290);
+ function line(points,color,w,dash=[]){c.beginPath();points.forEach((v,j)=>j?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])}
+ function circle(p,r,color,fill=false,dash=[]){c.beginPath();c.arc(p[0],p[1],r,0,2*Math.PI);c.lineWidth=.024;c.strokeStyle=color;c.fillStyle=color;c.setLineDash(dash);if(fill)c.fill();else c.stroke();c.setLineDash([])}
+ c.fillStyle='#fefefa';c.fillRect(-1,-half,5.5,2*half);
+ for(let x=-1;x<=4.5;x+=.5)line([[x,-half],[x,half]],'#dde4e3',.007);
+ for(let y=-2;y<=2;y+=.5)if(Math.abs(y)<half)line([[-1,y],[4.5,y]],'#dde4e3',.007);
+ line([[-1,-half],[-1,half],[4.5,half],[4.5,-half],[-1,-half]],'#828e96',.035);
+ line([[2.87,0],[3.13,0]],'#263b4c',.037);line([[3,-.13],[3,.13]],'#263b4c',.037);
+ if(d.box){c.fillStyle='#2866a7';c.fillRect(d.box[0]-.12,d.box[1]-.19,.24,.38)}
+ const hist=d.frames.slice(0,idx+1);
+ line(hist.map(v=>v.r),'#153b48',.031);line(hist.map(v=>v.p),'#098576',.028,[.06,.025]);
+ circle(d.start,.05,'#6c8279');
+ circle(f.p,.3,'#0e8c7d30',true);circle(f.p,.3,'#198073');circle(f.p,.08,'#087666',true);
+ c.save();c.translate(...f.r.slice(0,2));c.rotate(f.r[2]);c.fillStyle='#153b48';c.fillRect(-.24,-.21,.48,.42);
+ line([[-.05,.10],[.12,0],[-.05,-.10]],'#fff',.035);c.restore();
+ if(f.q){circle(f.q,.30,'#c44919',false,[.055,.028]);circle(f.q,.045,'#c44919',true)}
+ for(const p of f.points||[]){circle(p,.08,'#fff',true);circle(p,.055,'#c7252a',true)}
+ if(f.opts){
+  const u=t=>arc(f.r,...f.ask,t),p=t=>[f.q[0]+t*f.vel[0],f.q[1]+t*f.vel[1]];
+  const future=Array.from({length:17},(_,j)=>j/10);
+  for(const fn of [u,p]){
+   line(future.map(fn),'#663b97',.032,[.048,.035]);
+   circle(fn(f.eta),.10,'#784da875',true);circle(fn(f.eta),.105,'#68488b');
+  }
+  line([u(f.eta),p(f.eta)],'#66419c88',.018,[.03,.04]);
+ }
+ const plot=$('plot'+i),ctx=plot.getContext('2d'),px=t=>60+t*728/limit,py=v=>109-v*285;
+ ctx.fillStyle='#fbfbf9';ctx.fillRect(0,0,810,145);
+ ctx.strokeStyle='#c9d2d3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(60,py(0));ctx.lineTo(790,py(0));ctx.stroke();
+ ctx.fillStyle='#4b6067';ctx.font='20px system-ui';ctx.fillText('0.26',6,py(.26)+6);ctx.fillText('0',30,114);
+ for(const j of [1,2]){
+   ctx.beginPath();ctx.strokeStyle=j===1?'#aab0b1':colors[i];ctx.lineWidth=j===1?4:3;
+   ctx.setLineDash(j===1?[8,4]:[]);
+   d.profile.forEach((r,k)=>k?ctx.lineTo(px(r[0]),py(r[j])):ctx.moveTo(px(r[0]),py(r[j])));
+   ctx.stroke();
+ }
+ ctx.setLineDash([]);ctx.beginPath();ctx.strokeStyle='#242f36';ctx.lineWidth=3;ctx.moveTo(px(clock),10);ctx.lineTo(px(clock),140);ctx.stroke();
+}
+function stop(){if(timer)clearInterval(timer);timer=0;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer){stop();return}if(clock>=limit)seek(0);$('play').textContent='Pause';timer=setInterval(()=>clock>=limit?stop():seek(clock+.064),64)};
+$('scrub').oninput=e=>{stop();seek(+e.target.value)};
+$('restart').onclick=()=>{stop();seek(0)};
+$('closest').onclick=()=>{stop();seek(goal.closest)};
+['scene','seed'].forEach(id=>$(id).onchange=()=>choose());
+options('scene',Object.entries({...names,...checks}),'live-cross');
+Object.entries(names).forEach(([k,v])=>$('family').add(new Option(v,k)));
+function summarize(){
+ const list=data.filter(d=>d.block.startsWith($('family').value)&&($('width').value==='all'||d.scene===$('width').value));
+ const mean=(a,key)=>a.reduce((s,d)=>s+Number(d[key]),0)/a.length;
+ const count=(l,fn)=>l.filter(fn).length+'/'+l.length;
+ const success=d=>d.end==='succeeded';
+ const joint=list.filter(d=>list.filter(r=>r.seed===d.seed&&r.block===d.block).every(success));
+ $('joint').textContent='¹ Mean arrival time uses the '+(joint.length/3)+' starts for which all three reached the goal. The gap and time spent stopped include failures. Overlap means a negative gap to the person disk. Extra stop counts the duration with a positive Nav2 request and a zero output.';
+ $('stats').innerHTML=Object.entries(policies).map(([m,title])=>{
+   const a=list.filter(d=>d.mode===m),ok=joint.filter(d=>d.mode===m);
+   return '<tr class="'+(m==='predictive'?'pred':'')+'"><td>'+title+'</td><td>'+count(a,success)+'</td><td>'+cm(mean(a,'minGap'))+'</td><td>'+count(a,d=>d.minGap<0)+'</td><td>'+count(a,d=>d.legs)+'</td><td>'+fmt(mean(a,'extra_stop_s'))+'</td><td>'+(ok.length?fmt(mean(ok,'time')):'—')+'</td></tr>';
+ }).join('');
+}
+function matrix(){
+ const metric=$('metric').value,ref=$('versus').value,starts=[511,512,513,514,515,516,517,518];
+ const bool=metric==='end',time=metric==='time';
+ const value=x=>bool?Number(x.end==='succeeded'):x[metric]*(metric==='minGap'?100:1);
+ const pretty=v=>bool?(v?'Yes':'No'):v.toFixed(metric==='minGap'?1:2);
+ const head='<thead><tr><th>Encounter</th>'+starts.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead>';
+ $('matrix').innerHTML=head+'<tbody>'+Object.entries(names).map(([b,title])=>'<tr><th>'+title+'</th>'+starts.map(s=>{
+  const pick=m=>data.find(r=>r.block===b&&r.mode===m&&r.seed===s),k=pick('predictive'),r=pick(ref);
+  const a=value(k),base=value(r),diff=a-base,effect=time||metric==='extra_stop_s'?-diff:diff;
+  const valid=!time||[k,r].every(d=>d.end==='succeeded');
+  const txt=!valid?'—':bool?(pretty(base)+' → '+pretty(a)):(diff>0?'+':'')+pretty(diff);
+  const detail=title+' '+s+' · '+policies[ref]+' '+pretty(base)+' → Predictive '+pretty(a);
+  return '<td><button data-block="'+b+'" data-case="'+s+'" title="'+detail+'" class="'+(!valid?'':effect>0?'better':effect<0?'worse':'')+'">'+txt+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody>';
+}
+$('matrix').onclick=e=>{const el=e.target.closest('button');if(!el)return;
+ $('scene').value=el.dataset.block;choose(+el.dataset.case);seek(goal.closest);document.querySelector('.controls').scrollIntoView();};
+$('metric').onchange=$('versus').onchange=matrix;
+$('family').onchange=$('width').onchange=summarize;
+function example(){
+ const match=location.hash.match(/^#example-([a-z_-]+)-(51[1-8])$/);
+ if(!match||!Object.hasOwn({...names,...checks},match[1]))return false;
+ $('scene').value=match[1];choose(+match[2]);
+ if(match[1].endsWith('oncoming')&&!match[1].startsWith('check-'))seek(goal.closest);
+ document.querySelector('.controls').scrollIntoView();return true;
+}
+matrix();summarize();if(!example())choose(511);
+window.addEventListener('hashchange',example);
+document.querySelectorAll('a[href^="#example-"]').forEach(link=>link.addEventListener('click',()=>{if(location.hash===link.hash)example()}));
+
+document.body.dataset.loaded='yes';
+document.getElementById('waitingT19').hidden=true;
+})().catch(err=>{
+ document.getElementById('waitingT19').textContent='The replay could not load. Use a current browser and keep the data files next to this page. '+String(err);
+ document.body.dataset.loaded='error';
+});
+</script></body></html>

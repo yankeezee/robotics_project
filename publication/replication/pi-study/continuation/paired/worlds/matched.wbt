@@ -1,0 +1,41 @@
+#VRML_SIM R2025b utf8
+EXTERNPROTO "../protos/MatchedRover.proto"
+WorldInfo {
+ basicTimeStep 32
+ optimalThreadCount 1
+ randomSeed 1921
+ coordinateSystem "ENU"
+ contactProperties [ ContactProperties { material1 "caster" material2 "default" coulombFriction [ .02 ] } ]
+}
+Viewpoint { orientation 0 0 1 0 position 1.6 0 5.2 }
+Background { skyColor [ .74 .79 .83 ] }
+DirectionalLight { direction -.4 -.2 -1 intensity 1.1 ambientIntensity .65 }
+Solid {
+ translation 0 0 -.05
+ children [ Shape { appearance PBRAppearance { baseColor .48 .51 .55 roughness 1 metalness 0 } geometry Box { size 16 16 .1 } } ]
+ boundingObject Box { size 16 16 .1 }
+}
+Solid {
+ translation 1.5 2.2 .6
+ children [ Shape { appearance PBRAppearance { baseColor .8 .8 .74 roughness .95 metalness 0 } geometry Box { size 6 .2 1.2 } } ]
+ boundingObject Box { size 6 .2 1.2 }
+}
+Solid {
+ translation 1.5 -2.2 .6
+ children [ Shape { appearance PBRAppearance { baseColor .8 .8 .74 roughness .95 metalness 0 } geometry Box { size 6 .2 1.2 } } ]
+ boundingObject Box { size 6 .2 1.2 }
+}
+DEF ROVER MatchedRover { runLabel "matched" }
+DEF PERSON Solid {
+ translation 2.55 .22 0
+ rotation 0 0 1 1.570796327
+ children [ CadShape { url [ "../../worlds/avatar/standing.obj" ] } ]
+}
+
+DEF PROP Solid {
+ translation -4 4 .21
+ children [ Shape {
+  appearance PBRAppearance { baseColor .81 .11 .03 roughness .95 metalness 0 }
+  geometry Cylinder { radius .18 height .42 }
+ } ]
+}

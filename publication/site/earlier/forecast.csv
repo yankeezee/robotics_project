@@ -1,0 +1,16 @@
+source,sample,resolution,statistic,h_s,eligible,pairs,paths,hold_px,cv_px,better_paths,unlabelled_interior
+V2+V1,isolated-15min,640x480,pooled median,0.5,455,389,24,36.94748,11.56041,20,
+V2+V1,isolated-15min,640x480,pooled median,1.0,455,318,21,72.93918,26.53578,14,
+V2+V1,isolated-15min,640x480,pooled median,2.0,455,218,19,48.99372,57.11032,13,
+V10,visible-reference,320x180,mean of path means,0.4,154,129,10,14.74902,10.71318,9,0
+V10,visible-reference,320x180,mean of path means,1.0,130,107,10,36.46046,24.38659,8,7
+V10,visible-reference,320x180,mean of path means,2.0,80,63,10,74.85202,63.43457,7,7
+V10,common-origins,320x180,mean of path means,0.4,,63,10,15.81531,12.32653,8,0
+V10,common-origins,320x180,mean of path means,1.0,,63,10,36.78646,30.16469,7,0
+V10,common-origins,320x180,mean of path means,2.0,,63,10,74.85202,63.43457,7,7
+V11,supplement,320x180,mean of path means,0.4,,49,5,21.16854,10.35358,4,
+V11,supplement,320x180,mean of path means,1.0,,36,4,53.83604,18.54431,4,
+V11,supplement,320x180,mean of path means,2.0,,18,4,106.19951,32.72056,4,
+V12,same-detector,320x180,mean of path means,0.4,,875,48,19.14282,9.95889,47,
+V12,same-detector,320x180,mean of path means,1.0,,731,46,44.78427,21.6825,45,
+V12,same-detector,320x180,mean of path means,2.0,,524,34,82.20958,54.33312,27,

@@ -1,0 +1,4 @@
+baseline,mode,paths,net_wins,net_losses,pp,lo,hi,omit_start_min,omit_start_max,omit_lag_min,omit_lag_max
+original,strict,10,0,1,-5.0,-15.0,0.0,-7.142857,0.0,-5.555556,0.0
+original,adaptive,10,4,2,25.0,-10.0,60.0,14.285714,33.333333,16.666667,33.333333
+strict,adaptive,10,4,1,30.0,0.0,60.0,21.428571,35.714286,22.222222,38.888889

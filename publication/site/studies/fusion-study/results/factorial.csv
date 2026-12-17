@@ -1,0 +1,10 @@
+metric,contrast,seeds,delta_pp,low_pp,high_pp
+wall_share,far_minus_near,10,19.371691760037457,11.827766849291871,26.192719649689693
+wall_share,wide_minus_narrow,10,-0.3855107301089486,-3.0484270222600482,1.9968176285978763
+wall_share,difference_in_differences,10,-2.771462285601514,-11.029287543820121,4.86501582153441
+overlap,far_minus_near,10,25.0,5.0,45.0
+overlap,wide_minus_narrow,10,-15.0,-40.0,5.0
+overlap,difference_in_differences,10,10.0,-20.0,40.0
+clean,far_minus_near,10,-10.0,-30.0,0.0
+clean,wide_minus_narrow,10,0.0,0.0,0.0
+clean,difference_in_differences,10,-20.0,-60.0,0.0

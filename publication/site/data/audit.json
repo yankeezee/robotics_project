@@ -1,0 +1,25 @@
+{
+  "complete_blocks": 37,
+  "expired": 7501,
+  "fresh": 5535,
+  "goal": 79,
+  "late": 1382,
+  "matched_prefixes": 153,
+  "nonzero_steps": 33946,
+  "peak_age_s": 0.38400000000000034,
+  "person": 25,
+  "recovered": 338,
+  "sent": 7843,
+  "session_starts": [
+    "cross511-p1-live01-original"
+  ],
+  "sessions": 1,
+  "skipped": 1816,
+  "status": "complete",
+  "steps": 57698,
+  "timeout": 21,
+  "trials": 125,
+  "unique_jpegs": 5648,
+  "unique_rgb": 5535,
+  "verified_rgb": true
+}

@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Following the person when a nearby object remains · Team 19</title><style>.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}body{color:#19343b;background:#fafbf8;margin:0 auto;max-width:1000px;padding:12px 4vw 55px;font:16px/1.55 system-ui,sans-serif}main{max-width:960px}p,li{max-width:85ch;overflow-wrap:anywhere}h1{font:normal clamp(31px,4.3vw,48px)/1.08 Georgia,serif;letter-spacing:-.03em;color:#10383f}h2{font-size:23px;margin-top:1.55em;line-height:1.22}h3{font-size:19px}a{color:#006656;text-underline-offset:.18em}img{max-width:100%;height:auto}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d5dfde;padding:7px 12px;vertical-align:top}th{background:#e3ede8}td{background:#fff}tr:nth-child(even) td{background:#f2f6f5}code{font:14px/1.6 Consolas,monospace;background:#edf2ed;color:#365867}pre{padding:10px;background:#edf2ed;white-space:pre-wrap;overflow-wrap:anywhere}.twrap{overflow-x:auto;margin:15px 0 23px}.hint{padding:11px 15px;background:#e9f2ee;color:#204e40}hr{border:none;border-top:1px solid #cbd9d7}</style></head><body><div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 3 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><main><h1>Following the person when a nearby object remains</h1>
+<p>Team 19 · Webots, ROS 2 Nav2 and HuNavSim · <a href="index.html">Interactive comparison</a> · <a href="protocol.html">Protocol</a> · <a href="results/drives.csv" download>Per-drive data</a></p>
+<h2>Main findings</h2>
+<ul>
+<li><strong>Identity after departure.</strong> In ordinary drives with a box, at least one second of stale position output occurred in 4/8 drives with fixed support and 0/8 with Kalman tracking. With three seconds of deliberately withheld visual tracks the counts were 6/8 and 0/8. These are counts of drives with at least one second in total across qualifying samples.</li>
+<li><strong>Tracking during a close pass.</strong> At the nearest sensor sample to closest approach in oncoming drives, the old position was within 30 cm of the moving person in 0/8 cases. The Kalman estimate met that test in 8/8. A missing position counts as a miss. Across all ordinary encounters, mean per-drive accuracy after pedestrian release changed from 27.3% to 69.1%.</li>
+<li><strong>Navigation.</strong> Fixed support produced 29/32 arrivals and a mean minimum modeled gap of 25.0 cm. Kalman tracking produced 30/32 and 23.2 cm. The matched change in minimum gap was -1.77 cm across the 32 ordinary starts and -0.61 cm across 27 jointly successful pairs. For those pairs time changed by +0.47 s. Tracking quality and navigation performance must be interpreted separately.</li>
+<li><strong>Physical contacts.</strong> Webots logged 0 drives with person contact and 0 with box contact. For the new controller those counts were 0 and 0 across 48 drives. The conservative 30 cm person disk overlapped the robot envelope in 9 of these. These scenarios do not establish hardware safety.</li>
+</ul>
+<h2>What the controls tell us</h2>
+<p>The new policy follows a moving person much more consistently. On the four new initializations, accurate marking at closest approach improved from 8/16 to 16/16 ordinary drives. In the box test the filter produced no stale samples across 16 departures including forced track loss. Short memory also avoided long-lived marks, but frequently had no position at the pass. On every narrow oncoming Kalman drive the robot still entered the 30 cm evaluation disk. In ordinary drives there were eight such overlaps with Kalman tracking and four with fixed support. The tracker cannot by itself enforce a desired minimum distance.</p>
+<p><strong>Velocity prediction alone did not explain the gain.</strong> On exactly the same raw streams, resetting velocity before prediction left the 30 cm score unchanged for every case. The mean of per-drive median errors when a mark was available was 4.77 cm with velocity and 5.03 cm after reset across ordinary drives. During injected loss the corresponding values were 4.80 and 6.58 cm. For oncoming recordings the direction reversed, with 4.65 and 2.05 cm. These are exploratory conditional error summaries and should be read alongside the missing fractions. When laser updates without camera boxes were disabled, closest-pass accuracy dropped from 32/32 to 11/32 on ordinary streams. Continued association with current laser measurements is the strongest contributor demonstrated by this comparison. The separate effects of shape rejection and expiry rules remain unresolved.</p>
+<p>The next navigation experiment should vary the planner response to a tracked person while preserving the same estimator. A useful outcome would be fewer envelope overlaps with comparable arrival rates. The current trials do not demonstrate that result.</p>
+<h2>A trace to inspect</h2>
+<p><a href="results/comparison.png"><img loading="lazy" src="results/comparison.png" alt="Recorded positions and laser support at the box"></a></p>
+<p>Open the <a href="index.html">synchronized viewer</a> at the default box departure, start 513. Fixed support at 4.160 s had 72.3 cm of position error and 0 visual tracks. Kalman + LiDAR at 4.160 s had 4.8 cm of position error and 0 visual tracks. These were separate closed-loop drives. The pedestrian responds to each rover, so equal clock times need not mean equal person positions. The purple prior and search gate are calculated in odometry. The evaluator maps them to world coordinates for the viewer only. Raw measurements on both robots remain available to the obstacle layer.</p>
+<h2>Comparison design</h2>
+<p>Eight starts balance both corridor widths (2.4 and 4.2 m), two initial distances and both travel signs. Each has four ordinary encounters and two injected-loss departures. There are 128 ordinary drives and 48 loss drives. LiDAR-only has no visual input to suppress. The study retains the 64 archived control drives at starts 511–514. The filter was developed on those archived inputs. It was frozen before its own live drives. Starts 515–518 are new for all policies. The new cohort varies geometry and direction pairings within the same simulation family.</p>
+<div class="twrap"><table>
+<tr><th>Starts</th><th>Policy</th><th>Normal arrivals</th><th>Mean gap (cm)</th><th>Oncoming correct at pass</th><th>Box ≥1 s</th><th>Box + loss ≥1 s</th></tr>
+<tr><td>511–514</td><td>LiDAR</td><td>15/16</td><td>24.5</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>511–514</td><td>Short memory</td><td>14/16</td><td>24.3</td><td>0/4</td><td>0/4</td><td>0/4</td></tr>
+<tr><td>511–514</td><td>Fixed support</td><td>15/16</td><td>24.9</td><td>0/4</td><td>2/4</td><td>3/4</td></tr>
+<tr><td>511–514</td><td>Kalman + LiDAR</td><td>15/16</td><td>22.1</td><td>4/4</td><td>0/4</td><td>0/4</td></tr>
+<tr><td>515–518</td><td>LiDAR</td><td>16/16</td><td>20.2</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>515–518</td><td>Short memory</td><td>15/16</td><td>23.5</td><td>0/4</td><td>0/4</td><td>0/4</td></tr>
+<tr><td>515–518</td><td>Fixed support</td><td>14/16</td><td>25.0</td><td>0/4</td><td>2/4</td><td>3/4</td></tr>
+<tr><td>515–518</td><td>Kalman + LiDAR</td><td>15/16</td><td>24.2</td><td>4/4</td><td>0/4</td><td>0/4</td></tr>
+</table></div>
+<p>Both the motion environment and infrastructure are held to the previous design. Each trial starts a new HuNavSim agent manager, with one regular pedestrian moving in response to the current rover state, walls and box. At 32 ms physics steps the environment applies the returned coordinates to a rigid, fixed-facing avatar. Perception has no access to the supervisor poses or pedestrian goals. YOLOv8n and SORT process 320 × 240 RGB. A full 720-beam scan and a camera observation arrive every 128 ms. NavFn and Regulated Pure Pursuit drive physical wheels via encoder and gyro odometry. A goal at (3, 0) m uses 0.5 m tolerance and a 45 s deadline. These tests change the ring sent to Nav2. They do not predict a future robot path or change the planner.</p>
+<ul>
+<li>Departure begins at 2.56 s, 1.70 or 1.85 m ahead. The person moves sideways at a desired 0.80 m/s. A 24 × 38 × 82 cm box either remains or is absent. Its nearest face is deliberately 22 cm behind the initial center, inside the old 24 cm support radius. The box is sensed through the scan and affects the simulated pedestrian.</li>
+<li>Crossing starts at 2.30 s, 1.35 or 1.50 m ahead. Desired speed is 0.72 m/s. The centerline was actually crossed in 31/32 trials.</li>
+<li>Oncoming starts at 0.32 s, 2.55 or 2.70 m ahead with a 22 cm lateral offset and 0.62 m/s desired speed.</li>
+<li>During loss drives a fixed mask withholds visual tracks between SORT and association over [2.56, 5.56) s. Inference and laser scans continue. 513 of 1150 suppressed observations contained a track. The mask is a controlled missing-input experiment. It does not render a physical occluder.</li>
+</ul>
+<h2>Estimator</h2>
+<p>The LiDAR control marks physical obstacles only. Short memory requires two consistent visual and range observations and retains a position for up to 0.64 s. The previous fixed support extension can retain a confirmed center for up to 12 s if at least four neighboring returns fall within 0.24 m of it. A new confirmed center more than 25 cm away overrides that anchor.</p>
+<p>The new single-person method uses the same visual confirmation logic to initialize its position in odometry with zero velocity. It estimates the four components (x, y, vx, vy) using a constant-velocity linear Kalman filter. The state transition adds velocity times the measured time step to position. Initial standard deviations are 7.5 cm and 0.70 m/s. The discrete acceleration disturbance has standard deviation 1.65 m/s² per axis. The prediction uses P⁻ = F P Fᵀ + G σ² Gᵀ, with G formed from Δt²/2 and Δt. Each correction uses the Joseph covariance update.</p>
+<ol>
+<li>Split the full scan at missing rays or spatial discontinuities above 8.5 cm, joining the angular seam. Consider clusters near the predicted center. Require four hits, a 3.5–28 cm chord and at least 6 mm of deviation from the chord. Exclude known wall boundaries. Shift the cluster mean outward by 7 cm along its viewing direction.</li>
+<li>Consider a single visible cluster (10.5 cm measurement standard deviation) or the midpoint of two clusters 14–46 cm apart (4.5 cm). Reject squared normalized innovation above 9.21. Also cap center displacement at 24 cm for a single and 38 cm for a pair. For a recently measured pair, reject motion inconsistent with feasible displacement or the estimated velocity. A single cluster does not supply an independent pair-velocity check.</li>
+<li>Rank accepted measurements by normalized error with a preference for a pair, camera agreement and low motion residual. Correct position and velocity. Coasting is limited to 0.48 s without measurement, with no output above 23 cm posterior standard deviation. The actual number of predicted ticks is quantized by the 128 ms update period. Laser-only continuation expires after 6 s without visual agreement. New acquisition requires camera confirmation. Output is bounded to 2.70 m and the corridor interior.</li>
+<li>Send a 30 cm radius ring of 72 points to the person layer. The complete raw scan remains intact. A rejected human association never deletes a real obstacle. See the estimator for all thresholds.</li>
+</ol>
+<h2>Navigation by encounter</h2>
+<p>Gap is the minimum signed separation over each recorded trajectory between a 48 × 42 cm oriented rectangular footprint and a 30 cm pedestrian disk. The simulated agent motion radius is 20 cm. The group mean is over drives, with each drive weighted once. Active accuracy is the proportion of post-release sensor samples with an in-range mark within 30 cm, averaged over drives. Missing marks count against accuracy.</p>
+<div class="twrap"><table>
+<tr><th>Encounter</th><th>Input</th><th>Arrivals</th><th>Gap (cm)</th><th>Gap &lt; 0</th><th>Contact¹</th><th>Accurate at pass</th><th>Active accuracy</th><th>Missing</th></tr>
+<tr><td>All normal</td><td>LiDAR</td><td>31/32</td><td>22.4</td><td>7</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>All normal</td><td>Short memory</td><td>29/32</td><td>23.9</td><td>5</td><td>0</td><td>10/32</td><td>26.4%</td><td>71.5%</td></tr>
+<tr><td>All normal</td><td>Fixed support</td><td>29/32</td><td>25.0</td><td>4</td><td>0</td><td>14/32</td><td>27.3%</td><td>62.9%</td></tr>
+<tr><td>All normal</td><td>Kalman + LiDAR</td><td>30/32</td><td>23.2</td><td>8</td><td>0</td><td>30/32</td><td>69.1%</td><td>30.8%</td></tr>
+<tr><td>Box remains</td><td>LiDAR</td><td>8/8</td><td>27.0</td><td>2</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Box remains</td><td>Short memory</td><td>8/8</td><td>27.8</td><td>1</td><td>0</td><td>2/8</td><td>22.4%</td><td>76.0%</td></tr>
+<tr><td>Box remains</td><td>Fixed support</td><td>8/8</td><td>29.5</td><td>0</td><td>0</td><td>2/8</td><td>17.2%</td><td>58.1%</td></tr>
+<tr><td>Box remains</td><td>Kalman + LiDAR</td><td>8/8</td><td>26.3</td><td>2</td><td>0</td><td>8/8</td><td>52.9%</td><td>47.1%</td></tr>
+<tr><td>Empty departure</td><td>LiDAR</td><td>8/8</td><td>45.0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Empty departure</td><td>Short memory</td><td>7/8</td><td>47.5</td><td>0</td><td>0</td><td>3/8</td><td>30.5%</td><td>67.1%</td></tr>
+<tr><td>Empty departure</td><td>Fixed support</td><td>6/8</td><td>49.5</td><td>0</td><td>0</td><td>5/8</td><td>33.9%</td><td>60.0%</td></tr>
+<tr><td>Empty departure</td><td>Kalman + LiDAR</td><td>8/8</td><td>47.5</td><td>0</td><td>0</td><td>6/8</td><td>88.8%</td><td>11.2%</td></tr>
+<tr><td>Crossing</td><td>LiDAR</td><td>7/8</td><td>17.7</td><td>1</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Crossing</td><td>Short memory</td><td>6/8</td><td>17.2</td><td>0</td><td>0</td><td>5/8</td><td>28.6%</td><td>69.0%</td></tr>
+<tr><td>Crossing</td><td>Fixed support</td><td>7/8</td><td>18.8</td><td>0</td><td>0</td><td>7/8</td><td>33.8%</td><td>60.1%</td></tr>
+<tr><td>Crossing</td><td>Kalman + LiDAR</td><td>6/8</td><td>16.3</td><td>2</td><td>0</td><td>8/8</td><td>66.4%</td><td>33.1%</td></tr>
+<tr><td>Oncoming</td><td>LiDAR</td><td>8/8</td><td>-0.2</td><td>4</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Oncoming</td><td>Short memory</td><td>8/8</td><td>3.1</td><td>4</td><td>0</td><td>0/8</td><td>23.9%</td><td>74.1%</td></tr>
+<tr><td>Oncoming</td><td>Fixed support</td><td>8/8</td><td>1.9</td><td>4</td><td>0</td><td>0/8</td><td>24.2%</td><td>73.5%</td></tr>
+<tr><td>Oncoming</td><td>Kalman + LiDAR</td><td>8/8</td><td>2.7</td><td>4</td><td>0</td><td>8/8</td><td>68.4%</td><td>31.6%</td></tr>
+<tr><td>Box + loss</td><td>Short memory</td><td>8/8</td><td>30.0</td><td>0</td><td>0</td><td>0/8</td><td>6.2%</td><td>93.0%</td></tr>
+<tr><td>Box + loss</td><td>Fixed support</td><td>8/8</td><td>28.0</td><td>1</td><td>0</td><td>0/8</td><td>14.4%</td><td>58.1%</td></tr>
+<tr><td>Box + loss</td><td>Kalman + LiDAR</td><td>8/8</td><td>32.0</td><td>1</td><td>0</td><td>7/8</td><td>54.3%</td><td>45.7%</td></tr>
+<tr><td>Empty + loss</td><td>Short memory</td><td>5/8</td><td>48.0</td><td>0</td><td>0</td><td>4/8</td><td>20.8%</td><td>78.5%</td></tr>
+<tr><td>Empty + loss</td><td>Fixed support</td><td>6/8</td><td>47.6</td><td>0</td><td>0</td><td>4/8</td><td>25.7%</td><td>69.8%</td></tr>
+<tr><td>Empty + loss</td><td>Kalman + LiDAR</td><td>5/8</td><td>50.8</td><td>0</td><td>0</td><td>5/8</td><td>62.7%</td><td>37.3%</td></tr>
+<tr><td>All loss</td><td>Short memory</td><td>13/16</td><td>39.0</td><td>0</td><td>0</td><td>4/16</td><td>13.5%</td><td>85.7%</td></tr>
+<tr><td>All loss</td><td>Fixed support</td><td>14/16</td><td>37.8</td><td>1</td><td>0</td><td>4/16</td><td>20.0%</td><td>63.9%</td></tr>
+<tr><td>All loss</td><td>Kalman + LiDAR</td><td>13/16</td><td>41.4</td><td>1</td><td>0</td><td>12/16</td><td>58.5%</td><td>41.5%</td></tr>
+</table></div>
+<p>¹ A drive counts once if Webots logged contact with the box or person. A negative modeled gap is a separate geometric measure. The minimum planar clearance from the two leg cylinders to the projected chassis, wheels and casters was -3.57 cm. The planar check uses sampled coordinates. The rigid actor moves kinematically.</p>
+<h2>Paired changes</h2>
+<p>Each change is Kalman minus the reference for the same initialization. Aborts can inflate the apparent gap by ending a trial early. The joint-completion columns limit comparisons to pairs that both reached the goal. The same seeds recur across scenes. Treat these small samples as descriptive.</p>
+<div class="twrap"><table>
+<tr><th>Setting</th><th>Reference</th><th>Larger gap</th><th>Δ gap, all (cm)</th><th>Both arrived</th><th>Δ gap, both (cm)</th><th>Δ time, both (s)</th><th>Δ path, both (m)</th></tr>
+<tr><td>All normal</td><td>LiDAR</td><td>22/32</td><td>+0.81</td><td>29</td><td>+1.12</td><td>+0.81</td><td>+0.04</td></tr>
+<tr><td>All normal</td><td>Short memory</td><td>15/32</td><td>-0.73</td><td>28</td><td>-0.05</td><td>-0.02</td><td>+0.01</td></tr>
+<tr><td>All normal</td><td>Fixed support</td><td>15/32</td><td>-1.77</td><td>27</td><td>-0.61</td><td>+0.47</td><td>-0.02</td></tr>
+<tr><td>Box remains</td><td>LiDAR</td><td>5/8</td><td>-0.68</td><td>8</td><td>-0.68</td><td>+0.16</td><td>+0.05</td></tr>
+<tr><td>Box remains</td><td>Short memory</td><td>3/8</td><td>-1.51</td><td>8</td><td>-1.51</td><td>-1.16</td><td>-0.01</td></tr>
+<tr><td>Box remains</td><td>Fixed support</td><td>4/8</td><td>-3.25</td><td>8</td><td>-3.25</td><td>+1.86</td><td>+0.02</td></tr>
+<tr><td>Empty departure</td><td>LiDAR</td><td>5/8</td><td>+2.45</td><td>8</td><td>+2.45</td><td>-1.03</td><td>+0.03</td></tr>
+<tr><td>Empty departure</td><td>Short memory</td><td>4/8</td><td>-0.06</td><td>7</td><td>+1.09</td><td>+0.02</td><td>+0.06</td></tr>
+<tr><td>Empty departure</td><td>Fixed support</td><td>3/8</td><td>-2.10</td><td>6</td><td>+1.15</td><td>-0.51</td><td>-0.03</td></tr>
+<tr><td>Crossing</td><td>LiDAR</td><td>4/8</td><td>-1.43</td><td>5</td><td>-0.95</td><td>+2.68</td><td>+0.01</td></tr>
+<tr><td>Crossing</td><td>Short memory</td><td>3/8</td><td>-0.95</td><td>5</td><td>+1.23</td><td>+0.74</td><td>+0.00</td></tr>
+<tr><td>Crossing</td><td>Fixed support</td><td>3/8</td><td>-2.53</td><td>5</td><td>-0.74</td><td>-1.20</td><td>-0.10</td></tr>
+<tr><td>Oncoming</td><td>LiDAR</td><td>8/8</td><td>+2.90</td><td>8</td><td>+2.90</td><td>+2.16</td><td>+0.05</td></tr>
+<tr><td>Oncoming</td><td>Short memory</td><td>5/8</td><td>-0.39</td><td>8</td><td>-0.39</td><td>+0.61</td><td>-0.00</td></tr>
+<tr><td>Oncoming</td><td>Fixed support</td><td>5/8</td><td>+0.77</td><td>8</td><td>+0.77</td><td>+0.86</td><td>+0.01</td></tr>
+<tr><td>Box + loss</td><td>Short memory</td><td>6/8</td><td>+1.98</td><td>8</td><td>+1.98</td><td>-0.13</td><td>-0.03</td></tr>
+<tr><td>Box + loss</td><td>Fixed support</td><td>4/8</td><td>+3.98</td><td>8</td><td>+3.98</td><td>+0.00</td><td>-0.07</td></tr>
+<tr><td>Empty + loss</td><td>Short memory</td><td>6/8</td><td>+2.80</td><td>5</td><td>+1.90</td><td>-0.50</td><td>-0.01</td></tr>
+<tr><td>Empty + loss</td><td>Fixed support</td><td>5/8</td><td>+3.19</td><td>4</td><td>-0.15</td><td>-0.32</td><td>+0.01</td></tr>
+<tr><td>All loss</td><td>Short memory</td><td>12/16</td><td>+2.39</td><td>13</td><td>+1.95</td><td>-0.27</td><td>-0.02</td></tr>
+<tr><td>All loss</td><td>Fixed support</td><td>9/16</td><td>+3.58</td><td>12</td><td>+2.60</td><td>-0.10</td><td>-0.04</td></tr>
+</table></div>
+<h2>False position retention</h2>
+<p>At each 128 ms tick, count the person as departed once the current distance from the initial position reaches 60 cm. A stale ring is within 30 cm of that initial point and at least 50 cm from the current person. Durations add qualifying sample intervals clipped to the end of the drive. The metric concerns the published stream. Internal costmap persistence is not measured. The one-second column is a secondary duration threshold, and very short errors remain visible.</p>
+<div class="twrap"><table>
+<tr><th>Condition</th><th>Method</th><th>Any stale</th><th>≥1 s</th><th>Total (s)</th><th>Longest total (s)</th><th>After restore (s)</th><th>Same-stream ≥1 s</th></tr>
+<tr><td>Box remains</td><td>Short memory</td><td>2/8</td><td>0/8</td><td>0.26</td><td>0.13</td><td>—</td><td>0/8</td></tr>
+<tr><td>Box remains</td><td>Fixed support</td><td>4/8</td><td>4/8</td><td>17.66</td><td>4.61</td><td>—</td><td>4/8</td></tr>
+<tr><td>Box remains</td><td>Kalman + LiDAR</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>—</td><td>0/8</td></tr>
+<tr><td>Empty departure</td><td>Short memory</td><td>1/8</td><td>0/8</td><td>0.13</td><td>0.13</td><td>—</td><td>0/8</td></tr>
+<tr><td>Empty departure</td><td>Fixed support</td><td>2/8</td><td>0/8</td><td>0.26</td><td>0.13</td><td>—</td><td>0/8</td></tr>
+<tr><td>Empty departure</td><td>Kalman + LiDAR</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>—</td><td>0/8</td></tr>
+<tr><td>Box + loss</td><td>Short memory</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0/8</td></tr>
+<tr><td>Box + loss</td><td>Fixed support</td><td>6/8</td><td>6/8</td><td>22.66</td><td>4.48</td><td>10.10</td><td>7/8</td></tr>
+<tr><td>Box + loss</td><td>Kalman + LiDAR</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0/8</td></tr>
+<tr><td>Empty + loss</td><td>Short memory</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0/8</td></tr>
+<tr><td>Empty + loss</td><td>Fixed support</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0/8</td></tr>
+<tr><td>Empty + loss</td><td>Kalman + LiDAR</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0/8</td></tr>
+</table></div>
+<p>In the fixed-support box drives, 40.320 s passed the stricter support check. Four consecutive nearby returns lay within 2.5 cm of a box face, and excluding those returns left fewer than four consecutive hits at the anchor. Box geometry enters this audit only. Removing hits for this diagnostic cannot reveal what a different closed-loop trajectory would have been.</p>
+<h2>Identical-input analysis</h2>
+<p>These are association replays on the 32 raw navigation streams with a cold start at goal submission. Both masking settings are evaluated on each departure recording. There are 144 primary replays plus 96 diagnostic variants. None count toward the 176 live trials. They share laser scans, visual outputs and poses within each case. The filter does not influence steering in replay.</p>
+<div class="twrap"><table>
+<tr><th>Replay condition</th><th>Policy</th><th>Accurate at pass</th><th>Active accuracy</th><th>Missing</th><th>Error ≥50 cm</th><th>Stale ≥1 s</th></tr>
+<tr><td>All normal</td><td>Short memory</td><td>8/32</td><td>22.4%</td><td>75.1%</td><td>0.5%</td><td>—</td></tr>
+<tr><td>All normal</td><td>Fixed support</td><td>12/32</td><td>28.8%</td><td>61.8%</td><td>5.6%</td><td>—</td></tr>
+<tr><td>All normal</td><td>Kalman + LiDAR</td><td>32/32</td><td>77.9%</td><td>22.1%</td><td>0.0%</td><td>—</td></tr>
+<tr><td>All normal</td><td>Velocity reset</td><td>32/32</td><td>77.9%</td><td>22.1%</td><td>0.0%</td><td>—</td></tr>
+<tr><td>All normal</td><td>No laser correction without boxes</td><td>11/32</td><td>22.8%</td><td>77.2%</td><td>0.0%</td><td>—</td></tr>
+<tr><td>Oncoming</td><td>Short memory</td><td>0/8</td><td>27.5%</td><td>70.0%</td><td>0.0%</td><td>—</td></tr>
+<tr><td>Oncoming</td><td>Fixed support</td><td>0/8</td><td>27.3%</td><td>70.0%</td><td>0.0%</td><td>—</td></tr>
+<tr><td>Oncoming</td><td>Kalman + LiDAR</td><td>8/8</td><td>82.6%</td><td>17.4%</td><td>0.0%</td><td>—</td></tr>
+<tr><td>Oncoming</td><td>Velocity reset</td><td>8/8</td><td>82.6%</td><td>17.4%</td><td>0.0%</td><td>—</td></tr>
+<tr><td>Oncoming</td><td>No laser correction without boxes</td><td>0/8</td><td>27.9%</td><td>72.1%</td><td>0.0%</td><td>—</td></tr>
+<tr><td>Box + loss</td><td>Short memory</td><td>0/8</td><td>4.6%</td><td>94.9%</td><td>0.0%</td><td>0/8</td></tr>
+<tr><td>Box + loss</td><td>Fixed support</td><td>0/8</td><td>8.6%</td><td>55.0%</td><td>34.6%</td><td>7/8</td></tr>
+<tr><td>Box + loss</td><td>Kalman + LiDAR</td><td>8/8</td><td>49.1%</td><td>50.9%</td><td>0.0%</td><td>0/8</td></tr>
+<tr><td>Box + loss</td><td>Velocity reset</td><td>8/8</td><td>49.1%</td><td>50.9%</td><td>0.0%</td><td>0/8</td></tr>
+<tr><td>Box + loss</td><td>No laser correction without boxes</td><td>0/8</td><td>3.7%</td><td>96.3%</td><td>0.0%</td><td>0/8</td></tr>
+</table></div>
+<p>Resetting the mean velocity to zero before every prediction while retaining the covariance, gates and shape tests gives 77.9% active accuracy versus 77.9% with the full filter on ordinary recordings. This exploratory intervention tests the velocity contribution within the combined tracker. It does not isolate a Kalman filter from all other changes. The other diagnostic skips laser updates whenever the tracker receives no camera boxes. The complete live tracker includes cluster-shape rejection, timing limits and motion checks.</p>
+<p>As a separate regression, the previous 40 stationary raw recordings gave accurate closest-pass marks in 0/40 short-memory, 40/40 fixed-support and 40/40 Kalman replays. Stationary driving outcomes cannot be inferred from this replay.</p>
+<h2>Integrity and limitations</h2>
+<div class="twrap"><table>
+<tr><th>Encounter</th><th>Seed</th><th>Method</th><th>Outcome</th><th>Duration (s)</th><th>Recoveries</th><th>Person to goal (m)</th><th>Lifecycle fault</th></tr>
+<tr><td>Crossing</td><td>513</td><td>Short memory</td><td>nav2_aborted</td><td>30.21</td><td>15</td><td>0.18</td><td>No</td></tr>
+<tr><td>Crossing</td><td>517</td><td>Short memory</td><td>nav2_aborted</td><td>29.57</td><td>16</td><td>0.07</td><td>No</td></tr>
+<tr><td>Crossing</td><td>513</td><td>Kalman + LiDAR</td><td>nav2_aborted</td><td>31.36</td><td>15</td><td>0.27</td><td>No</td></tr>
+<tr><td>Crossing</td><td>518</td><td>Kalman + LiDAR</td><td>nav2_aborted</td><td>32.00</td><td>15</td><td>0.35</td><td>No</td></tr>
+<tr><td>Crossing</td><td>517</td><td>Fixed support</td><td>nav2_aborted</td><td>33.73</td><td>16</td><td>0.22</td><td>No</td></tr>
+<tr><td>Crossing</td><td>511</td><td>LiDAR</td><td>nav2_aborted</td><td>2.69</td><td>1</td><td>1.75</td><td>Yes</td></tr>
+<tr><td>Empty departure</td><td>513</td><td>Short memory</td><td>nav2_aborted</td><td>31.17</td><td>16</td><td>0.10</td><td>No</td></tr>
+<tr><td>Empty departure</td><td>513</td><td>Fixed support</td><td>nav2_aborted</td><td>29.25</td><td>16</td><td>0.12</td><td>No</td></tr>
+<tr><td>Empty departure</td><td>518</td><td>Fixed support</td><td>nav2_aborted</td><td>35.04</td><td>15</td><td>0.31</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>514</td><td>Short memory</td><td>nav2_aborted</td><td>32.42</td><td>15</td><td>0.25</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>517</td><td>Short memory</td><td>nav2_aborted</td><td>28.42</td><td>16</td><td>0.13</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>518</td><td>Short memory</td><td>nav2_aborted</td><td>33.92</td><td>17</td><td>0.33</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>514</td><td>Kalman + LiDAR</td><td>nav2_aborted</td><td>35.46</td><td>15</td><td>0.37</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>517</td><td>Kalman + LiDAR</td><td>nav2_aborted</td><td>33.15</td><td>16</td><td>0.17</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>518</td><td>Kalman + LiDAR</td><td>nav2_aborted</td><td>29.95</td><td>15</td><td>0.37</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>513</td><td>Fixed support</td><td>nav2_aborted</td><td>29.95</td><td>15</td><td>0.18</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>518</td><td>Fixed support</td><td>nav2_aborted</td><td>29.82</td><td>15</td><td>0.11</td><td>No</td></tr>
+</table></div>
+<p>All terminal trials remain in the primary tables. Removing every normal-sensing matched set affected by a logged lifecycle failure gives the following arrival counts and mean gaps. LiDAR 31/31 (21.8 cm), Short memory 28/31 (24.2 cm), Fixed support 28/31 (25.1 cm), Kalman + LiDAR 29/31 (23.4 cm). The new batch includes 112 trials with 48,253 HuNavSim service responses. It required 14 infrastructure retries without a terminal result. The full matrix contains 21,451 synchronized observations. The minimum finite-beam count was 719.</p>
+<p>The experiment involves one avatar at a time, fixed orientation, simplified leg geometry, known corridor boundaries and a deliberately nearby rectangular obstacle. Shape checks can be easier here than with a real walking gait, a round post or multiple overlapping people. The approach has not been validated on Raspberry Pi hardware. Repeating ROS-driven trials can change trajectories through scheduling and steering feedback. Retain the raw obstacle layer when a label expires.</p>
+<p><a href="data.html">Study data</a> · <a href="results/drives.csv" download>Drives</a> · <a href="results/pairs.csv" download>Pairs</a> · <a href="results/ticks.csv.gz" download>Observations (CSV.gz)</a> · <a href="results/replay.csv" download>Replay</a> · <a href="results/sensitivity.csv" download>Sensitivity</a> · <a href="results/stationary.csv" download>Static regression</a></p></main></body></html>

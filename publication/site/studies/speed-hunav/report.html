@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Does slowing down protect a moving pedestrian? · Team 19</title><style>.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}body{color:#19343b;background:#fafbf8;margin:0 auto;max-width:1000px;padding:12px 4vw 55px;font:16px/1.55 system-ui,sans-serif}main{max-width:960px}p,li{max-width:85ch;overflow-wrap:anywhere}h1{font:normal clamp(31px,4.3vw,48px)/1.08 Georgia,serif;letter-spacing:-.03em;color:#10383f}h2{font-size:23px;margin-top:1.55em;line-height:1.22}h3{font-size:19px}a{color:#006656;text-underline-offset:.18em}img{max-width:100%;height:auto}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d5dfde;padding:7px 12px;vertical-align:top}th{background:#e3ede8}td{background:#fff}tr:nth-child(even) td{background:#f2f6f5}code{font:14px/1.6 Consolas,monospace;background:#edf2ed;color:#365867}pre{padding:10px;background:#edf2ed;white-space:pre-wrap;overflow-wrap:anywhere}.twrap{overflow-x:auto;margin:15px 0 23px}.hint{padding:11px 15px;background:#e9f2ee;color:#204e40}hr{border:none;border-top:1px solid #cbd9d7}</style></head><body><div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 4 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><main><h1>Does slowing down protect a moving pedestrian?</h1>
+<p>Team 19 · Webots, ROS 2 Nav2 and HuNavSim · <a href="index.html">Interactive comparison</a> · <a href="protocol.html">Frozen protocol</a> · <a href="results/drives.csv" download>Drive-level data</a></p>
+<p>The previous study found that a Kalman filter with laser updates tracked a moving pedestrian more consistently after visual loss. Keeping a position accurate did not guarantee adequate clearance. This experiment keeps that estimator unchanged and changes the speed sent to the wheels.</p>
+<h2>Main findings</h2>
+<ul>
+<li>In ordinary encounters the original Nav2 commands gave 30/32 arrivals and a mean minimum gap of 23.2 cm. Proximity control gave 25/32 and 26.0 cm. Predictive control gave 29/32 and 24.3 cm.</li>
+<li>Modeled envelope overlap occurred in 8/32, 5/32 and 5/32 ordinary drives respectively. The oncoming subset accounted for 4/8, 4/8 and 4/8. The separate leg-to-chassis screen flagged 2/32, 1/32 and 4/32 ordinary drives. The historical contact logger failed a positive control. All counts in the primary and timing tables come from geometry.</li>
+<li>Relative to the baseline, the predictive rule changed the ordinary mean minimum gap by +1.12 cm across all 32 starts. For the 27 jointly successful pairs, gap changed by -1.46 cm and arrival time by +1.62 s.</li>
+<li>The predictive rule cut forward motion in 23/32 ordinary drives. In 16/32 it encountered at least one decision with a predicted gap below the target and no sufficiently beneficial slower scale. Its mean added stop time was 0.40 s, versus 0.21 s with proximity.</li>
+<li>Under deliberately withheld visual tracks, arrivals were 13/16, 14/16 and 13/16 in the same policy order. Keep this stress test separate from ordinary sensing.</li>
+</ul>
+<h2>Why encounter direction matters</h2>
+<p><strong>Crossing.</strong> The baseline and predictive policy each reached six goals in eight starts. They succeeded on different starts. The mean minimum gap increased from 16.3 to 25.8 cm across all eight, but only four pairs both arrived. In those four the increase was 2.64 cm and the time cost was 0.26 s. This is a signal worth testing with more crossings. A general benefit cannot be inferred. In <a href="index.html#example-live-cross-511">crossing 511</a> the predicted slowdown gives the person time to pass. The measured gap goes from 15.5 to 25.9 cm, with a 0.19 s cost. Proximity control reaches 25.7 cm in that same start.</p>
+<p><strong>Oncoming.</strong> Every method reached all eight goals. Predictive control reduced the gap in all eight pairs versus the baseline, by 5.39 cm on average, and added 3.67 s. The rover had moved 8.7 cm sideways on average at closest approach, compared with 17.3 cm for Nav2. In <a href="index.html#example-live-oncoming-513">oncoming 513</a> the corresponding values are 1.5 and 19.4 cm. Scaling both wheel speeds preserves the immediate requested curvature but reduces progress along that curve. This is consistent with the pattern. It does not isolate a cause because the pedestrian and the planner also react.</p>
+<p><strong>Controlling the release.</strong> After tying pedestrian release to the first 2 cm of rover movement, the oncoming gap decreased in six of eight pairs versus a fresh Nav2 baseline. The average deficit was 2.38 cm and lateral movement at closest approach averaged 16.6 versus 23.9 cm. The direction persisted on average. Its magnitude depended on startup timing. See the separate timing table below.</p>
+<p><strong>Person leaves an object behind.</strong> With ordinary sensing all eight pairs finished. The predictive policy gained 3.65 cm on average, with larger gaps in four of eight. In <a href="index.html#example-live-leave_box-514">box 514</a> all three policies produced a leg-to-chassis overlap in projection. The box had no negative projected separating-axis margin in any primary drive. With both departure types pooled under forced visual loss, predictive control and Nav2 each reached 13 of 16 goals. The predictive mean minimum gap changed by −1.10 cm.</p>
+<p><strong>Design implication.</strong> Keep Nav2 with Kalman tracking as the reference. A reasonable follow-up would compare braking against a feasible early lateral turn when a person is approaching head-on. A crossing may be resolved through timing alone. That distinction needs a new, independently specified test.</p>
+<h2>Contact measurement correction</h2>
+<p>The archived field <code>target_contact</code> was produced by looking for the pedestrian ID in the rover&#x27;s contact list. The corresponding box test used the same logic. In a separate positive control with this rover, the reported rover-side IDs identified its own parts, even when the pedestrian was moved into the chassis. The original test missed all eight imposed person-contact steps and all six box-contact steps. We therefore withdraw both historical contact flags from interpretation, including any earlier claim of zero contacts that relied on this logger. The raw archives are unchanged. The old traces lack per-body contact points, so physical events cannot be counted retrospectively.</p>
+<p><strong>Two geometric measures remain available.</strong> Disk gap is the minimum signed separation between a 30 cm pedestrian disk and a 48 × 42 cm rover rectangle. The second screen uses the two 10 cm radius leg cylinders at their fixed avatar offsets and the projected chassis, wheels and casters. It flagged 8 of 144 primary drives and 4 of 24 timing drives. The narrower 48 × 38 cm body alone flagged the same drives. These are sampled 2D projections at 32 ms intervals. Neither screen verifies physical contact. <a href="results/contact_audit.csv" download>Audit table</a> · Calculation.</p>
+<p>The updated logger checks for matching world contact coordinates on both solids in the same step, within 0.01 mm. It detected the eight person steps and six box steps in the control, with no matches during the 16 remaining steps. It stores the coordinates for future inspection. Its validation covers this controlled geometry only. The six <a href="contact_check-report.html">diagnostic re-drives</a> use the corrected logger and stay outside all effect estimates. The logger recorded contact with the person during <a href="index.html#example-check-oncoming-513">the predicted oncoming pass</a> and <a href="index.html#example-check-leave_box-514">the proximity-controlled departure beside the box</a>. In all six re-drives the leg screen agreed with the presence or absence of matched points. This small, deliberately selected check cannot establish a collision rate.</p>
+<h2>What changed in the controller?</h2>
+<p><a href="results/speed-effects.png"><img loading="lazy" src="results/speed-effects.png" alt="Paired changes in minimum separation and arrival time"></a></p>
+<p>The input is one marked person in odometry. YOLOv8n and SORT use RGB images. The Kalman filter combines grouped 2D laser returns with visual confirmation and can continue tracking using the laser. Only the person center, estimated velocity, current odometry, sensor timestamps and Nav2 velocity request enter the new decision. The controller does not receive the pedestrian goal, simulator position, condition, seed, future observations or object labels. The original scan always reaches Nav2.</p>
+<p>NavFn still builds the route to (3, 0) m. Regulated Pure Pursuit still selects the steering command with desired forward speed 0.26 m/s. The added decision runs every 32 ms after the existing freshness watchdog. A new sensor observation arrives every 128 ms. The person estimate advances between observations for at most 0.20 s. A missing mark clears that track. A walking speed estimate of at least 0.15 m/s and a forward request above 0.005 m/s are required for an additional reduction.</p>
+<ol>
+<li><strong>Nav2 baseline.</strong> The previous controller passes the original command through, with the same Kalman ring. It may already slow or stop. These 48 records are imported from the previous release.</li>
+<li><strong>Proximity.</strong> Estimate current signed gap g between the oriented 48 × 42 cm robot footprint and a 30 cm pedestrian disk. Set the target multiplier to clip((g − 0.12) / 0.43, 0, 1). The rover stops when the current estimate reaches 12 cm and can use full speed at 55 cm.</li>
+<li><strong>Predictive.</strong> Test scales 1, 0.75, 0.5, 0.25 and 0. At each future time t = 0.1, 0.2, …, 1.6 s, project the person as p + t u. Integrate the robot&#x27;s constant twist (s v, s ω) along its arc. For each scale take the smallest modeled gap across those 16 simultaneous comparisons. Select the fastest reaching 24 cm. If no scale qualifies, maximize the minimum predicted gap minus 2.5 cm times the fraction of speed removed, preferring the faster choice in a tie. A speed cut is not guaranteed to increase separation. In particular, it can also reduce early lateral progress along a turn.</li>
+</ol>
+<p>Both new rules command (s v, s ω). They preserve requested curvature, cut speed immediately and allow the scale to recover at up to 1.6 per second on consecutive forward commands. A stop, rotation or reverse command from Nav2 passes through and resets the scale. The table of forecasts assumes constant candidate commands. The actual command may differ during release, and the next cycle can change the decision. There is no route change inside this limiter. See source and the integration point.</p>
+<h2>Protocol and outcomes</h2>
+<p>There are eight starts for each of six encounters. Each corridor width (2.4 and 4.2 m) has both initial distances and both travel signs. The same seeds recur across scene families. The simulator world and navigation configuration must match byte for byte within a triplet. The HuNavSim manager receives live rover state, walls and the box if present. Its regular pedestrian can respond differently to different robot actions. The comparison pairs initial conditions and uses one outcome per drive. It cannot hold subsequent motion fixed.</p>
+<ul>
+<li><strong>Oncoming.</strong> Motion begins at 0.32 s from 2.55 or 2.70 m ahead, with a lateral offset of 22 cm and desired speed of 0.62 m/s.</li>
+<li><strong>Crossing.</strong> The person starts crossing at 2.30 s from 1.35 or 1.50 m ahead with a desired speed of 0.72 m/s.</li>
+<li><strong>Departure.</strong> The person starts 1.70 or 1.85 m ahead and leaves sideways at 2.56 s, with a desired speed of 0.80 m/s. In the box condition a 24 × 38 × 82 cm object remains, with its face 22 cm behind the person&#x27;s initial center.</li>
+<li><strong>Injected loss.</strong> Both departure scenes are also driven with camera tracks withheld after SORT during [2.56, 5.56) s. Camera inference and the full physical scan continue. This is a missing-input test, not a physical occluder.</li>
+</ul>
+<div class="twrap"><table>
+<tr><th>Setting</th><th>Policy</th><th>Goals</th><th>Gap (cm)</th><th>Disk overlap</th><th>Leg overlap</th><th>Below 24 cm (s)</th><th>Slowed (s)</th><th>Added stop (s)</th><th>Time¹ (s)</th></tr>
+<tr><td>All normal</td><td>Nav2 baseline</td><td>30/32</td><td>23.2</td><td>8/32</td><td>2/32</td><td>1.29</td><td>0.00</td><td>0.00</td><td>13.77 (24)</td></tr>
+<tr><td>All normal</td><td>Proximity</td><td>25/32</td><td>26.0</td><td>5/32</td><td>1/32</td><td>1.00</td><td>2.70</td><td>0.21</td><td>14.10 (24)</td></tr>
+<tr><td>All normal</td><td>Predictive</td><td>29/32</td><td>24.3</td><td>5/32</td><td>4/32</td><td>1.37</td><td>1.36</td><td>0.40</td><td>14.94 (24)</td></tr>
+<tr><td>Box remains</td><td>Nav2 baseline</td><td>8/8</td><td>26.3</td><td>2/8</td><td>2/8</td><td>1.31</td><td>0.00</td><td>0.00</td><td>17.13 (8)</td></tr>
+<tr><td>Box remains</td><td>Proximity</td><td>8/8</td><td>24.2</td><td>1/8</td><td>1/8</td><td>1.56</td><td>2.67</td><td>0.20</td><td>17.55 (8)</td></tr>
+<tr><td>Box remains</td><td>Predictive</td><td>8/8</td><td>30.0</td><td>1/8</td><td>1/8</td><td>1.03</td><td>0.75</td><td>0.19</td><td>16.93 (8)</td></tr>
+<tr><td>Empty departure</td><td>Nav2 baseline</td><td>8/8</td><td>47.5</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>11.67 (4)</td></tr>
+<tr><td>Empty departure</td><td>Proximity</td><td>5/8</td><td>51.6</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.82</td><td>0.00</td><td>11.28 (4)</td></tr>
+<tr><td>Empty departure</td><td>Predictive</td><td>7/8</td><td>44.1</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.61</td><td>0.21</td><td>11.52 (4)</td></tr>
+<tr><td>Crossing</td><td>Nav2 baseline</td><td>6/8</td><td>16.3</td><td>2/8</td><td>0/8</td><td>2.32</td><td>0.00</td><td>0.00</td><td>11.68 (4)</td></tr>
+<tr><td>Crossing</td><td>Proximity</td><td>4/8</td><td>27.2</td><td>0/8</td><td>0/8</td><td>0.37</td><td>4.18</td><td>0.00</td><td>11.84 (4)</td></tr>
+<tr><td>Crossing</td><td>Predictive</td><td>6/8</td><td>25.8</td><td>0/8</td><td>0/8</td><td>0.18</td><td>1.72</td><td>0.39</td><td>11.94 (4)</td></tr>
+<tr><td>Oncoming</td><td>Nav2 baseline</td><td>8/8</td><td>2.7</td><td>4/8</td><td>0/8</td><td>1.54</td><td>0.00</td><td>0.00</td><td>12.49 (8)</td></tr>
+<tr><td>Oncoming</td><td>Proximity</td><td>8/8</td><td>1.2</td><td>4/8</td><td>0/8</td><td>2.08</td><td>3.13</td><td>0.64</td><td>13.19 (8)</td></tr>
+<tr><td>Oncoming</td><td>Predictive</td><td>8/8</td><td>-2.7</td><td>4/8</td><td>3/8</td><td>4.28</td><td>2.34</td><td>0.80</td><td>16.16 (8)</td></tr>
+<tr><td>Box + loss</td><td>Nav2 baseline</td><td>8/8</td><td>32.0</td><td>1/8</td><td>1/8</td><td>0.66</td><td>0.00</td><td>0.00</td><td>15.48 (8)</td></tr>
+<tr><td>Box + loss</td><td>Proximity</td><td>8/8</td><td>37.5</td><td>0/8</td><td>0/8</td><td>0.00</td><td>1.92</td><td>0.00</td><td>15.12 (8)</td></tr>
+<tr><td>Box + loss</td><td>Predictive</td><td>8/8</td><td>30.5</td><td>1/8</td><td>0/8</td><td>0.76</td><td>0.71</td><td>0.16</td><td>15.66 (8)</td></tr>
+<tr><td>Empty + loss</td><td>Nav2 baseline</td><td>5/8</td><td>50.8</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>11.33 (4)</td></tr>
+<tr><td>Empty + loss</td><td>Proximity</td><td>6/8</td><td>49.6</td><td>0/8</td><td>0/8</td><td>0.00</td><td>1.89</td><td>0.00</td><td>12.07 (4)</td></tr>
+<tr><td>Empty + loss</td><td>Predictive</td><td>5/8</td><td>50.1</td><td>0/8</td><td>0/8</td><td>0.00</td><td>0.56</td><td>0.19</td><td>11.65 (4)</td></tr>
+<tr><td>All loss</td><td>Nav2 baseline</td><td>13/16</td><td>41.4</td><td>1/16</td><td>1/16</td><td>0.33</td><td>0.00</td><td>0.00</td><td>14.10 (12)</td></tr>
+<tr><td>All loss</td><td>Proximity</td><td>14/16</td><td>43.5</td><td>0/16</td><td>0/16</td><td>0.00</td><td>1.91</td><td>0.00</td><td>14.11 (12)</td></tr>
+<tr><td>All loss</td><td>Predictive</td><td>13/16</td><td>40.3</td><td>1/16</td><td>0/16</td><td>0.38</td><td>0.63</td><td>0.17</td><td>14.32 (12)</td></tr>
+</table></div>
+<p>¹ Time uses only initializations where all three reached the goal. The number in parentheses is the count of such starts. Other columns include failures. A positive signed gap means the footprint and person disk are separated. A negative value counts as a modeled disk overlap. The leg column uses the projected collision shapes instead. The goal tolerance is 0.5 m, and timeout is 45 s. Added stop is time with a positive forward request multiplied by zero. Slowed includes those stops and gradual releases. The continuous time summaries are drive means from 32 ms command samples.</p>
+<h3>Corridor breakdown</h3>
+<div class="twrap"><table>
+<tr><th>Corridor</th><th>Policy</th><th>Normal arrivals</th><th>Mean minimum gap (cm)</th><th>Overlap</th><th>Oncoming gap (cm)</th><th>Oncoming overlap</th></tr>
+<tr><td>2.4 m</td><td>Nav2 baseline</td><td>14/16</td><td>15.2</td><td>8/16</td><td>-3.7</td><td>4/4</td></tr>
+<tr><td>2.4 m</td><td>Proximity</td><td>9/16</td><td>20.0</td><td>5/16</td><td>-5.6</td><td>4/4</td></tr>
+<tr><td>2.4 m</td><td>Predictive</td><td>13/16</td><td>17.7</td><td>5/16</td><td>-11.0</td><td>4/4</td></tr>
+<tr><td>4.2 m</td><td>Nav2 baseline</td><td>16/16</td><td>31.1</td><td>0/16</td><td>9.0</td><td>0/4</td></tr>
+<tr><td>4.2 m</td><td>Proximity</td><td>16/16</td><td>32.0</td><td>0/16</td><td>8.0</td><td>0/4</td></tr>
+<tr><td>4.2 m</td><td>Predictive</td><td>16/16</td><td>30.9</td><td>0/16</td><td>5.6</td><td>0/4</td></tr>
+</table></div>
+<h3>Matched changes</h3>
+<p>Changes are method minus reference. Positive gap means greater modeled separation. Positive time means a slower arrival. An early abort can artificially increase the minimum gap. For jointly successful pairs, both members must arrive. The third method does not determine inclusion. The last column counts discordant pairs.</p>
+<div class="twrap"><table>
+<tr><th>Setting</th><th>Policy</th><th>Reference</th><th>Larger gap</th><th>Δ gap (cm)</th><th>Both arrived</th><th>Δ gap, both (cm)</th><th>Δ time, both (s)</th><th>Overlaps removed / added</th></tr>
+<tr><td>All normal</td><td>Proximity</td><td>Nav2 baseline</td><td>17/32</td><td>+2.84</td><td>25</td><td>-0.22</td><td>+0.31</td><td>3 / 0</td></tr>
+<tr><td>All normal</td><td>Predictive</td><td>Nav2 baseline</td><td>10/32</td><td>+1.12</td><td>27</td><td>-1.46</td><td>+1.62</td><td>3 / 0</td></tr>
+<tr><td>All normal</td><td>Predictive</td><td>Proximity</td><td>12/32</td><td>-1.72</td><td>24</td><td>-0.26</td><td>+0.84</td><td>0 / 0</td></tr>
+<tr><td>Box remains</td><td>Proximity</td><td>Nav2 baseline</td><td>3/8</td><td>-2.14</td><td>8</td><td>-2.14</td><td>+0.42</td><td>1 / 0</td></tr>
+<tr><td>Box remains</td><td>Predictive</td><td>Nav2 baseline</td><td>4/8</td><td>+3.65</td><td>8</td><td>+3.65</td><td>-0.20</td><td>1 / 0</td></tr>
+<tr><td>Box remains</td><td>Predictive</td><td>Proximity</td><td>6/8</td><td>+5.80</td><td>8</td><td>+5.80</td><td>-0.62</td><td>0 / 0</td></tr>
+<tr><td>Empty departure</td><td>Proximity</td><td>Nav2 baseline</td><td>5/8</td><td>+4.10</td><td>5</td><td>+1.66</td><td>-0.36</td><td>0 / 0</td></tr>
+<tr><td>Empty departure</td><td>Predictive</td><td>Nav2 baseline</td><td>1/8</td><td>-3.35</td><td>7</td><td>-5.18</td><td>+2.13</td><td>0 / 0</td></tr>
+<tr><td>Empty departure</td><td>Predictive</td><td>Proximity</td><td>2/8</td><td>-7.45</td><td>4</td><td>-4.15</td><td>+0.24</td><td>0 / 0</td></tr>
+<tr><td>Crossing</td><td>Proximity</td><td>Nav2 baseline</td><td>7/8</td><td>+10.88</td><td>4</td><td>+3.79</td><td>+0.16</td><td>2 / 0</td></tr>
+<tr><td>Crossing</td><td>Predictive</td><td>Nav2 baseline</td><td>5/8</td><td>+9.55</td><td>4</td><td>+2.64</td><td>+0.26</td><td>2 / 0</td></tr>
+<tr><td>Crossing</td><td>Predictive</td><td>Proximity</td><td>3/8</td><td>-1.33</td><td>4</td><td>-1.15</td><td>+0.10</td><td>0 / 0</td></tr>
+<tr><td>Oncoming</td><td>Proximity</td><td>Nav2 baseline</td><td>2/8</td><td>-1.47</td><td>8</td><td>-1.47</td><td>+0.70</td><td>0 / 0</td></tr>
+<tr><td>Oncoming</td><td>Predictive</td><td>Nav2 baseline</td><td>0/8</td><td>-5.39</td><td>8</td><td>-5.39</td><td>+3.67</td><td>0 / 0</td></tr>
+<tr><td>Oncoming</td><td>Predictive</td><td>Proximity</td><td>1/8</td><td>-3.91</td><td>8</td><td>-3.91</td><td>+2.97</td><td>0 / 0</td></tr>
+<tr><td>Box + loss</td><td>Proximity</td><td>Nav2 baseline</td><td>3/8</td><td>+5.53</td><td>8</td><td>+5.53</td><td>-0.36</td><td>1 / 0</td></tr>
+<tr><td>Box + loss</td><td>Predictive</td><td>Nav2 baseline</td><td>4/8</td><td>-1.47</td><td>8</td><td>-1.47</td><td>+0.18</td><td>0 / 0</td></tr>
+<tr><td>Box + loss</td><td>Predictive</td><td>Proximity</td><td>4/8</td><td>-7.00</td><td>8</td><td>-7.00</td><td>+0.54</td><td>0 / 1</td></tr>
+<tr><td>Empty + loss</td><td>Proximity</td><td>Nav2 baseline</td><td>2/8</td><td>-1.27</td><td>4</td><td>-1.56</td><td>+0.74</td><td>0 / 0</td></tr>
+<tr><td>Empty + loss</td><td>Predictive</td><td>Nav2 baseline</td><td>3/8</td><td>-0.72</td><td>4</td><td>-3.61</td><td>+0.32</td><td>0 / 0</td></tr>
+<tr><td>Empty + loss</td><td>Predictive</td><td>Proximity</td><td>5/8</td><td>+0.56</td><td>5</td><td>-0.94</td><td>-0.62</td><td>0 / 0</td></tr>
+<tr><td>All loss</td><td>Proximity</td><td>Nav2 baseline</td><td>5/16</td><td>+2.13</td><td>12</td><td>+3.17</td><td>+0.01</td><td>1 / 0</td></tr>
+<tr><td>All loss</td><td>Predictive</td><td>Nav2 baseline</td><td>7/16</td><td>-1.10</td><td>12</td><td>-2.19</td><td>+0.22</td><td>0 / 0</td></tr>
+<tr><td>All loss</td><td>Predictive</td><td>Proximity</td><td>9/16</td><td>-3.22</td><td>13</td><td>-4.67</td><td>+0.09</td><td>0 / 1</td></tr>
+</table></div>
+<h2>Diagnostic forecast check on unchanged baseline streams</h2>
+<p>This is an additional offline analysis. It generates no alternative driving outcomes. At sensor ticks of the 48 unchanged baseline drives with a marked moving track, forward command and 1.6 s of future trace available, we forecast the minimum gap holding the current command. We compare that forecast with the smallest observed gap over the next 50 physical steps under the actual evolving controller. The first forecast sample is at 0.1 s, whereas the observed minimum includes every step starting at 0.032 s. Both steering changes and human reactions can invalidate that forecast.</p>
+<div class="twrap"><table>
+<tr><th>Setting</th><th>Eligible ticks</th><th>Future gap &lt;24 cm</th><th>Forecast flags</th><th>True flags</th><th>Missed low gaps</th><th>False flags</th><th>Cut proposed</th></tr>
+<tr><td>Box remains</td><td>314</td><td>63</td><td>67</td><td>46</td><td>17</td><td>21</td><td>33</td></tr>
+<tr><td>Empty departure</td><td>298</td><td>0</td><td>20</td><td>0</td><td>0</td><td>20</td><td>20</td></tr>
+<tr><td>Crossing</td><td>308</td><td>107</td><td>103</td><td>78</td><td>29</td><td>25</td><td>54</td></tr>
+<tr><td>Oncoming</td><td>393</td><td>167</td><td>163</td><td>150</td><td>17</td><td>13</td><td>55</td></tr>
+<tr><td>Box + loss</td><td>294</td><td>16</td><td>35</td><td>9</td><td>7</td><td>26</td><td>24</td></tr>
+<tr><td>Empty + loss</td><td>246</td><td>0</td><td>19</td><td>0</td><td>0</td><td>19</td><td>8</td></tr>
+</table></div>
+<p>An alert means predicted minimum gap below 24 cm. A proposed cut is the smaller set where the predictive rule actually selects a scale below one. Consecutive ticks are correlated. Their counts describe controller behavior and cannot be treated as independent experimental trials.</p>
+<h2>Additional release-timing experiment</h2>
+<p>The original oncoming results suggested that different startup delays might influence how much room the rover made. After inspecting those outcomes, we added an exploratory control. We repeated all eight oncoming starts and all three policies from scratch. The live agent now starts when the rover center first moves at least 2 cm from its origin. This condition is evaluated in the environment. The controller does not receive the simulator pose. This aligns initial displacement but leaves heading, steering and subsequent interactions free to differ. The 24 additional outcomes are kept separate from all primary tables. This additional batch required 2 infrastructure retries.</p>
+<div class="twrap"><table>
+<tr><th>Release</th><th>Corridor</th><th>Method</th><th>Arrivals</th><th>Gap (cm)</th><th>Disk overlap</th><th>Leg overlap</th><th>Rover lateral (cm)</th><th>Lateral separation (cm)</th><th>Time from release¹ (s)</th></tr>
+<tr><td>0.32 s</td><td>Both</td><td>Nav2 baseline</td><td>8/8</td><td>2.7</td><td>4/8</td><td>0/8</td><td>17.3</td><td>61.7</td><td>12.17</td></tr>
+<tr><td>0.32 s</td><td>Both</td><td>Proximity</td><td>8/8</td><td>1.2</td><td>4/8</td><td>0/8</td><td>9.6</td><td>58.7</td><td>12.87</td></tr>
+<tr><td>0.32 s</td><td>Both</td><td>Predictive</td><td>8/8</td><td>-2.7</td><td>4/8</td><td>3/8</td><td>8.7</td><td>55.6</td><td>15.84</td></tr>
+<tr><td>0.32 s</td><td>2.4 m</td><td>Nav2 baseline</td><td>4/4</td><td>-3.7</td><td>4/4</td><td>0/4</td><td>16.8</td><td>55.7</td><td>13.30</td></tr>
+<tr><td>0.32 s</td><td>2.4 m</td><td>Proximity</td><td>4/4</td><td>-5.6</td><td>4/4</td><td>0/4</td><td>9.1</td><td>51.9</td><td>12.90</td></tr>
+<tr><td>0.32 s</td><td>2.4 m</td><td>Predictive</td><td>4/4</td><td>-11.0</td><td>4/4</td><td>3/4</td><td>4.2</td><td>46.3</td><td>19.91</td></tr>
+<tr><td>0.32 s</td><td>4.2 m</td><td>Nav2 baseline</td><td>4/4</td><td>9.0</td><td>0/4</td><td>0/4</td><td>17.8</td><td>67.7</td><td>11.04</td></tr>
+<tr><td>0.32 s</td><td>4.2 m</td><td>Proximity</td><td>4/4</td><td>8.0</td><td>0/4</td><td>0/4</td><td>10.1</td><td>65.5</td><td>12.84</td></tr>
+<tr><td>0.32 s</td><td>4.2 m</td><td>Predictive</td><td>4/4</td><td>5.6</td><td>0/4</td><td>0/4</td><td>13.2</td><td>65.0</td><td>11.77</td></tr>
+<tr><td>2 cm</td><td>Both</td><td>Nav2 baseline</td><td>8/8</td><td>2.3</td><td>4/8</td><td>1/8</td><td>23.9</td><td>60.1</td><td>12.47</td></tr>
+<tr><td>2 cm</td><td>Both</td><td>Proximity</td><td>8/8</td><td>-0.4</td><td>5/8</td><td>1/8</td><td>20.7</td><td>56.3</td><td>14.66</td></tr>
+<tr><td>2 cm</td><td>Both</td><td>Predictive</td><td>8/8</td><td>-0.1</td><td>4/8</td><td>2/8</td><td>16.6</td><td>57.0</td><td>13.10</td></tr>
+<tr><td>2 cm</td><td>2.4 m</td><td>Nav2 baseline</td><td>4/4</td><td>-2.5</td><td>3/4</td><td>1/4</td><td>23.2</td><td>55.2</td><td>12.76</td></tr>
+<tr><td>2 cm</td><td>2.4 m</td><td>Proximity</td><td>4/4</td><td>-2.9</td><td>3/4</td><td>1/4</td><td>19.2</td><td>53.4</td><td>14.03</td></tr>
+<tr><td>2 cm</td><td>2.4 m</td><td>Predictive</td><td>4/4</td><td>-4.9</td><td>3/4</td><td>1/4</td><td>12.5</td><td>51.7</td><td>13.15</td></tr>
+<tr><td>2 cm</td><td>4.2 m</td><td>Nav2 baseline</td><td>4/4</td><td>7.0</td><td>1/4</td><td>0/4</td><td>24.7</td><td>65.0</td><td>12.18</td></tr>
+<tr><td>2 cm</td><td>4.2 m</td><td>Proximity</td><td>4/4</td><td>2.1</td><td>2/4</td><td>0/4</td><td>22.3</td><td>59.1</td><td>15.30</td></tr>
+<tr><td>2 cm</td><td>4.2 m</td><td>Predictive</td><td>4/4</td><td>4.7</td><td>1/4</td><td>1/4</td><td>20.6</td><td>62.3</td><td>13.06</td></tr>
+</table></div>
+<p>¹ Time since the pedestrian release is averaged over successful drives for each row. Lateral measures use the instant of minimum modeled gap in each drive. Rover lateral displacement is the absolute distance to the initial corridor centerline. Lateral separation is the absolute difference in the two cross-corridor coordinates. The original 2 cm rover displacement occurred at 0.16–2.82 s after goal submission, compared with a fixed release at 0.32 s.</p>
+<p>With the 2 cm trigger, Proximity changed mean minimum gap by -2.69 cm relative to the synchronized Nav2 baseline. It gave a larger gap in 2/8 pairs.</p>
+<p>With the 2 cm trigger, Predictive changed mean minimum gap by -2.38 cm relative to the synchronized Nav2 baseline. It gave a larger gap in 2/8 pairs.</p>
+<p><a href="sync_protocol.html">Timing protocol</a> · <a href="results/sync_drives.csv" download>24 additional drives</a> · <a href="results/sync_pairs.csv" download>Paired changes</a></p>
+<h2>Terminal failures and integrity</h2>
+<p>The failure list covers both batches. Rows labeled Timing check are kept separate from the primary comparison.</p>
+<div class="twrap"><table>
+<tr><th>Setting</th><th>Policy</th><th>Seed</th><th>Result</th><th>Time (s)</th><th>Recoveries</th><th>Goal distance of person (m)</th><th>Lifecycle fault</th></tr>
+<tr><td>Crossing</td><td>Nav2 baseline</td><td>513</td><td>nav2_aborted</td><td>31.36</td><td>15</td><td>0.27</td><td>No</td></tr>
+<tr><td>Crossing</td><td>Nav2 baseline</td><td>518</td><td>nav2_aborted</td><td>32.00</td><td>15</td><td>0.35</td><td>No</td></tr>
+<tr><td>Crossing</td><td>Predictive</td><td>514</td><td>nav2_aborted</td><td>44.16</td><td>18</td><td>0.28</td><td>No</td></tr>
+<tr><td>Crossing</td><td>Predictive</td><td>517</td><td>nav2_aborted</td><td>32.64</td><td>15</td><td>0.23</td><td>No</td></tr>
+<tr><td>Crossing</td><td>Proximity</td><td>513</td><td>nav2_aborted</td><td>34.05</td><td>15</td><td>0.23</td><td>No</td></tr>
+<tr><td>Crossing</td><td>Proximity</td><td>514</td><td>nav2_aborted</td><td>33.02</td><td>15</td><td>0.25</td><td>No</td></tr>
+<tr><td>Crossing</td><td>Proximity</td><td>517</td><td>nav2_aborted</td><td>30.62</td><td>15</td><td>0.20</td><td>No</td></tr>
+<tr><td>Crossing</td><td>Proximity</td><td>518</td><td>nav2_aborted</td><td>38.08</td><td>15</td><td>0.43</td><td>No</td></tr>
+<tr><td>Empty departure</td><td>Predictive</td><td>514</td><td>nav2_aborted</td><td>29.18</td><td>15</td><td>0.20</td><td>No</td></tr>
+<tr><td>Empty departure</td><td>Proximity</td><td>513</td><td>nav2_aborted</td><td>30.08</td><td>16</td><td>0.17</td><td>No</td></tr>
+<tr><td>Empty departure</td><td>Proximity</td><td>517</td><td>nav2_aborted</td><td>28.22</td><td>15</td><td>0.24</td><td>No</td></tr>
+<tr><td>Empty departure</td><td>Proximity</td><td>518</td><td>nav2_aborted</td><td>28.67</td><td>15</td><td>0.08</td><td>No</td></tr>
+<tr><td>Empty departure</td><td>Predictive</td><td>512</td><td>succeeded</td><td>10.75</td><td>0</td><td>1.71</td><td>Yes</td></tr>
+<tr><td>Empty + loss</td><td>Nav2 baseline</td><td>514</td><td>nav2_aborted</td><td>35.46</td><td>15</td><td>0.37</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>Nav2 baseline</td><td>517</td><td>nav2_aborted</td><td>33.15</td><td>16</td><td>0.17</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>Nav2 baseline</td><td>518</td><td>nav2_aborted</td><td>29.95</td><td>15</td><td>0.37</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>Predictive</td><td>513</td><td>nav2_aborted</td><td>32.77</td><td>16</td><td>0.21</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>Predictive</td><td>514</td><td>nav2_aborted</td><td>29.22</td><td>15</td><td>0.17</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>Predictive</td><td>518</td><td>nav2_aborted</td><td>35.36</td><td>15</td><td>0.31</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>Proximity</td><td>513</td><td>nav2_aborted</td><td>28.16</td><td>16</td><td>0.11</td><td>No</td></tr>
+<tr><td>Empty + loss</td><td>Proximity</td><td>518</td><td>nav2_aborted</td><td>26.50</td><td>15</td><td>0.29</td><td>No</td></tr>
+</table></div>
+<p>These outcomes remain in the main denominator. The number of matched sets affected by a logged Nav2 lifecycle fault was 1. After excluding such sets for a sensitivity check on normal drives, Nav2 baseline had 29/31 arrivals with a mean minimum gap of 21.6 cm. Proximity had 24/31 arrivals with a mean minimum gap of 24.6 cm. Predictive had 28/31 arrivals with a mean minimum gap of 22.9 cm.</p>
+<p>The 96 new drives processed 45,929 HuNavSim updates and 13,174 synchronized observations. Infrastructure attempts without a terminal record required 10 retries. Every accepted new command was recomputed from its causal inputs, including the angular component. All matched world snapshots, navigation parameter files and pedestrian configurations were compared. <a href="results/commands.csv.gz" download>Recorded commands (CSV.gz)</a> include requested and applied velocities, the five candidate gaps and the reason for the speed choice.</p>
+<h2>Limits</h2>
+<p>The previous trials motivated this design, leaving no independent external test. There is one pedestrian per drive. The avatar translates rigidly and does not have an articulated gait. The controller changes speed along a locally prescribed curve, with no independent lateral maneuver. Marker errors, small changes of steering, schedule variation between batches and participant responses can all affect gaps. A modeled 24 cm target is a policy choice, not a validated safety threshold. No hardware experiment is included.</p>
+<p><a href="results/pairs.csv" download>All paired effects</a> · <a href="results/ticks.csv.gz" download>Sensor-level scores (CSV.gz)</a> · <a href="results/shadow.csv" download>Forecast diagnostics</a> · <a href="data.html">Study data</a></p></main></body></html>

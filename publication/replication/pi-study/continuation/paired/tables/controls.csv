@@ -1,0 +1,16 @@
+block,scene,family,schedule,group,p,mode,reason,clean,contact,clean20,end_s,gap_cm,prop_gap_cm,goal_shortfall_cm,path_m,peak_y,first_motion_s,first_detection_s,first_point_s,gap_time_s,recorded_tail_s,gap_on_held_tail,wait_s,no_answer_s,expired_s,chosen_zero_s,delivered_late_moving_s,edge_creep_s,committed_s,requests,late,skipped,recovered,fresh_frames
+side_left-p1-edge01,side_left,side_left,edge01,control,1,original,goal,True,0,1,15.68,44.0,,0.0,3.023195,0.0,0.32,0.0,,6.688,,False,2.304,2.848,1.536,0.16,0.0,0.0,0.0,68,10,14,0,42
+side_left-p1-edge01,side_left,side_left,edge01,control,1,strict,timeout,False,0,0,20.16,103.404752,,301.999228,0.0,0.0,,0.0,,0.032,,False,20.16,3.392,0.0,16.768,0.0,0.0,0.0,86,13,19,0,1
+side_left-p1-edge01,side_left,side_left,edge01,control,1,adaptive,goal,True,0,1,18.272,44.0,,0.0,3.024525,0.0,0.32,0.0,,10.976,,False,1.92,1.248,3.296,0.352,0.736,3.52,0.0,79,12,17,8,62
+side_right-p1-edge02,side_right,side_right,edge02,control,1,strict,timeout,False,0,0,20.16,103.404752,,301.999228,0.0,0.0,,0.0,,0.032,,False,20.16,2.976,0.0,17.184,0.0,0.0,0.0,90,11,15,0,4
+side_right-p1-edge02,side_right,side_right,edge02,control,1,adaptive,goal,True,0,1,16.096,44.0,,0.0,3.020565,0.0,0.352,0.0,,7.392,,False,1.344,0.896,2.176,0.352,0.736,2.624,0.0,72,9,12,6,52
+side_right-p1-edge02,side_right,side_right,edge02,control,1,original,goal,True,0,1,14.912,44.0,,0.0,3.020257,0.0,0.352,0.0,,5.92,,False,1.344,2.464,1.344,0.16,0.0,0.0,0.0,66,9,12,0,36
+empty-p1-edge03,empty,empty,edge03,control,1,adaptive,goal,True,0,1,16.096,,,0.0,3.021546,0.0,0.736,,,0.736,,False,1.92,1.76,3.584,0.0,0.64,0.0,0.0,65,15,19,8,46
+empty-p1-edge03,empty,empty,edge03,control,1,original,goal,True,0,1,18.624,,,0.0,3.025399,0.0,0.736,,,0.736,,False,3.072,4.48,2.208,0.0,0.0,0.0,0.0,76,16,21,0,44
+empty-p1-edge03,empty,empty,edge03,control,1,strict,goal,True,0,1,18.624,,,0.0,3.025399,0.0,0.736,,,0.736,,False,3.072,4.48,2.208,0.0,0.0,0.0,0.0,76,16,21,0,0
+prop-p1-edge04,prop,prop,edge04,control,1,original,timeout,False,0,0,20.16,,91.999224,301.999228,0.0,0.0,,,,4.544,,False,20.16,6.24,0.0,13.92,0.0,0.0,0.0,74,21,31,0,1
+prop-p1-edge04,prop,prop,edge04,control,1,strict,timeout,False,0,0,20.16,,91.99923,301.999234,0.0,0.0,,,,4.896,,False,20.16,6.24,0.0,13.92,0.0,0.0,0.0,74,21,31,0,0
+prop-p1-edge04,prop,prop,edge04,control,1,adaptive,timeout,False,0,0,20.16,,91.99923,301.999234,0.0,0.0,,,,12.992,,False,20.16,2.016,0.0,18.144,0.0,0.0,0.0,74,21,31,0,0
+leave_prop-p1-edge05,leave_prop,leave_prop,edge05,control,1,strict,timeout,False,0,0,20.16,125.386602,53.552978,263.553786,0.384496,0.0,0.128,0.0,0.0,2.112,,False,17.28,3.328,0.608,14.176,0.0,0.0,0.0,89,14,16,0,24
+leave_prop-p1-edge05,leave_prop,leave_prop,edge05,control,1,adaptive,timeout,False,0,0,20.16,126.434458,52.387649,262.388457,0.396139,0.0,0.128,0.0,0.0,2.112,,False,17.088,0.48,1.184,16.192,0.256,0.0,0.0,89,14,16,2,23
+leave_prop-p1-edge05,leave_prop,leave_prop,edge05,control,1,original,timeout,False,0,0,20.16,119.462172,47.169719,257.170672,0.448338,0.0,0.128,0.0,0.0,2.112,,False,17.472,3.328,0.608,14.368,0.0,0.0,0.0,89,14,16,0,20

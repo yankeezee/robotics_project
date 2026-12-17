@@ -1,0 +1,5 @@
+source,method,drives,scheduled_mask,sent_mask,on_time_masked_plan,drives_with_plan,older_than_400ms,skipped_all_slots
+A1,hold,4,8,4,1,1,1,37
+A1,predict,4,8,4,1,1,1,39
+A2,hold,4,8,3,1,1,1,50
+A2,predict,4,8,6,4,2,2,49

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Following a moving pedestrian · Team 19</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3b;--green:#006d65;--brick:#b3441b;--purple:#66419c;--line:#c5cfcd;--ocean:#2665a4;--paper:#f9f8f3}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1280px;padding-inline:clamp(16px,4vw,48px);margin:auto}
+header,nav,.line,.playback,.legend,.pairhead{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+header{padding-block:15px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:14px}
+header b, .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+a{color:#174f79;text-underline-offset:3px}
+h1,h2{font:400 clamp(34px,4.35vw,62px)/1.06 Georgia,serif;letter-spacing:-.03em;margin:24px 0 10px}
+h2{font-size:clamp(28px,3vw,40px);margin-top:30px}
+p{margin:6px 0 15px;max-width:88ch}
+.dek{font-size:17px}
+input,select,button{accent-color:var(--green);font:inherit;color:inherit;cursor:pointer}
+select,button{border:1px solid #aebcbc;background:white;padding:8px 10px;border-radius:4px;font-size:15px}
+button:hover,select:hover{border-color:var(--ink);background:#eff6f2}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #90c6ba}
+label{font-size:13px;font-weight:600;display:block}
+label select{margin-top:3px;width:100%;font-weight:500;display:block}
+.controls{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:14px;margin:17px 0 10px}
+.shortcuts button{font-size:13px;background:transparent;padding:4px 0;border:none;text-decoration:underline;text-underline-offset:4px;color:#164e78}
+.shortcuts{gap:18px}
+.legend{font-size:13px;padding:8px 0;margin-top:8px;gap:8px 17px;border-top:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.run{min-width:0}
+.pairhead{justify-content:space-between;gap:6px;margin-bottom:6px}
+.pairhead strong{font-size:19px}
+small,.small{font-size:13px;color:#4b6067}
+canvas{display:block;width:100%;height:auto}
+.obs{display:grid;grid-template-columns:minmax(104px,30%) 1fr;gap:14px;align-items:start;margin-top:8px}
+img{display:block;width:100%;aspect-ratio:4/3;background:#dfe3e1}
+figure{margin:0}figcaption{font-size:12px;color:#475f66;padding:3px 0}
+.note{font-size:14px}
+.note strong{font-size:15px;color:var(--green)}
+.note.warn strong{color:var(--brick)}
+.metric{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;font-weight:600;padding:5px 0 0}
+time{min-width:62px;font-weight:700}
+.playback{margin-top:10px;padding-block:10px;border-block:1px solid var(--line)}
+#scrub{flex:1;min-width:90px}
+#play{background:var(--ink);color:white;min-width:85px}
+.foot{font-size:14px;color:#465c64;margin-top:11px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-space:nowrap;margin:5px 0 12px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px}th{font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:4px}
+tr.kf{background:#e2eee8;font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.code{font:17px/1.5 Georgia,serif;padding:14px 18px;background:#eef0ec;margin:12px 0}
+.cards{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:22px;padding:18px 0}
+.cards p{font-size:14px;margin:2px 0}.cards b{display:block;font:normal 30px Georgia,serif;margin-bottom:8px}
+#results,#method{scroll-margin:10px}
+details{border-block:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}
+footer{padding:24px 0 60px}.run a{font-size:12px}.resctrl{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:850px){.controls{grid-template-columns:1.15fr 1fr;gap:10px}.pair,.duo{grid-template-columns:1fr;gap:15px}.run+.run{border-top:1px solid var(--line);padding-top:8px}.pairhead strong{font-size:17px}.playback{gap:6px;position:sticky;top:0;z-index:2;background:var(--paper)}.shortcuts{gap:5px 14px}.cards{grid-template-columns:1fr;gap:16px}.cards b{font-size:24px}.legend{gap:5px 10px}.note{font-size:13px}.metric{gap:5px 12px}button,select{font-size:14px;padding:7px}.dek{font-size:16px}header{gap:8px}.obs{gap:10px}}
+.matrix{table-layout:fixed;min-width:780px}.matrix td,.matrix th{padding:4px;text-align:center}.matrix th:first-child{width:160px;text-align:left}.matrix button{width:100%;border:1px solid transparent;font-size:14px;background:#e9ece9;padding:7px 3px}.matrix button.better{background:#c9e8dd;color:#064e41}.matrix button.worse{background:#f6ddd1;color:#823116}.matrix button:hover{border-color:var(--ink)}.matrix .new{border-left:2px solid #849d9e}.matrix button:disabled{opacity:.5;cursor:default}
+.t19nav{display:flex;align-items:center;justify-content:flex-start;gap:8px 18px;font:600 13px/1.48 system-ui,sans-serif;flex-wrap:wrap;border-bottom:1px solid #b9cfcc;padding:12px 0;margin:0 auto 15px;max-width:1230px;color:#315b63}
+.t19nav a{font:inherit;text-decoration:none;padding:0;color:#155658;background:transparent;white-space:nowrap;display:inline}
+.t19nav a:hover,.t19nav a:focus-visible{text-decoration:underline;color:#082f35}.t19nav span{margin-left:auto;font-size:12px;color:#576d72;font-weight:500;letter-spacing:.03em}
+@media(max-width:700px){.t19nav{column-gap:11px;padding-inline:8px;row-gap:5px}.t19nav span{display:none}}</style></head>
+<body><div class="t19nav" role="navigation" aria-label="Team 19 research navigation">
+<a href="../../index.html">← Research home</a><a href="../../lab/">Interactive lab</a>
+<span>Study 3 / 6</span>
+<a href="index.html">Replay</a><a href="report.html">Report</a>
+<a href="protocol.html">Protocol</a><a href="data.html">Study data</a><a href="credits.html">Credits</a></div><p id="waitingT19" role="status">Loading the recorded Webots trajectories…</p>
+<header><b>Team 19 &nbsp; / &nbsp; Webots + HuNavSim</b><nav><a href="#results">Results</a><a href="#method">Method</a><a href="report.html">Report</a><a href="results/drives.csv">Data</a></nav></header>
+<main>
+<h1>Who moved past the box?</h1>
+<p class="dek">A pedestrian steps away. A box stays behind. The original tracker can keep marking the box as a person. See what changes when the robot searches for laser returns near the predicted position instead.</p>
+<div class="line shortcuts"><b class="kicker">Examples</b><button onclick="example('live-leave_box',513,4.16)">Box left behind</button><button onclick="example('loss-leave_box',512,4.3)">Camera track withheld</button><button onclick="example('live-oncoming',513,3.8)">Oncoming</button><button onclick="example('live-cross',516,3.7)">Crossing</button></div>
+<div class="controls">
+<label>Encounter<select id="scene"></select></label>
+<label>Corridor · start<select id="seed"></select></label>
+<label>First drive<select id="a"></select></label>
+<label>Second drive<select id="b"></select></label>
+</div>
+<div class="playback">
+<button id="play">Play</button><button id="restart" title="Restart" aria-label="Restart">↺</button>
+<input id="scrub" aria-label="Drive time" type="range" min="0" step=".032">
+<time id="time"></time><button id="pass" title="Closest approach in second drive">Closest pass</button>
+</div>
+<div class="legend"><b>▰ Rover</b><b style="color:var(--green)">● Person</b><b style="color:var(--brick)">◯ Published ring</b><b style="color:var(--ocean)">■ Box</b><b style="color:var(--purple)">◎ Prediction &amp; pair gate</b><span>+ Goal</span><span>✓ Accepted returns</span><span>× Rejected returns</span></div>
+<div class="pair" id="pair"></div>
+<p class="foot" id="context"></p>
+<div class="scroll"><table><thead><tr><th>Same initial condition</th><th>Outcome</th><th>Elapsed</th><th>Min. gap</th><th>Contact</th><th>Stale time</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="small">The two panels share a clock and an initial condition. Each drive has its own robot and pedestrian response. Lines show the recorded paths up to the sample time. The bar is red for a stale mark near the initial position, teal for an estimate within 30 cm of the person, gold for larger errors and gray when there is no ring.</p>
+<section id="results"><h2>Does the estimate stay with the person?</h2>
+<p>176 scheduled drives across eight starts. Four ordinary encounters use four inputs. Two deliberate track-loss tests use the three camera-based methods. The first four starts reuse 64 earlier recordings. The other 112 drives are new.</p>
+<div class="resctrl"><label>Which starts?<select id="subset"><option value="all">All eight</option><option value="new">New only · 515–518</option><option value="old">Original · 511–514</option></select></label>
+<label>Encounter<select id="family"><option value="live-">All normal drives</option><option value="loss-">All injected losses</option></select></label></div>
+<div class="cards" id="highlights"></div>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Arrivals</th><th>Mean min. gap</th><th>Accurate at pass</th><th>Accurate time samples</th><th>Stale ≥1 s</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="small">Accuracy means a published center within 30 cm of the person. A missing mark counts as a miss. Time samples are averaged within drive after pedestrian release, then across drives. The last column uses departures only. A negative gap means overlap with the 30 cm evaluation disk. Physical contact is measured separately. Trials ending early can have large minimum gaps.</p>
+<div id="findings"></div>
+<p><b>What changed?</b> Across the 32 ordinary starts, accurate marking at the closest pass improved from 14 to 30 drives. The average minimum gap fell from 25.0 to 23.2 cm. On all four narrow oncoming Kalman drives the rover entered the modeled pedestrian zone. Tracking and clearance are different outcomes.</p>
+<details><summary>Which part helped? Replay on identical data</summary>
+<p>We replayed the same 32 ordinary LiDAR-control recordings with the new tracker. Resetting the estimated velocity to zero before each prediction left the 30 cm score unchanged. Skipping laser corrections whenever no camera box was available reduced accurate marks at closest approach from 32/32 to 11/32. This supports continuing to match laser clusters after the camera loses sight of the person. The replay does not establish a separate navigation benefit from velocity prediction.</p>
+<p><a href="results/sensitivity.csv">Diagnostic replay scores</a> · <a href="results/comparison.png">Download the measured example</a></p>
+</details>
+<h3>Inspect each matched pair</h3>
+<div class="resctrl"><label>Kalman compared with<select id="versus"><option value="support">Fixed support</option><option value="guard">Short memory</option><option value="raw">LiDAR only</option></select></label>
+<label>Show change in<select id="metric"><option value="correct_at_pass">Accurate at closest pass</option><option value="gap_m">Minimum gap (cm)</option><option value="result">Arrival</option><option value="stale_s">Stale time (s)</option></select></label></div>
+<div class="scroll"><table class="matrix" id="matrix"></table></div>
+<p class="small" id="key"></p>
+</section>
+<section id="method"><h2>How the robot checks a prediction</h2>
+<div class="duo"><article>
+<h3>01 · Acquire and predict</h3>
+<p>YOLOv8n and SORT identify a person. Laser points inside the tracked box supply range. After two consistent observations the filter tracks position and velocity in odometry. Every 128 ms it predicts where to look next. The purple cross is the predicted center. The outline shows the spatial gate for a pair of laser clusters.</p>
+<div class="code">x = [pₓ, pᵧ, vₓ, vᵧ]ᵀ<br>p⁻ = p + v Δt<br>P⁻ = F P Fᵀ + Q</div>
+<p>The covariance P grows when measurements are missing. The search region accounts for this uncertainty and is capped to avoid tracking a distant object.</p>
+</article><article>
+<h3>02 · Verify and update</h3>
+<p>The 360° scan is split at range discontinuities. The filter rejects flat, over-wide and boundary returns, tests distance to the prior, and checks recent two-cluster motion. Green dots show accepted returns. Red crosses show rejected candidates among nearby clusters. The orange ring shows the resulting estimate sent to Nav2.</p>
+<div class="code">ν = z − Hx⁻<br>d² = νᵀ (H P⁻ Hᵀ + R)⁻¹ ν ≤ 9.21<br>x = x⁻ + Kν</div>
+<p>Without a match, prediction may continue for up to 0.48 s. The position expires after 6 s without visual confirmation. Every original scan still reaches Nav2, including returns rejected for person tracking.</p>
+</article></div>
+<details><summary>Baselines, loss injection and scoring</summary>
+<p>LiDAR only receives physical returns. Short memory adds a person ring and retains the last confirmed location for 0.64 s. Fixed support can hold a confirmed position for up to 12 s when four neighboring returns fall within 24 cm of that anchor.</p>
+<p>The box is deliberately close to the initial person location, with its front face 22 cm behind the center. In loss drives, camera tracks are withheld between SORT and association from 2.56 to 5.56 s. Camera inference continues, so a saved image can still show the person.</p>
+<p>A stale mark requires at least 60 cm of person displacement, a ring within 30 cm of the initial point and at least 50 cm of current error. This measures messages to the planner. The test does not measure internal costmap lifetime. All drives use a single rigid avatar translated by HuNavSim with a fixed facing direction. The new method combines prediction with shape checks and timeouts. Its geometry assumptions need testing on real people and clutter.</p>
+</details></section>
+<footer><nav><a href="report.html">Full report</a><a href="protocol.html">Protocol</a><a href="results/pairs.csv">Paired results</a><a href="results/replay.csv">Matched replay</a><a href="results/ticks.csv.gz" download>Observations (CSV.gz)</a><a href="data.html">Study data</a></nav></footer>
+</main><script src="frames.js"></script><script src="measurements.js"></script><script>
+
+(async function() {
+'use strict';
+const textBlock = async function(b){
+  const bytes=Uint8Array.from(atob(b), c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+};
+const [data,stats]=await textBlock(window.archivedWebots);
+delete window.archivedWebots;
+const snapshots=new Map(),poses=new WeakMap();
+function frameURL(id){
+  if (!snapshots.has(id)) {
+    const bytes=Uint8Array.from(atob(window.simulatedCamera.images[id]), c=>c.charCodeAt(0));
+    snapshots.set(id,URL.createObjectURL(new Blob([bytes],{type:'image/webp'})));
+  }
+  return snapshots.get(id);
+}
+function posesURL(run){
+  if (!poses.has(run)) {
+    const rows=['time_s,robot_x_m,robot_y_m,robot_yaw_rad,person_x_m,person_y_m'];
+    for(const f of run.frames)rows.push([f.t,...f.r.slice(0,3),...f.p.slice(0,2)].join(','));
+    poses.set(run,URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv;charset=utf-8'})));
+  }
+  return poses.get(run);
+}
+;
+const $=id=>document.getElementById(id);
+const names={'live-leave_box':'Box remains','live-leave_clear':'Empty departure','live-cross':'Crossing','live-oncoming':'Oncoming','loss-leave_box':'Loss · box remains','loss-leave_clear':'Loss · empty space'};
+const policies={raw:'LiDAR only',guard:'Short memory',support:'Fixed support',kalman:'Kalman + LiDAR'};
+const fmt=n=>n.toFixed(2)+' s',cm=n=>(100*n).toFixed(1)+' cm',distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const options=(id,list,value)=>{const el=$(id);el.replaceChildren(...list.map(([k,v])=>new Option(v,k)));if(list.some(([k])=>String(k)===String(value)))el.value=value};
+let selected=[],pair=[],timer=0,clock=0;
+function choose(t=clock,seed=$('seed').value,m1=$('a').value,m2=$('b').value){
+ stop();
+ const list=data.filter(d=>d.block===$('scene').value);
+ const seeds=[...new Set(list.map(d=>d.seed))].sort((a,b)=>a-b);
+ options('seed',seeds.map(i=>[i,(list.find(d=>d.seed===i).scene==='open'?'4.2 m':'2.4 m')+' · '+i]),seed);
+ selected=list.filter(d=>d.seed===+$('seed').value);
+ const ms=Object.keys(policies).filter(m=>selected.some(d=>d.mode===m));
+ options('a',ms.map(m=>[m,policies[m]]),ms.includes(m1)?m1:'support');
+ options('b',ms.map(m=>[m,policies[m]]),m2);
+ pair=['a','b'].map(id=>selected.find(d=>d.mode===$(id).value));
+ $('scrub').max=Math.max(...pair.map(d=>d.time));
+ $('pair').innerHTML=pair.map((d,i)=>'<section class="run"><div class="pairhead"><strong>'+policies[d.mode]+'</strong><small id="stamp'+i+'"></small></div><canvas class="map" id="map'+i+'" width="1050" height="730" aria-label="Recorded trajectories"></canvas><canvas id="bar'+i+'" width="1050" height="20" aria-label="Estimate accuracy over time"></canvas><div class="obs"><figure><img id="rgb'+i+'" alt="Webots RGB camera"><figcaption id="cap'+i+'"></figcaption></figure><div><div class="note" id="note'+i+'"></div><div class="metric" id="metric'+i+'"></div><a download="recorded-poses.csv" href="'+posesURL(d)+'">Poses</a></div></div></section>').join('');
+ $('comparison').innerHTML=ms.map(m=>selected.find(d=>d.mode===m)).map(d=>'<tr class="'+(d.mode==='kalman'?'kf':'')+'"><td>'+policies[d.mode]+'</td><td>'+d.end.replace('nav2_aborted','aborted')+'</td><td>'+fmt(d.time)+'</td><td>'+cm(d.gap)+'</td><td>'+(d.contact?'Yes':'No')+'</td><td>'+(d.mode==='raw'||!d.block.includes('leave')?'—':fmt(d.stale))+'</td></tr>').join('');
+ $('context').textContent=(pair[0].block.startsWith('loss')?'Visual tracks withheld from 2.56 to 5.56 s. Raw laser scans continue.':'Normal sensing. Motion begins at '+fmt(pair[0].delay)+'.')+' Camera frames are saved less frequently than the scan. Each frame has its own timestamp.';
+ seek(t);
+}
+function example(b,seed,t){$('scene').value=b;choose(t,seed,'support','kalman')}
+function seek(t){
+ clock=Math.max(0,Math.min(+$('scrub').max,t));$('scrub').value=clock;$('time').textContent=fmt(clock);
+ pair.forEach((d,i)=>{
+  const idx=Math.max(0,d.frames.findLastIndex(r=>r.t<=clock+.0001)),f=d.frames[idx];
+  $('stamp'+i).textContent=(clock>=d.time?'Ended · ':'Sample · ')+fmt(f.t);
+  const photo=d.images.filter(p=>p[0]<=f.t).at(-1)||d.images[0];
+  if(photo){$('rgb'+i).src=frameURL(photo[1]);$('cap'+i).textContent='Camera · '+fmt(photo[0])+(photo[0]>f.t?' (first)':'')}
+  const desc={off:['Scan only','All physical obstacles remain in the scan.'],new:['Confirmed','Two consistent observations.'],init:['Initialized','Two consistent camera and laser observations.'],held:['Short hold','Reusing the last confirmed position.'],supported:['Fixed support','Nearby returns keep the original position active.'],visual:['Visual + laser update','The camera agrees with a nearby laser measurement.'],laser:['Laser update','The scan matches the moving prediction.'],predict:['Prediction only','No valid measurement. Uncertainty grows.'],abstain:['No person ring','Physical returns still reach Nav2.']}[f.s];
+  let title=desc[0],sentence=desc[1];
+  if(f.old){title='Stale person mark';sentence=f.b>=4&&f.o<4?f.b+' consecutive hits on the box sustain the mark.':'The person moved away from this location.'}
+  if(f.groups?.length){const yes=f.groups.filter(g=>g[0]),no=f.groups.filter(g=>!g[0]);sentence+=' '+yes.length+' accepted.'+(no.length?' Rejected for '+[...new Set(no.map(g=>g[1]))].join(', ')+'.':'')}
+  $('note'+i).className='note'+(f.old?' warn':'');
+  $('note'+i).innerHTML='<strong>'+title+'</strong> · '+(f.m?'Tracks withheld':f.k+' visual track'+(f.k===1?'':'s'))+'<br>'+sentence;
+  $('metric'+i).innerHTML='<span>Gap '+cm(f.g)+'</span><span>Error '+(f.q?cm(distance(f.q,f.p)):'—')+'</span>'+(f.velocity?'<span>Speed '+Math.hypot(...f.velocity).toFixed(2)+' m/s</span>':'');
+  draw(i,d,idx,f);
+ });
+}
+function draw(id,d,idx,f){
+ const c=$('map'+id).getContext('2d'),U=156,half=d.scene==='open'?2.1:1.2;
+ c.setTransform(1,0,0,1,0,0);c.fillStyle='#edeee8';c.fillRect(0,0,1050,730);
+ c.setTransform(U,0,0,-U,252,354);
+ function line(points,color,w,dash=[]){c.beginPath();points.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])}
+ function circle(p,r,color,fill=false,dash=[]){c.beginPath();c.arc(p[0],p[1],r,0,2*Math.PI);c.lineWidth=.024;c.strokeStyle=color;c.fillStyle=color;c.setLineDash(dash);if(fill)c.fill();else c.stroke();c.setLineDash([])}
+ function cross(p,r,color,angle=true){c.save();c.translate(...p);if(angle)c.rotate(.7854);line([[-r,0],[r,0]],color,.025);line([[0,-r],[0,r]],color,.025);c.restore()}
+ c.fillStyle='#fcfcf9';c.fillRect(-1,-half,5.5,2*half);
+ for(let x=-1;x<=4.5;x+=.5)line([[x,-half],[x,half]],'#e4e6e3',.006);
+ for(let y=-2;y<=2;y+=.5)if(Math.abs(y)<half)line([[-1,y],[4.5,y]],'#e4e6e3',.006);
+ line([[-1,-half],[-1,half],[4.5,half],[4.5,-half],[-1,-half]],'#828e96',.035);
+ cross([3,0],.14,'#263b4c',false);
+ if(d.box){c.fillStyle='#2866a7';c.fillRect(d.box[0]-.12,d.box[1]-.19,.24,.38)}
+ const laser=[f.r[0]+.24*Math.cos(f.r[2]),f.r[1]+.24*Math.sin(f.r[2])];
+ for(const p of f.ray){line([laser,p],'#e7893555',.01);circle(p,.014,'#993211',true)}
+ const history=d.frames.slice(0,idx+1);
+ line(history.map(v=>v.r),'#153b48',.026);line(history.map(v=>v.p),'#098576',.024,[.06,.025]);
+ circle(d.start,.05,'#6c8279');
+ circle(f.p,.3,'#0e8c7d30',true);circle(f.p,.3,'#198073');circle(f.p,.08,'#087666',true);
+ c.save();c.translate(...f.r.slice(0,2));c.rotate(f.r[2]);c.fillStyle='#153b48';c.fillRect(-.24,-.21,.48,.42);
+ line([[-.05,.10],[.12,0],[-.05,-.10]],'#fff',.035);c.restore();
+ if(f.q){circle(f.q,.30,'#c44919',false,[.055,.028]);circle(f.q,.048,'#c44919',true)}
+ if(f.prior){circle(f.prior,f.gate,'#7047ab',false,[.03,.024]);cross(f.prior,.095,'#7047ab',false)}
+ for(const [ok,reason,points] of f.groups||[]){
+    const color=ok?'#00775e':'#c72c23';
+    line(points,color,.029);
+    if(ok){
+      for(const p of points)circle(p,.016,color,true);
+      for(const p of [points[0],points.at(-1)])line([laser,p],'#13866770',.012);
+    }else cross(points[Math.floor(points.length/2)],.055,color);
+ }
+ line([[3.28,-2.25],[4.28,-2.25]],'#253843',.018);
+ c.setTransform(1,0,0,1,0,0);c.font='23px system-ui';c.fillStyle='#253843';c.fillText('1 m',936,714);
+ const bar=$('bar'+id),ctx=bar.getContext('2d'),scale=bar.width/Number($('scrub').max);
+ ctx.fillStyle='#edeee8';ctx.fillRect(0,0,1050,20);
+ d.frames.forEach(v=>{ctx.fillStyle=v.old?'#be3d25':!v.q?'#d9dedb':distance(v.p,v.q)<=.30?'#148377':'#dea52d';ctx.fillRect(v.t*scale,0,.128*scale+1,20)});
+ ctx.fillStyle='#0c2434';ctx.fillRect(Math.min(1044,clock*scale),0,6,20);
+}
+function stop(){if(timer)clearInterval(timer);timer=0;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer){stop();return}if(clock>=+$('scrub').max)seek(0);$('play').textContent='Pause';timer=setInterval(()=>clock>=+$('scrub').max?stop():seek(clock+.064),64)};
+$('scrub').oninput=e=>{stop();seek(+e.target.value)};
+$('restart').onclick=()=>{stop();seek(0)};
+$('pass').onclick=()=>{stop();seek(pair[1].closest)};
+options('scene',Object.entries(names).filter(([b])=>data.some(d=>d.block===b)),'live-leave_box');
+['scene','seed','a','b'].forEach(id=>$(id).onchange=()=>choose());
+Object.entries(names).forEach(([k,v])=>$('family').add(new Option(v,k)));
+function summarize(){
+ const list=stats.filter(d=>d.block.startsWith($('family').value)&&($('subset').value==='all'||(d.seed>=515)===($('subset').value==='new')));
+ const mean=(a,key)=>a.reduce((s,d)=>s+Number(d[key]),0)/a.length;
+ const count=(l,fn)=>l.filter(fn).length+'/'+l.length;
+ const subset=m=>list.filter(d=>d.mode===m);
+ const kf=subset('kalman');
+ if(!kf.length)return;
+ const fixed=subset('support');
+ const fromBox=kf.filter(d=>d.block.includes('leave_box')),anyDeparture=kf.filter(d=>d.block.includes('leave'));
+ const pass=d=>+d.correct_at_pass===1,bad=d=>Number(d.stale_s)>=1;
+ const arrivals=d=>d.result==='succeeded';
+ $('highlights').innerHTML='<div><b>'+count(fixed,pass)+' → '+count(kf,pass)+'</b><p>Accurate at the closest pass<br>Fixed support → Kalman</p></div><div><b>'+cm(mean(kf,'gap_m')-mean(fixed,'gap_m'))+'</b><p>Change in mean minimum gap<br>Kalman minus fixed support</p></div><div><b>'+count(kf,arrivals)+'</b><p>Kalman arrivals<br>All terminal outcomes retained</p></div>';
+ $('stats').innerHTML=Object.entries(policies).map(([m,title])=>{
+   const a=subset(m),dep=a.filter(d=>d.block.includes('leave')),raw=m==='raw';
+   if(!a.length)return '';
+   return '<tr class="'+(m==='kalman'?'kf':'')+'"><td>'+title+'</td><td>'+count(a,arrivals)+'</td><td>'+cm(mean(a,'gap_m'))+'</td><td>'+(raw?'—':count(a,pass))+'</td><td>'+(raw?'—':(100*mean(a.filter(d=>d.correct_fraction!==''),'correct_fraction')).toFixed(1)+'%')+'</td><td>'+(!dep.length||raw?'—':count(dep,bad))+'</td></tr>';
+ }).join('');
+ const compare=fromBox.length?'With a box left behind, at least one second of stale output occurred in '+count(fixed.filter(d=>d.block.includes('leave_box')),bad)+' fixed-support drives and '+count(fromBox,bad)+' Kalman drives. ':'';
+ $('findings').textContent=compare+'This selection includes '+list.filter(d=>+d.nav_lifecycle_failure).length+' recorded lifecycle faults. Larger separation can result from an early abort. See the report for joint completions and matched replay.';
+}
+function matrix(){
+ const metric=$('metric').value,ref=$('versus').value,starts=[511,512,513,514,515,516,517,518];
+ const bool=metric==='result'||metric==='correct_at_pass',stale=metric==='stale_s';
+ const rowValue=x=>metric==='result'?Number(x.result==='succeeded'):Number(x[metric])*(metric==='gap_m'?100:1);
+ const fmtValue=v=>bool?(v?'Yes':'No'):v.toFixed(stale?2:1);
+ const head='<thead><tr><th>Encounter</th>'+starts.map(s=>'<th class="'+(s===515?'new':'')+'">'+s+'</th>').join('')+'</tr></thead>';
+ $('matrix').innerHTML=head+'<tbody>'+Object.entries(names).map(([b,title])=>'<tr><th>'+title+'</th>'+starts.map(s=>{
+  const pick=m=>stats.find(r=>r.block===b&&r.mode===m&&+r.seed===s),k=pick('kalman'),r=pick(ref);
+  const start='<td class="'+(s===515?'new':'')+'">';
+  if(!k||!r||(stale&&!b.includes('leave'))||(ref==='raw'&&(metric==='correct_at_pass'||stale)))return start+'—</td>';
+  const actual=rowValue(k),base=rowValue(r),diff=actual-base,change=stale?-diff:diff;
+  const text=bool?(fmtValue(base)+' → '+fmtValue(actual)):(diff>0?'+':'')+diff.toFixed(stale?2:1);
+  const detail=title+' '+s+' · '+policies[ref]+' '+fmtValue(base)+' → Kalman '+fmtValue(actual);
+  return start+'<button data-case="'+b+'" data-start="'+s+'" title="'+detail+'" class="'+(change>0?'better':change<0?'worse':'')+'">'+text+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody>';
+ $('key').textContent='Select any cell to open its two recordings. Starts 515–518 are new. '+(bool?'The reference is first and Kalman second. ':'Values are Kalman minus reference. ')+(stale?'Teal means less stale time. ':metric==='gap_m'?'Teal means larger separation. An aborted trial may inflate that distance. ':'Teal marks a gain and orange a loss. ')+'Gray means no change. Dashes mark unavailable comparisons.';
+}
+$('matrix').onclick=e=>{const el=e.target.closest('button');if(!el)return;const b=el.dataset.case,s=+el.dataset.start;
+ $('scene').value=b;choose(0,s,$('versus').value,'kalman');seek($('metric').value==='stale_s'?(pair[0].frames.find(r=>r.old)?.t||4.16):pair[1].closest);document.querySelector('.controls').scrollIntoView();};
+$('versus').onchange=()=>{const raw=$('versus').value==='raw';for(const o of $('metric').options)o.disabled=raw&&['correct_at_pass','stale_s'].includes(o.value);
+ if($('metric').selectedOptions[0].disabled)$('metric').value='gap_m';matrix()};
+$('metric').onchange=matrix;
+$('family').onchange=$('subset').onchange=summarize;
+matrix();
+choose(4.16,513,'support','kalman');summarize();
+
+window.example=example;
+
+document.body.dataset.loaded='yes';
+document.getElementById('waitingT19').hidden=true;
+})().catch(err=>{
+ document.getElementById('waitingT19').textContent='The replay could not load. Use a current browser and keep the data files next to this page. '+String(err);
+ document.body.dataset.loaded='error';
+});
+</script></body></html>
