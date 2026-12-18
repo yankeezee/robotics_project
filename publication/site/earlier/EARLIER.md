@@ -69,7 +69,7 @@ A heading guard stopped the rover beyond 1.25 rad and prevented recovery. A 96-d
 
 The IMX708 observed a walking area independently of the rover. The first 15-minute session (V0–V2) supplied 4,497 processed frames at 640 × 480. Using continuous single-box intervals and a future detector output as the target, pooled median hold versus velocity errors were 36.9 versus 11.6 px at 0.5 s, 72.9 versus 26.5 at 1 s and 49.0 versus 57.1 at 2 s. The last comparison changes direction when episodes receive equal votes. Thirteen of 19 episodes favored velocity. Longer tracks contribute more comparisons to a pooled statistic.
 
-The [camera replay](../field/index.html) links 299 forecasts to 151 distinct, face-free floor views from 16 December 2026. Each window retains rows 240–471. Visual references use the 320 × 180 coordinate system of the original labels.
+The [camera replay](../field/index.html) links 299 forecasts to 151 distinct, face-free floor views. Each window retains rows 240–471. Visual references use the 320 × 180 coordinate system of the original labels.
 
 The second session (V3–V14) contained 17,999 silent frames in 1,199.496 s at 1280 × 720. Offline analysis sampled every third frame, about 5 Hz. We selected 48 moving track fragments that passed through the study region. Their time intervals covered roughly 197 s after merging overlaps. The number of distinct walkers is unknown. A door feature shifted about 21 pixels left and 52 down across the session. A single tile length cannot establish ground coordinates with this drift and perspective.
 
